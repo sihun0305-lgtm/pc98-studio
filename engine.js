@@ -668,7 +668,33 @@ const polishLabel31=document.createElement('label');polishLabel31.style.cssText=
 const auth29=document.createElement('label');auth29.style.cssText='display:block;font-size:11px;color:#a7b8df;padding:4px';auth29.innerHTML='<input type=checkbox id=auth29 checked> WORK SOUND PROFILES (v1.29 tuning / desktop)';$('drumEngine14').parentElement.append(auth29);try{$('auth29').checked=localStorage.getItem('pc98-auth29')!=='off'}catch{}$('auth29').onchange=()=>{try{localStorage.setItem('pc98-auth29',$('auth29').checked?'on':'off')}catch{}};
 $('drumEngine14').addEventListener('change',()=>{try{localStorage.setItem('pc98-drum14',$('drumEngine14').value)}catch{}paint90914();});try{const m=localStorage.getItem('pc98-drum14');if(['auto','original','909'].includes(m))$('drumEngine14').value=m;}catch{}$('demoChoice').addEventListener('change',paint90914);$('sfEnable16').addEventListener('change',paint90914);paint90914();
 
-})().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
+
 
 const panel33=document.createElement('details');panel33.innerHTML='<summary>INSTRUMENT EXPANSION / PCM COVERAGE v1.33</summary><label><input type="checkbox" id="expand33" checked> Dedicated synthetic fallback</label> <button type="button" id="scan33">SCAN ALL SONGS</button><pre id="scanOut33" style="white-space:pre-wrap;max-height:360px;overflow:auto"></pre>'; $('audit18').parentElement.append(panel33);
 $('scan33').onclick=()=>{const lines=[];for(const opt of $('demoChoice').options){try{const k=opt.value,data=k.startsWith('lib_')?libraryData[k.slice(4)]?.data:({moon:MOON_B64,princess:PRINCESS_B64,tea:DEMO_MIDI_B64,suimusou:SUIMUSOU_B64})[k];if(!data){lines.push(k+' / no MIDI data');continue;}const missing=new Set();for(const n of midi(b64ToBytes(data))){if(isDrum(n.ch)||!Number.isInteger(n.program))continue;const p=n.program,extra=extendedPrograms.has(p),root=extra&&p>=32&&p<=39?Math.max(24,Math.min(84,24+Math.round((n.n-24)/12)*12)):Math.max(36,Math.min(108,36+Math.round((n.n-36)/18)*18));if(!(extra?extendedBank:sampleBank)[p+':'+root])missing.add(p);}lines.push(opt.textContent+' / '+([...missing].sort((a,b)=>a-b).map(p=>GM_NAMES[p]+(profiles33[p]?' [SYNTH OPTION]':' [CHECK PCM]')).join(', ')||'base PCM coverage OK'));}catch(err){lines.push(opt.value+' / ERROR '+err.message)}}$('scanOut33').textContent='Base PCM coverage only; special voices, SF2, bank variants and live routing not evaluated.\n'+lines.join('\n');};
+
+
+const panel34=document.createElement('details');
+panel34.innerHTML='<summary>INSTRUMENT ANALYZER v1.34.0</summary><button type="button" id="auditCurrent34">CURRENT SONG</button> <button type="button" id="auditAll34">ALL SONGS / PRIORITY</button><pre id="auditOut34" style="white-space:pre-wrap;max-height:420px;overflow:auto;color:inherit"></pre>';
+panel33.after(panel34);
+function inspect34(k){
+ const data=k.startsWith('lib_')?libraryData[k.slice(4)]?.data:({moon:MOON_B64,princess:PRINCESS_B64,tea:DEMO_MIDI_B64,suimusou:SUIMUSOU_B64})[k];
+ if(!data)return null;
+ const rows=new Map();
+ for(const n of midi(b64ToBytes(data))){
+ const drum=isDrum(n.ch),p=drum?-1:n.program;if(!drum&&!Number.isInteger(p))continue;
+ const key=n.ch+':'+p,extra=extendedPrograms.has(p),root=drum?n.n:extra&&p>=32&&p<=39?Math.max(24,Math.min(84,24+Math.round((n.n-24)/12)*12)):Math.max(36,Math.min(108,36+Math.round((n.n-36)/18)*18));
+ const row=rows.get(key)||{name:instrumentName(n.ch,p),ch:n.ch,p,total:0,pcm:0,synth:0,missing:0};
+ row.total++;if((extra?extendedBank:sampleBank)[p+':'+root])row.pcm++;else if(!drum&&profiles33[p])row.synth++;else row.missing++;rows.set(key,row);
+ }
+ return [...rows.values()];
+}
+function report34(all){
+ const opts=[...$('demoChoice').options].filter(o=>all||o.value===$('demoChoice').value),results=[];
+ for(const o of opts){try{const rows=inspect34(o.value);if(!rows){results.push({score:-1,text:o.textContent+' / NO MIDI DATA'});continue;}const sum=rows.reduce((a,r)=>({total:a.total+r.total,pcm:a.pcm+r.pcm,synth:a.synth+r.synth,missing:a.missing+r.missing}),{total:0,pcm:0,synth:0,missing:0});const score=sum.total?sum.missing/sum.total:0;const detail=rows.map(r=>'CH '+(r.ch+1)+' '+r.name+' | PCM '+r.pcm+' / SYNTH OPTION '+r.synth+' / CHECK '+r.missing).join('\n');results.push({score,text:o.textContent+' | PCM '+sum.pcm+'/'+sum.total+' | SYNTH OPTION '+sum.synth+' | CHECK '+sum.missing+'\n'+detail});}catch(e){results.push({score:-1,text:o.textContent+' / ERROR '+e.message});}}
+ if(all)results.sort((a,b)=>b.score-a.score);
+ $('auditOut34').textContent='Static MIDI note coverage; not actual playback routing. Special voices, SF2 and protected presets may differ. Priority = share of notes without base PCM or dedicated synth option.\n\n'+results.map(r=>r.text).join('\n\n');
+}
+$('auditCurrent34').onclick=()=>report34(false);$('auditAll34').onclick=()=>report34(true);
+
+})().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
