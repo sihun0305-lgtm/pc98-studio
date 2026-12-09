@@ -698,3 +698,5 @@ function report34(all){
 $('auditCurrent34').onclick=()=>report34(false);$('auditAll34').onclick=()=>report34(true);
 
 })().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
+
+window.pc98EditorSong=async function(){const k=$('demoChoice').value;if(k==='lib_th10_4'){await window.pc98DarkReady;if(window.pc98XgData)return {data:window.pc98XgData,name:'Dark Road XG.mid'}}const data=k.startsWith('lib_')?libraryData[k.slice(4)]?.data:({moon:MOON_B64,princess:PRINCESS_B64,tea:DEMO_MIDI_B64,suimusou:SUIMUSOU_B64})[k];if(!data)throw Error('이 곡의 MIDI 데이터가 없습니다');return {data,name:k+'.mid'}};
