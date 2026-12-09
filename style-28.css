@@ -1,0 +1,46 @@
+/* v1.32 visual layer; no audio or layout-mode changes */
+:root{--ui32-bg:#080d17;--ui32-panel:#101a2a;--ui32-line:#394d70;--ui32-text:#c5d3eb;--ui32-muted:#8fa5c8;--ui32-amber:#ffb84d}
+body:not(.vfd21){background:var(--ui32-bg)!important;color:var(--ui32-text)!important}
+body,button,input,select,textarea,output{font-family:'DotGothic16','MS Gothic','Noto Sans Mono CJK KR','Courier New',monospace}
+body:not(.vfd21) :is(header,#leftPane,#rightPane,#songPanel,#library255,#studio,#studio18,#lowerSettings26){border-color:var(--ui32-line)!important;box-shadow:inset 0 1px #263650!important}
+body:not(.vfd21) :is(button,select,input[type=search],input[type=text],input[type=number]){background:#152137!important;color:var(--ui32-text)!important;border-color:#465b80!important;box-shadow:inset 0 1px #52648455,0 1px #000!important}
+body:not(.vfd21) button:hover:not(:disabled){border-color:var(--ui32-amber)!important;color:#ffcf82!important}
+:where(button,input,select,summary):focus-visible{outline:2px solid #ffbd55!important;outline-offset:2px}
+body:not(.vfd21) :is(button.on,button[aria-pressed=true]){color:#ffcf82!important;border-color:#c58d3b!important;background:#302419!important}
+#transportControls{gap:6px!important;padding-block:6px!important}
+#transportControls :is(#play,#stop,#pauseResume){min-height:32px;padding-inline:12px!important;font-weight:bold;letter-spacing:.3px}
+body:not(.vfd21) #play{background:#ffb84d!important;color:#16100a!important;border-color:#ffe0a0!important}
+body:not(.vfd21) #stop{color:#ffb0a3!important}
+body:not(.vfd21) #seek{accent-color:#ffb84d;background:#080e19!important;border-color:#566b91!important;height:12px!important}
+body:not(.vfd21) input[type=range]::-webkit-slider-thumb{background:#b0c7e9!important;border:1px solid #637caa!important}
+body:not(.vfd21) #seek::-webkit-slider-thumb{background:#ffb84d!important;border-color:#ffe0a0!important}
+body:not(.vfd21) #workspace .meter{background:#172238!important;border:1px solid #304463!important}
+body:not(.vfd21) #workspace .meter i{background:repeating-linear-gradient(90deg,#91acd9 0 4px,#263b5b 4px 5px)!important}
+body:not(.vfd21) #workspace .meter b{background:#ffd28a!important;box-shadow:none!important}
+body:not(.vfd21) .strip .bar b{background:repeating-linear-gradient(to top,#88a4d6 0 3px,#263b5b 3px 5px)!important}
+#specWrap{padding:5px!important;border-color:#405575!important}
+.keys{image-rendering:pixelated;border:1px solid #354968}
+#libTools255{gap:6px!important;padding-block:5px}
+#libSearch255{min-height:32px;padding:6px 9px!important}
+#libSearch255::placeholder{color:#91a4c4}
+#libRows255 .favRow284>button[data-key]{border-bottom:1px solid #263750!important;padding-block:6px!important;text-align:left}
+body:not(.vfd21) #libRows255 button[data-key][aria-selected=true],body:not(.vfd21) #libRows255 button[data-key].playing255{background:#2b241a!important;color:#ffd18a!important;box-shadow:inset 3px 0 #ffb84d!important}
+#libCount255{color:#a7b9d8!important;font-variant-numeric:tabular-nums}
+#work21{border:1px solid #405575!important;padding:9px!important;gap:8px!important}
+#work21art{background:#080d17!important;border:1px solid #465b80!important}
+#work21art img{image-rendering:pixelated;object-fit:contain}
+#work21song,#songTitle{color:#ffbd61!important;font-weight:bold}
+#work21char,#work21jp{color:#b7c8e4!important}
+#mix18{overflow-x:auto}
+#mix18 .mixrow18{gap:6px;padding:4px 3px;border-bottom:1px solid #293a55;min-width:420px}
+#mix18 .mixrow18:nth-child(even){background:#101a2a}
+#mix18 .mixrow18 input[type=range]{min-width:0;width:100%}
+#channelOverrides,#blendRows25{gap:6px!important}
+#studio details,#studio18 details,#lowerSettings26 details{border-color:#394d70!important;margin-block:5px}
+#studio summary,#studio18 summary,#lowerSettings26 summary{padding:6px;color:#c5d3eb}
+:is(#r33gslcd,#r33sdlcd,#r33xglcd,#r33opnalcd,#r33legacylcd,#xvLCD,#motifLCD,#rackMiniLCD30,#lcd16,#lcd17){image-rendering:pixelated;outline:1px solid #53617a;outline-offset:1px}
+#lcd17{background:#251b0e!important;color:#ffbf62!important;padding:7px!important;font-variant-numeric:tabular-nums}
+#lcdPopup23Bar{border-bottom:1px solid #465b80;padding:6px}
+#workspace{gap:8px!important}
+@media(max-width:760px){#transportControls :is(#play,#stop,#pauseResume){min-height:36px;padding-inline:8px!important}#libSearch255{max-width:100%}#work21{padding:6px!important}}
+@media(prefers-reduced-motion:reduce){#transportLamp{animation:none!important}}
