@@ -19,7 +19,6 @@ body:not(.vfd21) #workspace .meter i{background:repeating-linear-gradient(90deg,
 body:not(.vfd21) #workspace .meter b{background:#ffd28a!important;box-shadow:none!important}
 body:not(.vfd21) .strip .bar b{background:repeating-linear-gradient(to top,#88a4d6 0 3px,#263b5b 3px 5px)!important}
 #specWrap{padding:5px!important;border-color:#405575!important}
-.keys{image-rendering:pixelated;border:1px solid #354968}
 #libTools255{gap:6px!important;padding-block:5px}
 #libSearch255{min-height:32px;padding:6px 9px!important}
 #libSearch255::placeholder{color:#91a4c4}
