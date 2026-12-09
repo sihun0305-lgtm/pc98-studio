@@ -1,0 +1,9 @@
+
+:root{--bg:#05070c;--panel:#0c1220;--line:#354568;--fg:#a7b8df;--meter:#8098de;--accent:#efb34a}
+body{background:#05070c!important;color:#a7b8df!important}
+body:not(.vfd21) #workspace .meter i{background:#8098de!important}body:not(.vfd21) #workspace .meter b{background:#d3e2fc!important}
+body:not(.vfd21) #fmdsp15Title,body:not(.vfd21) #keysLegend19{color:#a7b8df!important;border-color:#354568!important}
+#transportControls #diag128{font-size:10px;color:#a7b8df;white-space:normal}#vol128{width:68px}#transportControls #perf128{max-width:125px}
+body.mini128 #workspace,body.mini128 #pitchRack28,body.mini128 #auxRack25,body.mini128 #lowerSettings26,body.mini128 #instrumentTests,body.mini128 #advanced111,body.mini128 #studio18,body.mini128 #work17,body.mini128 #touhouLibrary,body.mini128 #studio,body.mini128 #performancePanel{display:none!important}
+body.mini128 #moduleStatus27,body.mini128 #windStatus24,body.mini128 #adaptiveTop23,body.mini128 #scopeToggle27,body.mini128 #hexOpen27,body.mini128 #lcdPopup23Open{display:none!important}
+@media(max-width:600px){#transportControls{position:static!important;gap:3px!important}#nowPlaying26{flex-basis:100%!important}#transportControls button,#transportControls select{min-height:28px!important}#library255{max-width:100%;overflow:hidden}#libRows255{max-height:55vh!important;overflow:auto!important}}

@@ -1,0 +1,10 @@
+
+#pitchRack28{margin:5px 0;padding:0 9px;border-radius:3px;box-shadow:inset 0 1px #ffffff30}
+#pitchRack28>summary.pr-head{display:flex;cursor:pointer;list-style:none;min-height:34px;padding:4px 0;gap:8px;align-items:center}
+#pitchRack28>summary::-webkit-details-marker{display:none}
+#pitchRack28>summary:before{content:'▸';color:#e0c18a;font-size:13px}#pitchRack28[open]>summary:before{content:'▾'}
+#pitchRack28 .pr-head b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pitchRack28 .pr-head small{font-size:9px}
+#pitchRack28 .rackMiniLCD30{background:var(--lcd);color:var(--ink);border:2px solid #17191b;padding:2px 7px;font:bold 11px monospace;white-space:nowrap;box-shadow:inset 1px 1px 3px #0004}
+#pitchRack28:not([open]) .pr-body,#pitchRack28:not([open]) .pr-footer,#pitchRack28:not([open]) .hardware-detail{display:none}
+#pitchRack28[open] .hardware-detail{padding-bottom:7px}#library255:not([open]){padding:4px 8px!important}#library255:not([open]) summary{padding:3px 5px}
+@media(max-width:450px){#pitchRack28 .pr-head small,#pitchRack28 .pr-screw{display:none}#pitchRack28 .pr-head b{font-size:12px}#pitchRack28 .rackMiniLCD30{font-size:10px;padding:2px 4px}}

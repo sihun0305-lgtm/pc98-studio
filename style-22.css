@@ -1,0 +1,35 @@
+
+/* FMDSP monitor skin only: hardware rack and audio engine are untouched. */
+#workspace{gap:6px!important;background:#000;padding:4px;border:1px solid #35458c;align-items:start}
+@media(min-width:851px){#workspace{grid-template-columns:minmax(0,49fr) minmax(0,51fr)!important}}
+#leftPane,#rightPane{background:#000!important;border:0!important;padding:4px!important;min-width:0;box-shadow:none!important;color:#b0bce9!important}
+#rightPane{gap:7px!important;align-content:start}
+#fmdsp15Title{display:flex;align-items:end;gap:9px;border-bottom:2px solid #465bc7;padding:2px 0 4px;flex-wrap:wrap;color:#8ea8ff}
+#fmdsp15Title b{font-size:clamp(23px,3vw,40px);line-height:1;letter-spacing:1px;font-weight:normal}#fmdsp15Title small{font-size:10px;color:#8093d5;line-height:1.4}
+#keysLegend19{color:#8198ef!important;border-bottom:1px solid #34478e;font-size:10px!important;padding:3px 0!important}
+#channels .channel{height:46px!important;padding:1px 0!important;margin:0!important;border:0!important;border-bottom:1px solid #151b39!important;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:12px 10px 22px;gap:0}
+#channels .info{height:12px!important;min-width:0;gap:4px!important;font-size:10px!important;color:#c9d0e5!important;overflow:hidden}
+#channels .info span:first-child{min-width:0!important;width:clamp(95px,13vw,143px)!important;flex-shrink:0;overflow:hidden;color:#8da2fc!important;letter-spacing:0}
+#channels .info .note{color:#d4d9e8!important;min-width:22px;max-width:48px;white-space:nowrap;overflow:hidden}
+#channels .pan{color:#7388ce!important;min-width:23px!important;font-size:9px!important}
+#channels .instrumentName{position:static!important;max-width:100%!important;min-width:0;line-height:10px!important;min-height:10px!important;font-size:9px!important;color:#b1bde2!important;background:transparent!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+#channels .instrumentName.idle{color:#535d82!important}
+#channels .signal{height:22px!important;padding:0!important;gap:3px}
+#channels canvas.keys{height:22px!important;image-rendering:pixelated!important}
+#workspace .meter{height:6px!important;background:#151a35!important;min-width:0;border:0!important}
+#workspace .meter i{background:#829cff!important}#workspace .meter b{background:#c7d8ff!important;width:1px!important}
+#workspace .meter::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3px,#000b 3px 4px);pointer-events:none}
+#specBlock,#mixBlock,#codeBlock{border:0!important;border-top:1px solid #4052a0!important;background:#000!important;padding:4px 0!important}
+#workspace .blockTitle{color:#8398f1!important;font-size:12px!important;letter-spacing:.6px;text-align:right;margin-bottom:4px!important}
+#specWrap{background:#000!important;border:0!important;padding:0!important}#spec{background:#000!important;height:clamp(130px,17vw,220px)!important;image-rendering:pixelated!important}
+#mixBlock{grid-template-columns:43px minmax(0,1fr)!important;gap:4px!important}
+#mixScale{color:#8598e8!important;font-size:10px!important;padding-top:20px!important;line-height:1.8}
+#mixboard{gap:2px!important;height:clamp(120px,15vw,200px)!important}
+#mixboard .strip{color:#91a1df!important;font-size:9px!important;overflow:hidden}
+#mixboard .strip .bar{width:100%!important;background:#202747!important;border:1px solid #263461!important}
+#mixboard .strip .bar b{background:#7797ff!important}
+#mixboard .strip .bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 3px,#000c 3px 5px);pointer-events:none}
+#codeBlock .codeRow{color:#c0cbe7!important;border-bottom:1px dotted #253368;grid-template-columns:76px minmax(0,1fr)!important;font-size:10px!important}
+#codeBlock .codeRow label{color:#7e93e5!important}#transportView{border:0!important;border-bottom:1px solid #34478e!important;min-height:34px!important;background:#000!important;justify-content:flex-start!important}
+
+@media(max-width:760px){#workspace{padding:2px}#rightPane{order:0!important}#channels .info span:first-child{width:125px!important}#channels .channel{height:46px!important}#fmdsp15Title b{font-size:29px}}

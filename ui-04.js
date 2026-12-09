@@ -1,0 +1,1 @@
+window.pc98Lite128=false;window.pc98Mini128=false;

@@ -1,0 +1,14 @@
+
+/* Only the three requested legacy settings panels. */
+#heritage24,#blend25,#module16{padding:1px 4px!important;margin:2px 0!important;gap:2px 5px!important;min-height:0!important;line-height:1.12!important;font-size:10px!important;box-sizing:border-box!important}
+#heritage24>b,#module16>b{font-size:10px!important;white-space:nowrap}
+#heritage24 small,#module16 small,#module16 output{font-size:9px!important;line-height:1.1!important;margin:0!important;padding:0!important}
+#heritage24 select,#module16 select,#module16 button,#module16 input[type=file],#blend25 button{font-size:10px!important;min-height:0!important;height:19px!important;line-height:15px!important;padding:0 3px!important;margin:0!important;box-sizing:border-box!important}
+#module16 input[type=file]{width:150px;max-width:100%}
+#module16 input[type=file]::file-selector-button{font-size:9px;padding:0 3px;line-height:15px;margin:0 3px 0 0}
+#module16>label,#heritage24>label{gap:2px!important;margin:0!important;padding:0!important;line-height:1.1!important;white-space:nowrap}
+#module16 input[type=checkbox]{width:11px;height:11px;margin:0!important}
+#blend25>details,#module16>details{margin:0!important;padding:0!important;border:0!important;min-height:0!important}
+#blend25>details>summary,#module16>details>summary{font-size:10px!important;line-height:15px!important;padding:0 2px!important;margin:0!important;min-height:0!important;cursor:pointer}
+#module16>small{flex-basis:100%;font-size:9px!important}
+@media(max-width:760px){#heritage24,#blend25,#module16{gap:3px!important}#module16 input[type=file]{width:135px}}

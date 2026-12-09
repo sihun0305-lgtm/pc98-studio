@@ -1,0 +1,1 @@
+window.desireLab=Object.freeze({mode:'H',bend:18,glide:180,res:80,bright:55,echo:15});

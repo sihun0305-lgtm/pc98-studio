@@ -1,0 +1,1 @@
+(()=>{const rack=document.getElementById('pitchRack28'),mini=document.getElementById('rackMiniLCD30'),v=document.getElementById('pitchValue28');if(!rack||!mini||!v)return;const sync=()=>{mini.textContent='KEY '+v.textContent+' ST';};new MutationObserver(sync).observe(v,{childList:true,characterData:true,subtree:true});sync();})();

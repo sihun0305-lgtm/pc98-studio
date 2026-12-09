@@ -1,0 +1,1 @@
+(()=>{const e=document.getElementById('vfd21');if(!e)return;try{e.value=localStorage.getItem('pc98.monitor21')==='vfd'?'vfd':'classic'}catch(_){}const apply=()=>{document.body.classList.toggle('vfd21',e.value==='vfd');try{localStorage.setItem('pc98.monitor21',e.value)}catch(_){}};e.addEventListener('change',apply);apply()})();
