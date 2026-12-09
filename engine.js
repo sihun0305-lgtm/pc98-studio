@@ -79,10 +79,22 @@ function baseTone(ch,n,d,v,t=ac.currentTime,program,mpan){
  }
  return baseTone242(ch,n,d,v,t,program,mpan);
 }
+
+/* v1.33 dedicated procedural fallback voices; not recorded hardware samples. */
+const profiles33={21:[1,.62,.45,.31,.23,.17,.12,.09],23:[1,.82,.48,.42,.21,.19],29:[1,.55,.48,.24,.19,.12],36:[1,.75,.4,.32,.18],37:[1,.42,.65,.21,.3],47:[1,.12,.32,.08,.15],50:[1,.55,.33,.24,.16,.12],51:[1,.23,.47,.12,.21],55:[1,.8,.6,.4,.25],60:[1,.32,.12,.06],62:[1,.7,.48,.34,.25,.18],63:[1,.35,.68,.18,.32,.12],68:[1,.65,.48,.2,.18],70:[1,.42,.25,.11,.08],71:[1,.05,.55,.03,.24,.02,.12],106:[1,.6,.4,.22,.13],107:[1,.8,.45,.3,.15]};
+function expansion33(ch,n,d,v,t,p,pan){
+ if(!$('expand33')?.checked||!profiles33[p]||isDrum(ch)||$('engine').value==='fm'||$('sfEnable16').checked||window.pc98Lite128||reference26()||['lib_history','lib_th08_9','lib_th16_15','lib_th13_8','lib_yokai2'].includes($('demoChoice').value)||session?.notes?.mataraClean272||session?.notes?.mataraBrass291||session?.notes?.mataraReed271||ch<6&&patchEdited[ch])return false;
+ const f=440*2**((n-69)/12),a=profiles33[p],re=new Float32Array(a.length+1),im=new Float32Array(a.length+1);
+ for(let i=0;i<a.length;i++)if(f*(i+1)<ac.sampleRate*.43)im[i+1]=a[i];
+ const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter(),st=ac.createStereoPanner(),pluck=[29,36,37,47,55,106,107].includes(p),slow=[50,51,60].includes(p),dur=Math.max(.03,d),attack=Math.min(dur*.3,slow?.065:pluck?.004:.018),release=slow?.23:.09,end=t+dur+release,peak=Math.max(.0002,v*.9),sus=pluck?.32:.83;
+ o.setPeriodicWave(ac.createPeriodicWave(re,im));o.frequency.value=f;capturePitch(o);lp.type='lowpass';lp.Q.value=.35;lp.frequency.value=Math.min(ac.sampleRate*.43,Math.max(350,f*(p===71?7:12)));st.pan.value=Math.max(-1,Math.min(1,pan??0));
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+attack);g.gain.linearRampToValueAtTime(peak*sus,t+Math.max(attack,dur*.65));g.gain.setValueAtTime(peak*sus,t+dur);g.gain.exponentialRampToValueAtTime(.0001,end);
+ o.connect(lp).connect(g).connect(st).connect(buses[ch]);voices.push(o);o.onended=()=>{forget21(o);[o,lp,g,st].forEach(x=>x.disconnect())};o.start(t);o.stop(end);withFallback1221('Dedicated synthetic approximation / no recorded PCM',()=>track(ch,n,t,t+dur,v,p));return true;
+}
 function baseTone242(ch,n,d,v,t=ac.currentTime,program,mpan){
 if(isDrum(ch))return drumTone(ch,n,v,t);
 let eng=$('engine').value;if($('sfEnable16').checked&&sfVoice16(ch,n,d,v,t,program,mpan))return;
-if(program>=32&&program<=39){const preserveHistory=program===37&&session?.notes?.balance184?.reference===true&&!auditioning; if(preserveHistory)return bassVoice(ch,n,d,v,t,program,mpan);if(eng!=='fm'&&sampleVoice(ch,n,d,v,t,program,mpan))return;return withFallback1221(eng!=='fm'?'Dedicated bass PCM unavailable; synthesized bass':'',()=>bassVoice(ch,n,d,v,t,program,mpan));}
+if(program>=32&&program<=39){const preserveHistory=program===37&&session?.notes?.balance184?.reference===true&&!auditioning; if(preserveHistory)return bassVoice(ch,n,d,v,t,program,mpan);if(eng!=='fm'&&sampleVoice(ch,n,d,v,t,program,mpan))return;return withFallback1221(eng!=='fm'?'Dedicated bass PCM unavailable; synthesized bass':'',()=>{if(!expansion33(ch,n,d,v,t,program,mpan))bassVoice(ch,n,d,v,t,program,mpan)});}
 let romanticTp=program===56&&$('tpMode')&&$('tpMode').value==='romantic';
 if(romanticTp){
   if(realTrumpetSample(ch,n,d,v,t,mpan))return;
@@ -94,7 +106,7 @@ if(eng!=='fm'&&(isDrum(ch)||program!==undefined&&!(ch<6&&patchEdited[ch]))){
     return
   }
 }
-if(ch<6||program!==undefined&&!isDrum(ch))return withFallback1221(eng!=='fm'&&Number.isInteger(program)&&!(ch<6&&patchEdited[ch])?'Matching PCM unavailable; FM synthesis':'',()=>fmTone(ch,n,d,v,t,program,mpan));
+if(ch<6||program!==undefined&&!isDrum(ch))return withFallback1221(eng!=='fm'&&Number.isInteger(program)&&!(ch<6&&patchEdited[ch])?'Matching PCM unavailable; FM synthesis':'',()=>{if(!expansion33(ch,n,d,v,t,program,mpan))fmTone(ch,n,d,v,t,program,mpan)});
 if(isDrum(ch))return drumTone(ch,n,v,t);
 let f=440*2**((n-69)/12),g=ac.createGain(),p=ac.createStereoPanner(),filter=ac.createBiquadFilter(),o=ac.createOscillator(),tail=d+.09;let peak=Math.max(.0002,v*.57);
 p.pan.value=(ch%3-1)*.55;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.006);g.gain.setValueAtTime(peak*.8,t+Math.max(.007,d));g.gain.exponentialRampToValueAtTime(.0001,t+tail);o.type='triangle';o.frequency.value=f;capturePitch(o);filter.type='lowpass';filter.frequency.value=Math.min(6500,f*4);filter.Q.value=.3;o.connect(filter).connect(g).connect(p).connect(buses[ch]);o.start(t);o.stop(t+tail);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();filter.disconnect();g.disconnect();p.disconnect()};track(ch,n,t,t+d,v,program)}
@@ -657,3 +669,6 @@ const auth29=document.createElement('label');auth29.style.cssText='display:block
 $('drumEngine14').addEventListener('change',()=>{try{localStorage.setItem('pc98-drum14',$('drumEngine14').value)}catch{}paint90914();});try{const m=localStorage.getItem('pc98-drum14');if(['auto','original','909'].includes(m))$('drumEngine14').value=m;}catch{}$('demoChoice').addEventListener('change',paint90914);$('sfEnable16').addEventListener('change',paint90914);paint90914();
 
 })().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
+
+const panel33=document.createElement('details');panel33.innerHTML='<summary>INSTRUMENT EXPANSION / PCM COVERAGE v1.33</summary><label><input type="checkbox" id="expand33" checked> Dedicated synthetic fallback</label> <button type="button" id="scan33">SCAN ALL SONGS</button><pre id="scanOut33" style="white-space:pre-wrap;max-height:360px;overflow:auto"></pre>'; $('audit18').parentElement.append(panel33);
+$('scan33').onclick=()=>{const lines=[];for(const opt of $('demoChoice').options){try{const k=opt.value,data=k.startsWith('lib_')?libraryData[k.slice(4)]?.data:({moon:MOON_B64,princess:PRINCESS_B64,tea:DEMO_MIDI_B64,suimusou:SUIMUSOU_B64})[k];if(!data){lines.push(k+' / no MIDI data');continue;}const missing=new Set();for(const n of midi(b64ToBytes(data))){if(isDrum(n.ch)||!Number.isInteger(n.program))continue;const p=n.program,extra=extendedPrograms.has(p),root=extra&&p>=32&&p<=39?Math.max(24,Math.min(84,24+Math.round((n.n-24)/12)*12)):Math.max(36,Math.min(108,36+Math.round((n.n-36)/18)*18));if(!(extra?extendedBank:sampleBank)[p+':'+root])missing.add(p);}lines.push(opt.textContent+' / '+([...missing].sort((a,b)=>a-b).map(p=>GM_NAMES[p]+(profiles33[p]?' [SYNTH OPTION]':' [CHECK PCM]')).join(', ')||'base PCM coverage OK'));}catch(err){lines.push(opt.value+' / ERROR '+err.message)}}$('scanOut33').textContent='Base PCM coverage only; special voices, SF2, bank variants and live routing not evaluated.\n'+lines.join('\n');};
