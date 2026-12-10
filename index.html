@@ -856,3 +856,17 @@ html,body{margin:0!important;padding:0!important;background:#000!important;max-w
 body>header{display:none!important}
 @media(max-width:800px){#spShell{grid-template-columns:64px minmax(0,1fr) 240px!important}}
 </style><script>window.addEventListener('load',()=>{const $=id=>document.getElementById(id),right=$('spRight'),studio=$('spStudio'),center=$('spCenter');if(!right||!studio||!center)return;right.prepend(studio);studio.open=true;for(const id of ['pitchRack28','auxRack25','drumRack14','windRack25','workspace','midiEdit137']){const e=$(id);if(e)studio.append(e)}const title=document.createElement('h3');title.textContent='FMHSP · SOUND STUDIO';right.prepend(title);const play=document.createElement('button');play.textContent='▶';play.style.cssText='background:#1ed760;color:black;border:0;border-radius:50%;width:54px;height:54px;font-size:23px;margin:16px 24px';play.onclick=()=>$('play')?.click();center.insertBefore(play,$('library255'));});</script>
+<style id="spMonoOrange">
+#spTop,#spShell,#transportControls{background:#101010!important;color:#fff!important}
+#spLeft,#spCenter,#spRight,#spCenter #library255{background:#181818!important;color:#fff!important}
+#spHero{background:linear-gradient(135deg,#343434,#171717)!important;color:#fff!important}
+#spHero h1,#spTop span,#spRight>h3,#spCenter summary{color:#fff!important}
+#spTop #libSearch255,#spCenter #libTools255 input,#spCenter #libTools255 select,#spCenter #libTools255 button{background:#282828!important;color:#fff!important;border-color:#444!important}
+#spCenter>button{background:#f5a34d!important;color:#101010!important;border:0!important;border-radius:50%!important}
+#spCenter #libRows255 [aria-selected="true"],#spCenter #libRows255 .active{color:#f5a34d!important;border-color:#f5a34d!important}
+#spCenter #libRows255{background:#181818!important}
+#spTop #transportLamp{border-color:#fff!important;background:repeating-conic-gradient(#fff 0 8deg,transparent 8deg 20deg)!important}
+#transportControls #play,#transportControls #pauseResume{background:#fff!important;color:#101010!important}
+#transportControls #seek{accent-color:#f5a34d!important}
+#spLeft .spCover,#spHeroCover{background:linear-gradient(135deg,#454545,#161616)!important;color:white!important}
+</style>
