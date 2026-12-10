@@ -791,3 +791,32 @@ body{background:#101010!important}
 #seek{accent-color:#1ed760}
 #libRows255 [role="option"]:hover{background:#303030!important}
 </style>
+<style id="spotifyLayout2">
+#spShell{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:8px;margin:8px 0 145px;align-items:start;font-family:Arial,sans-serif}
+#spLeft,#spRight,#spCenter{background:#181818;border-radius:10px;padding:12px;min-width:0}
+#spLeft,#spRight{position:sticky;top:8px;max-height:calc(100vh - 165px);overflow:auto}
+#spLeft button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:#eee;text-align:left;padding:7px;border-radius:6px}
+#spLeft button:hover{background:#303030}
+.spCover{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:5px;color:white;font-weight:bold;font-size:13px}
+#spHero{padding:28px 18px;background:linear-gradient(135deg,#514181,#25213c);border-radius:8px;margin-bottom:12px}
+#spHero h1{font: bold 32px Arial,sans-serif;color:white;margin:8px 0}
+#spRight p{padding:10px 0;border-bottom:1px solid #333;margin:0}
+#spCenter #library255{display:block!important;margin:0!important;width:auto!important;max-width:none!important}
+#spCenter #libRows255{max-height:55vh!important;overflow:auto!important}
+#transportControls{position:fixed!important;bottom:0!important;top:auto!important;left:0!important;right:0!important;z-index:1000!important;margin:0!important;max-width:none!important;background:#121212!important}
+#spStudio{margin:12px 0;background:#141414;border:1px solid #333;border-radius:8px;padding:8px}
+#spStudio summary{cursor:pointer;padding:8px;color:#ddd}
+#spStudio #workspace{max-width:100%;min-width:0}
+@media(max-width:1000px){#spShell{grid-template-columns:175px minmax(0,1fr)}#spRight{grid-column:2;position:static}}
+@media(max-width:650px){#spShell{grid-template-columns:minmax(0,1fr)}#spLeft,#spRight{position:static;grid-column:1;max-height:220px}}
+</style><script>
+window.addEventListener('load',()=>{const $=x=>document.getElementById(x),lib=$('library255'),filter=$('libWork255'),choice=$('demoChoice');if(!lib||!filter)return;
+const shell=document.createElement('div');shell.id='spShell';shell.innerHTML='<aside id="spLeft"><h3>내 라이브러리</h3><div id="spAlbums"></div></aside><main id="spCenter"><div id="spHero"><small>ALBUM COLLECTION</small><h1 id="spTitle">전체 작품</h1></div></main><aside id="spRight"><h3>재생목록</h3><small>현재 재생곡</small><p id="spCurrent"></p><h3>다음 곡 후보</h3><div id="spNext"></div></aside>';
+document.body.insertBefore(shell,document.body.firstChild);const center=$('spCenter');center.append(lib);lib.open=true;
+const studio=document.createElement('details');studio.id='spStudio';studio.open=true;studio.innerHTML='<summary>FMHSP STUDIO / 음원 모듈 · FMDSP</summary>';center.insertBefore(studio,lib);
+for(const id of ['pitchRack28','auxRack25','drumRack14','windRack25','workspace']){const e=$(id);if(e)studio.append(e)}
+function albums(){const a=$('spAlbums');a.replaceChildren();Array.from(filter.options).forEach((o,i)=>{const btn=document.createElement('button'),cover=document.createElement('span'),label=document.createElement('span');cover.className='spCover';cover.style.background='linear-gradient(135deg,hsl('+((i*47+245)%360)+' 45% 42%),#161616)';cover.textContent=o.textContent.match(/TH\s*[\d.]+/)?.[0]||'ALL';label.textContent=o.textContent;btn.append(cover,label);btn.onclick=()=>{filter.value=o.value;filter.dispatchEvent(new Event('change',{bubbles:true}));refresh()};a.append(btn)})}
+function refresh(){$('spTitle').textContent=filter.selectedOptions[0]?.textContent||'전체 작품';$('spCurrent').textContent=$('nowPlaying26Title')?.textContent||'재생 대기';const opts=Array.from(choice?.options||[]);$('spNext').replaceChildren(...opts.slice((choice?.selectedIndex??-1)+1,(choice?.selectedIndex??-1)+9).map(o=>{const p=document.createElement('p');p.textContent=o.textContent;return p}))}
+albums();refresh();new MutationObserver(albums).observe(filter,{childList:true});filter.addEventListener('change',refresh);choice?.addEventListener('change',refresh);if($('nowPlaying26Title'))new MutationObserver(refresh).observe($('nowPlaying26Title'),{childList:true,subtree:true,characterData:true});
+});
+</script>
