@@ -840,3 +840,19 @@ albums();refresh();new MutationObserver(albums).observe(filter,{childList:true})
 #play,#pauseResume{border-radius:50%!important;background:white!important;color:black!important}
 @media(max-width:850px){#spShell{grid-template-columns:70px minmax(0,1fr)}#spRight{grid-column:2}}
 </style><script>window.addEventListener('load',()=>{const $=id=>document.getElementById(id),top=$('spTop'),hero=$('spHero'),right=$('spRight'),filter=$('libWork255');if(!top||!hero||!right)return;const search=$('libSearch255');if(search)top.append(search);const cover=document.createElement('div');cover.id='spHeroCover';hero.prepend(cover);function sync(){const o=filter?.selectedOptions[0];cover.textContent=o?.textContent.match(/TH\s*[\d.]+/)?.[0]||'FMHSP';cover.style.background='linear-gradient(135deg,hsl('+(((filter?.selectedIndex||0)*47+245)%360)+' 45% 42%),#161616)';document.querySelectorAll('#spAlbums button').forEach(b=>b.title=b.textContent)}sync();filter?.addEventListener('change',sync);for(const id of ['workspace','midiEdit137']){const e=$(id);if(e)right.prepend(e)} });</script>
+<style id="spFinalLayout">
+html,body{margin:0!important;padding:0!important;background:#000!important;max-width:none!important;width:100%!important}
+#spTop{position:fixed;top:0;left:0;right:0;z-index:1100;height:64px}
+#spShell{position:fixed;inset:64px 8px 100px;display:grid!important;grid-template-columns:80px minmax(0,1fr) minmax(320px,27.5vw)!important;margin:0!important;gap:8px;align-items:stretch;overflow:hidden;z-index:900;background:#000}
+#spLeft,#spCenter,#spRight{position:static!important;max-height:none!important;height:100%;box-sizing:border-box;overflow:auto!important;background:#121212}
+#spCenter{padding:0!important}#spHero{margin:0!important;border-radius:8px 8px 0 0;min-height:240px;background:linear-gradient(135deg,#382879,#30236a)}
+#spCenter #library255{border:0!important;background:linear-gradient(#24203c,#121212 180px)!important;padding:20px!important}
+#spCenter #libRows255{max-height:none!important;overflow:visible!important}
+#spRight #spStudio{display:block!important;margin:8px 0!important;overflow:auto}
+#spRight #spStudio>*{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+#spRight #spStudio svg{max-width:100%;height:auto}
+#spRight #workspace{display:block!important}
+#transportControls{height:100px!important;box-sizing:border-box;overflow:auto!important;background:#000!important;z-index:1200!important}
+body>header{display:none!important}
+@media(max-width:800px){#spShell{grid-template-columns:64px minmax(0,1fr) 240px!important}}
+</style><script>window.addEventListener('load',()=>{const $=id=>document.getElementById(id),right=$('spRight'),studio=$('spStudio'),center=$('spCenter');if(!right||!studio||!center)return;right.prepend(studio);studio.open=true;for(const id of ['pitchRack28','auxRack25','drumRack14','windRack25','workspace','midiEdit137']){const e=$(id);if(e)studio.append(e)}const title=document.createElement('h3');title.textContent='FMHSP · SOUND STUDIO';right.prepend(title);const play=document.createElement('button');play.textContent='▶';play.style.cssText='background:#1ed760;color:black;border:0;border-radius:50%;width:54px;height:54px;font-size:23px;margin:16px 24px';play.onclick=()=>$('play')?.click();center.insertBefore(play,$('library255'));});</script>
