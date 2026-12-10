@@ -818,3 +818,14 @@ function mode(on){b.classList.toggle('listenMode',on);sw.textContent=on?'스튜�
 sw.onclick=()=>mode(!b.classList.contains('listenMode'));filter?.addEventListener('change',refresh);choice?.addEventListener('change',refresh);if(filter)new MutationObserver(navBuild).observe(filter,{childList:true});if($('nowPlaying26Title'))new MutationObserver(refresh).observe($('nowPlaying26Title'),{childList:true,subtree:true,characterData:true});let on=true;try{on=localStorage.getItem('fmhspListenMode')!=='0'}catch(e){}mode(on);
 });
 </script>
+<style id="listenCorePreserve">
+body.listenMode>#pitchRack28,body.listenMode>#auxRack25,body.listenMode>#drumRack14,body.listenMode>#windRack25,body.listenMode>#workspace{display:block!important;margin:8px 310px 8px 200px!important;width:auto!important;max-width:none!important;min-width:0!important;box-sizing:border-box}
+body.listenMode>#workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px}
+body.listenMode #workspace #leftPane,body.listenMode #workspace #rightPane{min-width:0!important;width:auto!important;max-width:none!important}
+body.listenMode>#library255{margin-bottom:12px!important}
+body.listenMode{padding-bottom:150px!important}
+body.listenMode #listenHero{margin-top:12px!important}
+body.listenMode{padding-top:68px!important}
+@media(max-width:900px){body.listenMode>#pitchRack28,body.listenMode>#auxRack25,body.listenMode>#drumRack14,body.listenMode>#windRack25,body.listenMode>#workspace{margin-right:0!important}}
+@media(max-width:600px){body.listenMode>#pitchRack28,body.listenMode>#auxRack25,body.listenMode>#drumRack14,body.listenMode>#windRack25,body.listenMode>#workspace{margin-left:0!important}}
+</style><script>window.addEventListener('load',()=>{const hero=document.getElementById('listenHero'),lib=document.getElementById('library255');if(hero&&lib&&lib.parentNode===document.body){document.body.insertBefore(hero,lib);for(const id of ['pitchRack28','auxRack25','drumRack14','windRack25','workspace']){const e=document.getElementById(id);if(e&&e.parentNode===document.body)document.body.insertBefore(e,hero)}}});</script>
