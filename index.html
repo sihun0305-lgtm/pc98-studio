@@ -967,3 +967,21 @@ body.spOriginal{overflow:auto!important}
 #spCenter>button{margin:12px 16px!important}
 </style>
 <script id="spPlayingAlbumSync">window.addEventListener('load',()=>{const $=id=>document.getElementById(id),code=$('work21code'),name=$('work21name'),shell=$('spShell'),cover=$('spHeroCover');if(!code||!shell||!cover)return;function sync(){const raw=code.textContent.trim();const match=raw.match(/TH\s*([\d.]+)/i);if(!match)return;const key=match[1].replace(/\./g,'');const buttons=[...document.querySelectorAll('#spAlbums button')];const btn=buttons.find(b=>{const m=b.textContent.match(/TH\s*([\d.]+)/i);return m&&m[1].replace(/\./g,'')===key});const color=btn?.querySelector('.spCover')?.style.getPropertyValue('--albumColor')||'#555';shell.style.setProperty('--spAlbum',color);cover.style.setProperty('--albumColor',color);cover.textContent='TH '+match[1];const title=$('spTitle');if(title)title.textContent=btn?.querySelector('span:not(.spCover)')?.textContent||name?.textContent||raw;const mini=$('spMiniCover');if(mini){mini.style.background=color;mini.textContent='TH '+match[1]}}for(const e of [code,name,$('nowPlaying26Title')])if(e)new MutationObserver(sync).observe(e,{childList:true,subtree:true,characterData:true});sync()});</script>
+<style id="spUnifiedCenter">
+#spCenter{font-family:Arial,"Malgun Gothic",sans-serif!important;gap:12px!important;padding:16px!important}
+#spCenter #spHero,#spCenter #library255,#spCenter #work21{border:0!important;box-shadow:none!important;border-radius:8px!important}
+#spCenter #library255,#spCenter #work21{background:rgba(0,0,0,.16)!important;padding:16px!important;align-self:start}
+#spCenter #work21 *,#spCenter #library255 *,#spCenter #spHero *{font-family:Arial,"Malgun Gothic",sans-serif!important;text-shadow:none!important}
+#spCenter #work21 .work21head,#spCenter #library255 summary{font-size:13px!important;font-weight:700!important;letter-spacing:.4px;color:#ddd!important;border-color:#ffffff20!important}
+#spCenter #work21 .work21body,#spCenter #work21 .work21info{background:transparent!important;width:100%!important;max-width:none!important;min-width:0!important}
+#spCenter #work21song,#spCenter #work21name{color:#fff!important;max-width:none!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
+#spCenter #work21song{font-size:24px!important;line-height:1.3!important}
+#spCenter #work21jp,#spCenter #work21char,#spCenter #work21code,#spCenter #work21next{color:#bbb!important}
+#spCenter #work21 .work21foot{border-color:#ffffff20!important;background:transparent!important}
+#spCenter #libRows255 *{border-color:#ffffff12!important;box-shadow:none!important}
+#spCenter #libRows255 [role=option],#spCenter #libRows255 button{background:transparent!important;color:#eee!important;border-radius:5px!important}
+#spCenter #libRows255 [role=option]:hover,#spCenter #libRows255 button:hover{background:#ffffff12!important}
+#spCenter #libRows255 [aria-selected=true],#spCenter #libRows255 .active{color:#ff7300!important;background:#ffffff0d!important}
+#spCenter #libTools255 button,#spCenter #libTools255 select{background:#ffffff10!important;border:1px solid #ffffff20!important;color:#fff!important;border-radius:6px!important}
+#spCenter #spHero h1{line-height:1.12!important;letter-spacing:-1px!important}
+</style>
