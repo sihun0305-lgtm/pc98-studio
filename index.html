@@ -870,3 +870,13 @@ body>header{display:none!important}
 #transportControls #seek{accent-color:#f5a34d!important}
 #spLeft .spCover,#spHeroCover{background:linear-gradient(135deg,#454545,#161616)!important;color:white!important}
 </style>
+<style id="spBackgroundFix">
+body{overflow:hidden!important}
+#spShell{background:#000!important}
+body.spReady> :not(#spShell):not(#spTop):not(#transportControls):not(#spTools):not(dialog):not(script):not(style):not(link){visibility:hidden!important}
+#spTools{position:fixed;right:12px;top:12px;z-index:1300;color:white;background:#282828;border:0;border-radius:8px;padding:8px}
+body.spOriginal> :not(#spShell):not(#spTop){visibility:visible!important}
+body.spOriginal #spShell,body.spOriginal #spTop{position:static!important;height:auto!important;overflow:visible!important}
+body.spOriginal{overflow:auto!important}
+#spLeft .spCover,#spHeroCover{background:linear-gradient(135deg,var(--albumColor,#444),#151515)!important}
+</style><script>window.addEventListener('load',()=>{const $=id=>document.getElementById(id),filter=$('libWork255');if(!$('spShell'))return;document.body.classList.add('spReady');const colors={'04':'#8541a0','05':'#ad536d','06':'#a52d38','07':'#a6b6d4','075':'#805b99','08':'#393c89','09':'#b56a91','10':'#758c3d','105':'#bd8744','11':'#753d51','12':'#427e99','13':'#587e79','14':'#a4434e','15':'#596db0','16':'#ba8552','17':'#785c91','18':'#51978d','19':'#a67a45','20':'#526eab'};function color(t){return colors[t.match(/TH\s*(\d+)/i)?.[1]]||'#555'}function paint(){document.querySelectorAll('#spAlbums button').forEach(b=>{const c=b.querySelector('.spCover');if(c)c.style.setProperty('--albumColor',color(b.textContent))});$('spHeroCover')?.style.setProperty('--albumColor',color(filter?.selectedOptions[0]?.textContent||''))}paint();filter?.addEventListener('change',paint);if($('spAlbums'))new MutationObserver(paint).observe($('spAlbums'),{childList:true});const b=document.createElement('button');b.id='spTools';b.textContent='전체 설정';b.onclick=()=>document.body.classList.toggle('spOriginal');document.body.append(b)});</script>
