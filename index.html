@@ -820,3 +820,9 @@ function refresh(){$('spTitle').textContent=filter.selectedOptions[0]?.textConte
 albums();refresh();new MutationObserver(albums).observe(filter,{childList:true});filter.addEventListener('change',refresh);choice?.addEventListener('change',refresh);if($('nowPlaying26Title'))new MutationObserver(refresh).observe($('nowPlaying26Title'),{childList:true,subtree:true,characterData:true});
 });
 </script>
+<style id="spPianoWhiteLamp">
+#spTop{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#080808;color:white;font:700 18px Arial,sans-serif}
+#spTop #transportLamp{width:34px!important;height:34px!important;flex:none;background:repeating-conic-gradient(#fff 0 8deg,transparent 8deg 20deg)!important;border:2px solid #fff!important;opacity:1!important}
+#spCenter #midiEdit137{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box;margin:10px 0!important;position:static!important}
+#spCenter #meRoll{height:260px!important;min-height:260px!important}
+</style><script>window.addEventListener('load',()=>{const shell=document.getElementById('spShell'),center=document.getElementById('spCenter'),lamp=document.getElementById('transportLamp'),editor=document.getElementById('midiEdit137'),studio=document.getElementById('spStudio');if(!shell||!center)return;const top=document.createElement('div');top.id='spTop';if(lamp)top.append(lamp);const label=document.createElement('span');label.textContent='FMHSP';top.append(label);shell.before(top);if(editor){center.insertBefore(editor,studio||document.getElementById('library255'));editor.open=true}});</script>
