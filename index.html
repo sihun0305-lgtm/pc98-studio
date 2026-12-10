@@ -889,3 +889,16 @@ body.spOriginal{overflow:auto!important}
 #spCenter #work21song{overflow-wrap:anywhere;white-space:normal!important}
 @media(max-width:1050px){#spCenter{grid-template-columns:minmax(0,1fr)!important}#spCenter>#work21{grid-column:1}}
 </style><script>window.addEventListener('load',()=>{const c=document.getElementById('spCenter'),w=document.getElementById('work21'),l=document.getElementById('library255');if(c&&w&&l)c.insertBefore(w,l.nextSibling)});</script>
+<style id="spGlassAlbum">
+#spShell{background:radial-gradient(ellipse at 35% 0%,color-mix(in srgb,var(--spAlbum,#555) 30%,#080808),#080808 70%)!important}
+#spHero{background:linear-gradient(125deg,var(--spAlbum,#555),color-mix(in srgb,var(--spAlbum,#555) 30%,#101010) 65%,#141414)!important}
+#spCenter,#spLeft,#spRight{background:rgba(20,20,20,.78)!important;scrollbar-width:thin;scrollbar-color:#555 transparent}
+#spCenter #library255,#spCenter #work21{background:rgba(24,24,24,.68)!important;border:1px solid rgba(255,255,255,.10)!important}
+#spCenter #libRows255,#spRight #spStudio,#spRight #workspace,#spRight #meRoll{max-height:none!important}
+#spCenter #libRows255,#spRight #spStudio,#spRight #workspace{overflow:visible!important}
+#spRight #spStudio details{max-height:none!important}
+#spTop #libSearch255{background:rgba(255,255,255,.10)!important}
+#spHeroCover{box-shadow:0 8px 24px #0005}
+#spHero{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:8px 24px}
+#spHeroCover{grid-row:1/3}#spHero h1{grid-column:2;margin:0!important}#spHero small{grid-column:2;align-self:end}
+</style><script>window.addEventListener('load',()=>{const $=id=>document.getElementById(id),filter=$('libWork255'),cover=$('spHeroCover'),shell=$('spShell');function sync(){if(cover&&shell)shell.style.setProperty('--spAlbum',cover.style.getPropertyValue('--albumColor')||'#555')}sync();filter?.addEventListener('change',sync);if(cover)new MutationObserver(sync).observe(cover,{attributes:true,attributeFilter:['style']});for(const id of ['engine','voice24']){const e=$(id);if(e&&Array.from(e.options).some(o=>o.value==='hybrid')){e.value='hybrid';e.dispatchEvent(new Event('change',{bubbles:true}))}}});</script>
