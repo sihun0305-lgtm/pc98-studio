@@ -322,6 +322,10 @@ function libraryRefresh(){for(const [k,title] of Object.entries(libraryTitles)){
 function librarySave(){try{localStorage.setItem(libraryKey,JSON.stringify(Object.fromEntries(Object.entries(libraryData).filter(([k,v])=>v!==bundledLibrary[k]))));$('libStatus').textContent='저장 완료 · 이 브라우저에서 오프라인 사용 가능'}catch(e){$('libStatus').textContent='브라우저 저장 제한: 현재 세션에 등록됨. 백업 버튼으로 저장하세요.'}libraryRefresh()}
 function libraryValidate(a){if(a.length<14||String.fromCharCode(...a.subarray(0,4))!=='MThd')throw Error('표준 MIDI 파일이 아닙니다');if(a.length>2*1024*1024)throw Error('곡당 2MB 제한');}
 function libraryEncode(a){let b='';for(let i=0;i<a.length;i+=8192)b+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(b)}
+// Personal Pristine Beat MIDI replacement; original bundled copy remains intact.
+window.haspPristineImport36=async function(file){const a=new Uint8Array(await file.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>n.program===116&&!isDrum(n.ch)))throw Error('타이코 프로그램 116이 없는 MIDI입니다.');libraryData.pristine={data:libraryEncode(a),credit:'개인 등록 / 채보 제작자 미확인',file:file.name};librarySave();return notes.length;};
+window.haspPristineReset36=function(){libraryData.pristine=bundledLibrary.pristine;librarySave();};
+
 $('libFile').onchange=async()=>{try{const f=$('libFile').files[0];if(!f)return;const credit=$('libCredit').value.trim();if(!credit)throw Error('채보 제작자 이름을 입력하세요');const a=new Uint8Array(await f.arrayBuffer());libraryValidate(a);libraryData[$('libChoice').value]={data:libraryEncode(a),credit,file:f.name};librarySave()}catch(e){$('libStatus').textContent=e.message}finally{$('libFile').value=''}};
 $('libRemove').onclick=()=>{delete libraryData[$('libChoice').value];librarySave()};
 $('libExport').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(libraryData)],{type:'application/json'}));a.href=u;a.download='PC98_Touhou_Library.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
@@ -789,8 +793,6 @@ window.pc98EditorSong=async function(){const k=$('demoChoice').value;if(k==='lib
 
 window.pc98EditorClock=()=>({time:audio?audio.currentTime:ac?Math.max(0,ac.currentTime-started):0,active:mode==='music'||!!audio,paused:paused});
 
-// Personal Pristine Beat MIDI replacement; original bundled copy remains intact.
-window.haspPristineImport36=async function(file){const a=new Uint8Array(await file.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>n.program===116&&!isDrum(n.ch)))throw Error('타이코 프로그램 116이 없는 MIDI입니다.');libraryData.pristine={data:libraryEncode(a),credit:'개인 등록 / 채보 제작자 미확인',file:file.name};librarySave();return notes.length;};
-window.haspPristineReset36=function(){libraryData.pristine=bundledLibrary.pristine;librarySave();};
+
 
 })().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
