@@ -789,8 +789,8 @@ window.pc98EditorSong=async function(){const k=$('demoChoice').value;if(k==='lib
 
 window.pc98EditorClock=()=>({time:audio?audio.currentTime:ac?Math.max(0,ac.currentTime-started):0,active:mode==='music'||!!audio,paused:paused});
 
-})().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
-
 // Personal Pristine Beat MIDI replacement; original bundled copy remains intact.
 window.haspPristineImport36=async function(file){const a=new Uint8Array(await file.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>n.program===116&&!isDrum(n.ch)))throw Error('타이코 프로그램 116이 없는 MIDI입니다.');libraryData.pristine={data:libraryEncode(a),credit:'개인 등록 / 채보 제작자 미확인',file:file.name};librarySave();return notes.length;};
 window.haspPristineReset36=function(){libraryData.pristine=bundledLibrary.pristine;librarySave();};
+
+})().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
