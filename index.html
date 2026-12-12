@@ -1432,3 +1432,28 @@ body.haspStudio47 #studioPlaying60{background:#14172a!important;border-color:#69
 <script id="haspStudioReferenceLogic65">
 window.addEventListener('load',()=>{if(!window.haspStudio47)return;const legend=document.getElementById('keysLegend19');if(legend)legend.textContent='KEY ON: LIME / LEVEL: BLUE';const grid=document.getElementById('f61codes');if(!grid)return;const children=Array.from(grid.children);for(let row=0;row<4;row++)for(let col=0;col<22;col++){const e=children[row*22+col];if(!e)continue;e.style.gridColumn=String(col+1);e.style.gridRow=row===0&&col>0?'1 / span 2':String(row+1)}});
 </script>
+
+<style id="haspFmdspProportion66">
+body.haspStudio47 #fmdspReference66{position:relative;container-type:inline-size;width:100%;aspect-ratio:735/315;box-sizing:border-box;background:#000;color:#8999df;overflow:hidden;flex:none}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title{position:absolute;inset:3.2% 1.2% auto; height:10.8%;margin:0!important;padding:0 0 .5cqw!important;gap:1cqw!important;align-items:center!important;border-bottom:1px solid #626eae!important;box-sizing:border-box}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title b{flex:0 0 26%;font-size:5.1cqw!important;letter-spacing:-.4cqw!important;line-height:1!important;transform:scaleX(1.06);transform-origin:left}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title small{font-size:1.55cqw!important;line-height:1.15!important;letter-spacing:-.07cqw!important;white-space:nowrap}
+body.haspStudio47 #fmdspReference66 #fmdspConsole61{position:absolute;inset:17.5% 1.2% 2.5%;display:grid!important;grid-template-columns:64.5% minmax(0,1fr)!important;gap:1.5%!important;min-height:0!important;height:auto!important;padding:0 0 .8cqw!important;margin:0!important;border-bottom:2px solid #5366b8!important;box-sizing:border-box}
+body.haspStudio47 #fmdspReference66 .f61left{position:relative;display:block!important;min-width:0}
+body.haspStudio47 #fmdspReference66 .f61driver{position:absolute;top:4%;left:0;right:0;display:grid;grid-template-columns:19% minmax(0,1fr);gap:.3cqw 1cqw!important;font-size:2.05cqw!important;line-height:1.25!important}
+body.haspStudio47 #fmdspReference66 .f61driver output{font-size:2.3cqw!important;line-height:1.15!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.haspStudio47 #fmdspReference66 .f63motion{position:absolute;top:43%;left:0;right:0;display:grid!important;grid-template-columns:16% minmax(0,1fr)!important;gap:1.5cqw!important;align-items:start!important}
+body.haspStudio47 #fmdspReference66 #f63wheel{width:9.5cqw!important;height:9.5cqw!important;max-width:100%}
+body.haspStudio47 #fmdspReference66 .f61progress{height:1.35cqw!important;margin:0 1.5cqw .5cqw 1cqw}
+body.haspStudio47 #fmdspReference66 .f61buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45cqw!important}
+body.haspStudio47 #fmdspReference66 .f61buttons button{font-size:1.85cqw!important;letter-spacing:-.09cqw!important;padding:.25cqw 0!important;line-height:1.15!important;white-space:nowrap;border:0!important;text-align:left;background:transparent!important}
+body.haspStudio47 #fmdspReference66 .f61left>div:last-child{position:absolute;bottom:1%;left:0;right:0;border-left:.8cqw solid #8496ea;padding-left:1cqw;font-size:1.7cqw!important;line-height:1.1!important}
+body.haspStudio47 #fmdspReference66 #f61load{font-size:3.1cqw!important;font-family:monospace!important;font-weight:normal!important;margin-left:1cqw}
+body.haspStudio47 #fmdspReference66 .f61stats{display:grid!important;grid-template-rows:repeat(6,minmax(0,1fr));gap:.8cqw!important;align-content:stretch!important;min-width:0}
+body.haspStudio47 #fmdspReference66 .f61stat{border-left:.8cqw solid #8295e4!important;padding:0 0 0 .65cqw!important;gap:.3cqw!important;min-height:0;overflow:hidden}
+body.haspStudio47 #fmdspReference66 .f61stat label{font-size:1.65cqw!important;line-height:1.05!important;letter-spacing:-.07cqw!important;max-width:46%}
+body.haspStudio47 #fmdspReference66 .f61stat canvas{width:56%!important;height:100%!important;max-height:4.4cqw!important;object-fit:contain;object-position:right}
+</style>
+<script id="haspFmdspProportionLogic66">
+window.addEventListener('load',()=>{if(!window.haspStudio47)return;const title=document.getElementById('fmdsp15Title'),panel=document.getElementById('fmdspConsole61');if(!title||!panel)return;const wrap=document.createElement('div');wrap.id='fmdspReference66';title.before(wrap);wrap.append(title,panel);const subtitle=title.querySelector('small');if(subtitle)subtitle.innerHTML='HASP / FM + PCM HYBRID SOUND PROCESSOR<br>MUSIC FILE SELECTOR &amp; STATUS DISPLAY';const stats=panel.querySelector('.f61stats');if(stats&&stats.children.length===5){const row=document.createElement('div');row.className='f61stat';const label=document.createElement('label');label.textContent='VOLUME';const cv=document.createElement('canvas');cv.width=112;cv.height=23;row.append(label,cv);stats.insertBefore(row,stats.lastElementChild);const ctx=cv.getContext('2d'),segments=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'],coords={a:[3,1,7,2],b:[10,3,2,7],c:[10,12,2,7],d:[3,19,7,2],e:[1,12,2,7],f:[1,3,2,7],g:[3,10,7,2]};const vol=document.getElementById('vol128');const update=()=>{if(!vol)return;const v=Math.round(100*(+vol.value-(+vol.min||0))/Math.max(.001,(+vol.max||100)-(+vol.min||0)));const str=String(v).padStart(3,'0');ctx.clearRect(0,0,112,23);for(let i=0;i<str.length;i++)for(const [k,p] of Object.entries(coords)){ctx.fillStyle=segments[+str[i]].includes(k)?'#91a5f6':'#171c36';ctx.fillRect(73+i*13+p[0],p[1],p[2],p[3])}cv.setAttribute('aria-label',v+' percent')};vol?.addEventListener('input',update);update()}});
+</script>
