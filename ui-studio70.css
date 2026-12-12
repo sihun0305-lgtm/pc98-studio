@@ -229,3 +229,53 @@ body.haspStudio47 #fmdspReference66 .f61stat label{font-size:2cqw!important}
 body.haspStudio47 #fmdspReference66 .f67cpu span{font-size:1.9cqw!important}
 body.haspStudio47 #f61codes{font-size:clamp(6px,1.65cqw,12px)!important}
 body.haspStudio47 #f61codes .f61label{font-size:clamp(6px,1.8cqw,12px)!important}
+
+
+/* FMDSP header: reserve real layout space, use compact bitmap-style type. */
+@font-face {
+  font-family: "HASP Terminal";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+body.haspStudio47 #fmdspReference66 {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.1cqw;
+  padding: 1.5cqw 1.2% 1.1cqw;
+}
+body.haspStudio47 #fmdspReference66,
+body.haspStudio47 #fmdspReference66 * {
+  font-family: "HASP Terminal", "Lucida Console", monospace !important;
+}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-columns: 27% minmax(0, 1fr) !important;
+  align-items: center !important;
+  padding: 0 0 1.1cqw !important;
+  overflow: visible !important;
+  border-bottom: 1px solid #626eae !important;
+}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title b {
+  font-size: 5.2cqw !important;
+  line-height: 1.15 !important;
+  font-weight: 400 !important;
+}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title small {
+  font-size: 1.65cqw !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+body.haspStudio47 #fmdspReference66 #fmdspConsole61 {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
