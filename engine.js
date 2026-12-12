@@ -148,13 +148,13 @@ function keyboard(c,notes){
   if(keyBlack28.has(k%12)){black.push([white,k]);continue;}
   const l=edge(white),r=edge(white+1);
   x.fillStyle=notes.has(k)?activeColor:'#e6e3dc';
-  keyShape(l,1,Math.max(1,r-l-(white<n-1?1:0)),h-2,studio?2.4:1.5);
+  keyShape(l,1,Math.max(1,r-l-(white<n-1?1:0)),h-2,studio?3.5:1.5);
   white++;
  }
  for(const [i,k] of black){
   const center=edge(i),bw=Math.max(1,Math.floor(w/n*.62));
   const l=Math.max(0,center-Math.floor(bw/2)),r=Math.min(w,center+Math.ceil(bw/2));
-  x.fillStyle=notes.has(k)?activeColor:'#121010';keyShape(l,1,r-l,Math.round((h-2)*.60),studio?1.7:1);
+  x.fillStyle=notes.has(k)?activeColor:'#121010';keyShape(l,1,r-l,Math.round((h-2)*.60),studio?2.6:1);
  }
 }
 const strips=names.map((n,i)=>{let el=document.createElement('div');el.className='strip';el.innerHTML='<span>'+String(i).padStart(2,'0')+'</span><div class="bar"><b></b></div><span>'+n.replace('RHY-','')+'</span>';document.getElementById('mixboard').append(el);return el.querySelector('b')});const waveL=new Float32Array(256),waveR=new Float32Array(256);function scope(c,i){let x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#080911';x.fillRect(0,0,w,h);x.strokeStyle='#2b304b';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();if(!meters[i])return;meters[i][0].getFloatTimeDomainData(waveL);meters[i][1].getFloatTimeDomainData(waveR);x.strokeStyle='#a2b1ff';x.beginPath();for(let j=0;j<256;j++){let y=h/2-Math.max(-1,Math.min(1,(waveL[j]+waveR[j])*1.5))*h*.46; if(j===0)x.moveTo(0,y);else x.lineTo(j*w/255,y)}x.stroke();}const smoothMeters28=Array.from({length:21},()=>[0,0]),spectrum28=[new Float32Array(21),new Float32Array(21)];let dt28=.2;function smooth28(prev,next){return prev+(next-prev)*(1-Math.exp(-dt28/(next>prev?.075:.24)))}const specBands29=24,specState29=[new Float32Array(24),new Float32Array(24)],specPeak29=[new Float32Array(24),new Float32Array(24)];const specHold2718=[new Float64Array(24),new Float64Array(24)];let specBounds29=null,specRate29=0,specLast29=0,specCtx29=null;
