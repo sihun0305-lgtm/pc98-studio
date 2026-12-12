@@ -279,3 +279,14 @@ body.haspStudio47 #fmdspReference66 #fmdspConsole61 {
   height: auto !important;
   min-height: 0 !important;
 }
+
+/* Explicit font override for legacy high-specificity selectors. */
+body.haspStudio47 #fmdspReference66 #fmdsp15Title b,
+body.haspStudio47 #fmdspReference66 #fmdsp15Title small,
+body.haspStudio47 #fmdspReference66 #fmdspConsole61,
+body.haspStudio47 #fmdspReference66 #fmdspConsole61 *,
+body.haspStudio47 #f61codes,
+body.haspStudio47 #f61codes * {
+  font-family: "HASP Terminal", "Lucida Console", monospace !important;
+  font-weight: 400 !important;
+}
