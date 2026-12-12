@@ -198,7 +198,7 @@ body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:clamp(
 body.haspStudio47 #workspace .meter i,body.haspStudio47 #workspace .meter b,body.haspStudio47 #mixboard .bar b,body.haspStudio47 #mixboard .bar::before{background:#8296ed!important;background-image:none!important;box-shadow:none!important}
 
 /* Studio 77: compact fixed-width typography with explicit text lanes. */
-body.haspStudio47 #fmdspReference66,body.haspStudio47 #fmdspReference66 *,body.haspStudio47 #f61codes,body.haspStudio47 #workspace .blockTitle,body.haspStudio47 #mixScale,body.haspStudio47 #mixboard .strip,body.haspStudio47 #channels .info,body.haspStudio47 #keysLegend19{font-family:"Lucida Console","DejaVu Sans Mono","Courier New",monospace!important;font-stretch:normal!important;letter-spacing:0!important}
+body.haspStudio47 #fmdspReference66,body.haspStudio47 #fmdspReference66 *,body.haspStudio47 #f61codes,body.haspStudio47 #workspace .blockTitle,body.haspStudio47 #mixScale,body.haspStudio47 #mixboard .strip,body.haspStudio47 #channels .info,body.haspStudio47 #keysLegend19{font-family:"HASP Dot 78","Lucida Console",monospace!important;font-stretch:normal!important;letter-spacing:0!important}
 body.haspStudio47 #fmdspReference66 #fmdsp15Title{display:grid!important;grid-template-columns:27% minmax(0,1fr);gap:1.4cqw!important;align-items:center!important}
 body.haspStudio47 #fmdspReference66 #fmdsp15Title b{font-size:5.3cqw!important;font-weight:900!important;line-height:1!important;transform:none!important;white-space:nowrap;min-width:0}
 body.haspStudio47 #fmdspReference66 #fmdsp15Title small{min-width:0;font-size:1.62cqw!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -217,3 +217,15 @@ body.haspStudio47 #codeBlock{container-type:inline-size}
 body.haspStudio47 #f61codes{grid-template-columns:minmax(39px,11%) repeat(21,minmax(0,1fr))!important;font-size:clamp(4px,1.23cqw,9px)!important;line-height:1.2!important}
 body.haspStudio47 #f61codes>span:not(.f61ring){min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip}
 body.haspStudio47 #f61codes .f61label{font-size:clamp(5px,1.5cqw,10px)!important}
+
+/* Narrow 6x8 pixel typeface, with local fallback; no layout changes to other UI. */
+@font-face{font-family:"HASP Dot 78";src:url("https://cdn.jsdelivr.net/npm/@fontsource/vt323/files/vt323-latin-400-normal.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:400}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title b{font-weight:400!important;font-size:6.4cqw!important}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title small{font-size:2.1cqw!important}
+body.haspStudio47 #fmdspReference66 .f61driver span{font-size:2.1cqw!important}
+body.haspStudio47 #fmdspReference66 .f61driver output{font-size:2.6cqw!important}
+body.haspStudio47 #fmdspReference66 .f61buttons button{font-size:2.05cqw!important}
+body.haspStudio47 #fmdspReference66 .f61stat label{font-size:2cqw!important}
+body.haspStudio47 #fmdspReference66 .f67cpu span{font-size:1.9cqw!important}
+body.haspStudio47 #f61codes{font-size:clamp(6px,1.65cqw,12px)!important}
+body.haspStudio47 #f61codes .f61label{font-size:clamp(6px,1.8cqw,12px)!important}
