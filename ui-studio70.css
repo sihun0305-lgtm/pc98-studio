@@ -290,3 +290,14 @@ body.haspStudio47 #f61codes * {
   font-family: "HASP Terminal", "Lucida Console", monospace !important;
   font-weight: 400 !important;
 }
+
+/* Keep the entire status display in normal layout flow. */
+body.haspStudio47 #fmdspReference66{aspect-ratio:auto!important;overflow:visible!important;grid-template-rows:auto auto!important;padding-bottom:1.5cqw!important}
+body.haspStudio47 #fmdspReference66 #fmdspConsole61{display:grid!important;align-items:stretch!important;min-height:23cqw!important; padding:0 0 1.5cqw!important;border-bottom:1px solid #5366b8!important}
+body.haspStudio47 #fmdspReference66 .f61left{display:grid!important;grid-template-rows:auto 1fr auto;gap:1cqw!important;align-content:stretch!important}
+body.haspStudio47 #fmdspReference66 .f61left>.f61driver,body.haspStudio47 #fmdspReference66 .f61left>.f63motion,body.haspStudio47 #fmdspReference66 .f61left>div:last-child{position:static!important;inset:auto!important}
+body.haspStudio47 #fmdspReference66 .f61left>div:last-child{align-self:end;min-height:4.2cqw!important;padding-bottom:.4cqw!important}
+body.haspStudio47 #fmdspReference66 .f61stats{grid-template-rows:repeat(6,minmax(3.5cqw,auto))!important;gap:.5cqw!important}
+body.haspStudio47 #fmdspReference66 .f61stat{min-height:3.5cqw!important}
+body.haspStudio47 #fmdspReference66 .f61stat canvas{height:3.5cqw!important}
+body.haspStudio47 #fmdspReference66 .f67cpu canvas{height:4.2cqw!important}
