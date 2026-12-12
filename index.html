@@ -1368,3 +1368,33 @@ body.haspStudio47 #studioModuleBank62 #auxRack25 label,body.haspStudio47 #studio
 <script id="haspStudioModules62">
 window.addEventListener('load',()=>{if(!window.haspStudio47)return;const strip=document.getElementById('studioPlaying60'),pitch=document.getElementById('pitchRack28'),aux=document.getElementById('auxRack25');if(!strip||!pitch||!aux)return;const bank=document.createElement('div');bank.id='studioModuleBank62';strip.append(bank);bank.append(pitch,aux);});
 </script>
+
+<style id="haspStudioSlim63">
+body.haspStudio47 header{padding:3px 100px 3px 9px!important;margin-bottom:2px!important;gap:7px!important}
+body.haspStudio47 header .brand{font-size:16px!important}
+body.haspStudio47 header .sub,body.haspStudio47 header .driverline,body.haspStudio47 header .versionline{font-size:7px!important;line-height:1!important;margin:1px 0!important;padding:0!important}
+body.haspStudio47 #haspStudioLogo53{width:27px!important;height:27px!important}
+body.haspStudio47 #appNav148{padding:2px 6px!important;gap:4px!important;margin:0 0 3px!important;min-height:0!important}
+body.haspStudio47 #appNav148 button{padding:4px 10px!important;min-height:25px!important;font-size:11px!important;margin:0!important}
+body.haspStudio47 #transportControls{padding:4px 6px!important;gap:4px!important;margin:3px 0!important;min-height:0!important;border-radius:2px!important}
+body.haspStudio47 #nowPlaying26{min-height:0!important;padding:3px 6px!important;margin:0!important;line-height:1.2!important;border-radius:0!important}
+body.haspStudio47 #nowPlaying26Title{font-size:15px!important;line-height:1.2!important}
+body.haspStudio47 #nowPlaying26Label{font-size:8px!important;margin-right:6px!important}
+body.haspStudio47 #transportControls>button{height:25px!important;min-width:28px!important;padding:0 6px!important;font-size:10px!important;border-radius:2px!important}
+body.haspStudio47 #transportControls>#play{min-width:58px!important}
+body.haspStudio47 #transportControls #cd21{padding:2px 6px!important;min-height:0!important;line-height:1.1!important}
+body.haspStudio47 #positionRead{font-size:13px!important}
+body.haspStudio47 #cd21 small{font-size:7px!important}
+body.haspStudio47 #transportControls details{margin:0!important;padding:0!important;min-height:0!important}
+body.haspStudio47 #transportControls details>summary{font-size:9px!important;padding:3px 6px!important;min-height:0!important}
+body.haspStudio47 #heritage24{padding:2px 5px!important;margin:2px 0!important;min-height:0!important;font-size:9px!important;line-height:1.1!important}
+body.haspStudio47 #heritage24 select{padding:0 3px!important;min-height:18px!important;font-size:9px!important}
+body.haspStudio47 .f63motion{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;align-items:center}
+body.haspStudio47 #f63wheel{width:34px;height:34px;display:block;transform-origin:center;animation:f63spin 3.2s steps(32,end) infinite;animation-play-state:paused}
+body.haspStudio47 #f63wheel.running{animation-play-state:running}
+@keyframes f63spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body.haspStudio47 #f63wheel{animation:none}}
+</style>
+<script id="haspStudioSlimLogic63">
+window.addEventListener('load',()=>{if(!window.haspStudio47)return;const panel=document.getElementById('fmdspConsole61'),track=document.getElementById('cdTrack21');if(!panel||!track)return;const prog=panel.querySelector('.f61progress'),controls=prog?.parentElement;if(!controls)return;const row=document.createElement('div');row.className='f63motion';controls.before(row);const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.id='f63wheel';svg.setAttribute('viewBox','0 0 40 40');svg.setAttribute('aria-hidden','true');for(let i=0;i<32;i++){const line=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:20,y1:2,x2:20,y2:i%4===0?12:9,stroke:i%8<4?'#8a9bf0':'#333e78','stroke-width':1.6,transform:'rotate('+i*11.25+' 20 20)'}))line.setAttribute(k,v);svg.append(line)}row.append(svg,controls);const sync=()=>svg.classList.toggle('running',/·\s*PLAY\s*$/.test(track.textContent)&&!document.hidden);new MutationObserver(sync).observe(track,{childList:true,characterData:true,subtree:true});document.addEventListener('visibilitychange',sync);sync();});
+</script>
