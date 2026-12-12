@@ -196,3 +196,24 @@ body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:clamp(
 
 /* Studio 73: uniform FMDSP blue peak meters. */
 body.haspStudio47 #workspace .meter i,body.haspStudio47 #workspace .meter b,body.haspStudio47 #mixboard .bar b,body.haspStudio47 #mixboard .bar::before{background:#8296ed!important;background-image:none!important;box-shadow:none!important}
+
+/* Studio 77: compact fixed-width typography with explicit text lanes. */
+body.haspStudio47 #fmdspReference66,body.haspStudio47 #fmdspReference66 *,body.haspStudio47 #f61codes,body.haspStudio47 #workspace .blockTitle,body.haspStudio47 #mixScale,body.haspStudio47 #mixboard .strip,body.haspStudio47 #channels .info,body.haspStudio47 #keysLegend19{font-family:"Lucida Console","DejaVu Sans Mono","Courier New",monospace!important;font-stretch:normal!important;letter-spacing:0!important}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title{display:grid!important;grid-template-columns:27% minmax(0,1fr);gap:1.4cqw!important;align-items:center!important}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title b{font-size:5.3cqw!important;font-weight:900!important;line-height:1!important;transform:none!important;white-space:nowrap;min-width:0}
+body.haspStudio47 #fmdspReference66 #fmdsp15Title small{min-width:0;font-size:1.62cqw!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.haspStudio47 #fmdspReference66 .f61driver{grid-template-columns:21% minmax(0,1fr)!important;gap:.55cqw 1cqw!important}
+body.haspStudio47 #fmdspReference66 .f61driver span{font-size:1.75cqw!important;white-space:nowrap}
+body.haspStudio47 #fmdspReference66 .f61driver output{min-width:0;max-width:100%;font-size:2.1cqw!important;line-height:1.25!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.haspStudio47 #fmdspReference66 .f61buttons{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.35cqw!important;padding-inline:.5cqw}
+body.haspStudio47 #fmdspReference66 .f61buttons button{display:block!important;min-width:0!important;max-width:100%!important;font-size:1.65cqw!important;line-height:1.25!important;padding:.2cqw 0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.haspStudio47 #fmdspReference66 .f61stat{display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,1fr)!important;align-items:center!important;gap:.5cqw!important}
+body.haspStudio47 #fmdspReference66 .f61stat label{display:block;min-width:0;max-width:none!important;font-size:1.55cqw!important;line-height:1.15!important;white-space:pre-line!important;overflow:hidden}
+body.haspStudio47 #fmdspReference66 .f61stat canvas{display:block;min-width:0;width:100%!important;max-width:100%!important;height:100%!important;object-fit:contain}
+body.haspStudio47 #fmdspReference66 .f67cpu{grid-template-columns:32% minmax(0,1fr)!important;gap:.6cqw!important}
+body.haspStudio47 #fmdspReference66 .f67cpu span{font-size:1.55cqw!important;line-height:1.15!important;overflow-wrap:normal}
+body.haspStudio47 #fmdspReference66 .f67cpu canvas{min-width:0;max-width:100%}
+body.haspStudio47 #codeBlock{container-type:inline-size}
+body.haspStudio47 #f61codes{grid-template-columns:minmax(39px,11%) repeat(21,minmax(0,1fr))!important;font-size:clamp(4px,1.23cqw,9px)!important;line-height:1.2!important}
+body.haspStudio47 #f61codes>span:not(.f61ring){min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip}
+body.haspStudio47 #f61codes .f61label{font-size:clamp(5px,1.5cqw,10px)!important}
