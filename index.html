@@ -1305,3 +1305,43 @@ body.haspStudio47 #studioPlaying60 #work21char:empty{display:none}
 <script id="haspStudioFmdspLayout60">
 window.addEventListener('load',()=>{if(!window.haspStudio47)return;const w=document.getElementById('workspace'),info=document.getElementById('work21'),rack=document.getElementById('pitchRack28');if(!w||!info||!rack||document.getElementById('studioPlaying60'))return;const strip=document.createElement('section');strip.id='studioPlaying60';const head=document.createElement('div');head.className='playingHead60';const state=document.createElement('span');state.textContent='READY';head.append(state,document.createTextNode('  /  MUSIC FILE · SOUND MODULE'));const label=document.getElementById('nowPlaying26Label');if(label){const sync=()=>{state.textContent=label.textContent.trim()||'READY'};new MutationObserver(sync).observe(label,{childList:true,characterData:true,subtree:true});sync()}rack.open=false;strip.append(head,info,rack);w.append(strip);});
 </script>
+
+<style id="haspFmdspDetail61">
+body.haspStudio47 #fmdsp15Title{display:flex!important;align-items:end!important;gap:8px!important;border-bottom:2px solid #5366b8!important;padding:0 0 3px!important;background:#000!important}
+body.haspStudio47 #fmdsp15Title b{font:bold clamp(24px,3vw,40px)/.9 monospace!important;letter-spacing:-2px;color:#8da1ff!important;text-shadow:1px 0 #5066c4}
+body.haspStudio47 #fmdsp15Title small{font: bold 9px/1.1 monospace!important;color:#7588da!important}
+body.haspStudio47 #fmdspConsole61{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;border-bottom:2px solid #5366b8;padding:5px 0 6px;color:#8599ee;font: bold 10px monospace}
+body.haspStudio47 #fmdspConsole61 .f61left{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+body.haspStudio47 #fmdspConsole61 .f61driver{display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
+body.haspStudio47 #fmdspConsole61 .f61driver output{color:#b4bff4;overflow-wrap:anywhere}
+body.haspStudio47 #fmdspConsole61 .f61stats{display:grid;gap:4px}
+body.haspStudio47 #fmdspConsole61 .f61stat{display:flex;justify-content:space-between;align-items:center;border-left:4px solid #778ce8;padding-left:5px;gap:4px;min-width:0}
+body.haspStudio47 #fmdspConsole61 .f61stat label{font: bold 9px/1 monospace;white-space:normal}
+body.haspStudio47 #fmdspConsole61 .f61stat canvas{width:clamp(45px,8vw,100px);height:22px;object-fit:contain;object-position:right;image-rendering:pixelated}
+body.haspStudio47 #fmdspConsole61 .f61buttons{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+body.haspStudio47 #fmdspConsole61 button{background:#000!important;border:1px solid #343e70!important;border-radius:0!important;color:#a3b3f7!important;font:bold 10px monospace!important;padding:3px!important}
+body.haspStudio47 #fmdspConsole61 button:hover{color:#fff!important;border-color:#a3b3f7!important}
+body.haspStudio47 #fmdspConsole61 .f61progress{height:7px;background:repeating-linear-gradient(90deg,#22294f 0 2px,#000 2px 3px);position:relative}
+body.haspStudio47 #fmdspConsole61 .f61progress i{display:block;height:100%;background:repeating-linear-gradient(90deg,#879aef 0 2px,#000 2px 3px);width:0}
+body.haspStudio47 #transportView{display:none!important}
+body.haspStudio47 #codeBlock .codeRow{display:none!important}
+body.haspStudio47 #f61codes{display:grid;grid-template-columns:60px repeat(21,minmax(0,1fr));gap:3px 0;align-items:center;font:bold clamp(6px,.7vw,10px)/1.1 monospace;color:#b5b9d0;text-align:center}
+body.haspStudio47 #f61codes .f61label{text-align:left;color:#929bd1}
+body.haspStudio47 #f61codes .f61ring{display:block;width:80%;aspect-ratio:1;margin:auto;border:1px solid #9299b7;border-radius:50%;max-width:20px;background:#000;box-sizing:border-box}
+body.haspStudio47 #f61codes .f61ring.active{background:#8298ef;box-shadow:inset 0 0 0 2px #000}
+body.haspStudio47 #f61codes .f61pan{font-size:9px;color:#8d9cdd}
+@media(max-width:760px){body.haspStudio47 #f61codes{grid-template-columns:48px repeat(21,minmax(0,1fr));font-size:7px}}
+</style>
+<script id="haspFmdspDetailLogic61">
+window.addEventListener('load',()=>{if(!window.haspStudio47)return;const $=id=>document.getElementById(id),title=$('fmdsp15Title'),code=$('codeBlock');if(!title||!code||$('fmdspConsole61'))return;
+const panel=document.createElement('div');panel.id='fmdspConsole61';panel.innerHTML='<div class="f61left"><div class="f61driver"><span>DRIVER ▸</span><output id="f61driver">HASP</output><span>ENGINE ▸</span><output id="f61engine">HYBRID</output></div><div><div class="f61progress"><i></i></div><div class="f61buttons"></div></div><div>VOICE LOAD ▸ <output id="f61load">000</output></div></div><div class="f61stats"></div>';title.after(panel);
+for(const [label,id] of [['▶ PLAY','play'],['■ STOP','stop'],['Ⅱ PAUSE','pauseResume'],['◀ REW','rewind'],['▶ FF','forward']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>$(id)?.click();panel.querySelector('.f61buttons').append(b)}
+const segments={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg','-':'g'},coords={a:[3,1,7,2],b:[10,3,2,7],c:[10,12,2,7],d:[3,19,7,2],e:[1,12,2,7],f:[1,3,2,7],g:[3,10,7,2]};
+const fields=[['PASSED TIME','statTime'],['CLOCK COUNT','statClock'],['VOICE COUNT','statVoices'],['DISPLAY FPS','statFps'],['TRACK NO.','demoChoice']];const canvases=fields.map(([label,id])=>{const row=document.createElement('div');row.className='f61stat';const l=document.createElement('label');l.textContent=label;const c=document.createElement('canvas');c.width=112;c.height=23;c.setAttribute('role','img');row.append(l,c);panel.querySelector('.f61stats').append(row);return [id,c]});
+function digits(c,str){if(c.dataset.last===str)return;c.dataset.last=str;c.setAttribute('aria-label',str);const g=c.getContext('2d');g.clearRect(0,0,112,23);let x=112-str.length*13;for(const ch of str){if(ch==='.'||ch===':'){g.fillStyle='#94a8ff';g.fillRect(x+5,18,2,2);if(ch===':')g.fillRect(x+5,6,2,2)}else for(const [k,p] of Object.entries(coords)){g.fillStyle=(segments[ch]||'').includes(k)?'#91a5f6':'#171c36';g.fillRect(x+p[0],p[1],p[2],p[3])}x+=13}}
+const grid=document.createElement('div');grid.id='f61codes';code.append(grid);const rows={};for(const label of ['ON/OFF','PANPOT','PROGRAM','KEYCODE']){const l=document.createElement('span');l.className='f61label';l.textContent=label;grid.append(l);rows[label]=Array.from({length:21},()=>{const e=document.createElement('span');if(label==='ON/OFF')e.className='f61ring';if(label==='PANPOT')e.className='f61pan';e.textContent=label==='ON/OFF'?'':label==='PANPOT'?'·':'---';grid.append(e);return e})}
+function sync(){if(document.hidden)return;const read=id=>$(id)?.textContent.trim()||'';const put=(e,s)=>{if(e&&e.textContent!==s)e.textContent=s};put($('f61driver'),read('driverName'));put($('f61engine'),read('driverSub'));put($('f61load'),read('statCpu'));const seek=$('seek');if(seek)panel.querySelector('.f61progress i').style.width=(100*(+seek.value||0)/(+seek.max||1))+'%';for(const [id,c] of canvases){let v=read(id);if(id==='demoChoice')v=String(Math.max(0,($(id)?.selectedIndex??-1)+1)).padStart(4,'0');if(id==='statTime'){const sec=Number(v)||0;v=String(Math.floor(sec/60)).padStart(2,'0')+':'+(sec%60).toFixed(2).padStart(5,'0')}digits(c,v.slice(-8))}
+const on=read('onoffLine').split(/\s+/),pg=read('programLine').split(/\s+/),keys=read('keycodeLine').split(/\s+/);for(let i=0;i<21;i++){rows['ON/OFF'][i].classList.toggle('active',on[i]==='●');put(rows.PROGRAM[i],pg[i]||'---');put(rows.KEYCODE[i],keys[i]||'---')}const pans=read('panpotLine').split(/\s+/);for(let i=0;i<21;i++)put(rows.PANPOT[i],pans.length===21?pans[i]:'·')}
+sync();setInterval(sync,200);
+});
+</script>
