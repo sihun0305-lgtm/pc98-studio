@@ -193,3 +193,6 @@ body.haspStudio47 #f61codes .f61ring{display:block!important;box-sizing:border-b
 body.haspStudio47 #f61codes .f61ring::before{width:2px!important;height:37%!important;left:calc(50% - 1px)!important;top:13%!important;transform-origin:50% 100%!important;transition:transform 90ms linear}
 body.haspStudio47 #mixboard .bar b{transition:none!important;will-change:transform;transform-origin:bottom!important}
 body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:clamp(0px,var(--haspPeak70,0%),calc(100% - 1px))}
+
+/* Studio 73: uniform FMDSP blue peak meters. */
+body.haspStudio47 #workspace .meter i,body.haspStudio47 #workspace .meter b,body.haspStudio47 #mixboard .bar b,body.haspStudio47 #mixboard .bar::before{background:#8296ed!important;background-image:none!important;box-shadow:none!important}
