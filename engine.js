@@ -957,7 +957,11 @@ for(const [k,entry] of Object.entries(foxTracks)){
   if(!libGroups255.includes(code)){libGroups255.push(code);$('libWork255').append(new Option(entry.work,code))}
   if(!libAll255.some(x=>x.value==='lib_'+k)){const [jp,ko]=foxTitles[k].split(' | ');libAll255.push({value:'lib_'+k,index:libAll255.length+1,code,work:entry.work,ko,jp,char:'Toby Fox'})}
  }
- libraryRefresh();libRender255();
+ const hopesImport=document.createElement('input');hopesImport.type='file';hopesImport.accept='.mid,.midi';hopesImport.hidden=true;
+const hopesButton=document.createElement('button');hopesButton.type='button';hopesButton.textContent='Hopes and Dreams MIDI 교체';hopesButton.onclick=()=>hopesImport.click();
+$('libFile').parentElement.append(hopesButton,hopesImport);
+hopesImport.onchange=async()=>{try{const f=hopesImport.files[0];if(!f)return;const a=new Uint8Array(await f.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>isDrum(n.ch))||new Set(notes.filter(n=>!isDrum(n.ch)).map(n=>n.ch)).size<4)throw Error('다중 악기 및 드럼 MIDI 필요');libraryData.hopesdreams={data:libraryEncode(a),credit:'Dracula9AntiChapel (user-supplied MIDI)',file:f.name,work:'언더테일',composer:'Toby Fox'};librarySave();libRender255();$('demoChoice').value='lib_hopesdreams';$('demoChoice').dispatchEvent(new Event('change'));$('libStatus').textContent='Hopes and Dreams 다중 악기 채보 교체 완료';}catch(e){$('libStatus').textContent=e.message}finally{hopesImport.value=''}};
+libraryRefresh();libRender255();
 }catch(e){console.warn('Optional Toby Fox library:',e)}
 
 })().catch(e=>{console.error(e);window.fonicaInitError100=String(e.message||e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
