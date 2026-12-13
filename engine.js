@@ -892,4 +892,33 @@ window.pc98EditorClock=()=>({time:audio?audio.currentTime:ac?Math.max(0,ac.curre
 
 
 
+
+/* Fonica 86: actual loaded MIDI credit and horizontal work archive. */
+function archive86(k,actual=false){
+ const key=String(k||'').replace(/^lib_/,'');
+ const opt=options21().find(o=>o.value===k);
+ const credit=$('work21credit86');
+ if(!credit)return;
+ const entry=libraryData[key];
+ const title=actual?nowMeta.title:(opt?.textContent||'곡을 선택해 주세요');
+ const parts=String(title||'').replace(/\s*\[등록\]\s*$/,'').split(/\s*\|\s*/);
+ const main=parts.find(x=>/[가-힣]/.test(x))||parts[0]||'—';
+ $('work21song').textContent=main;
+ const sub=$('work21original341');if(sub)sub.textContent=parts.filter(x=>x!==main).join(' / ');
+ const author=actual?nowMeta.arranger:(entry?.credit||fonicaZun84[key]?.credit||'');
+ credit.textContent=author?' / '+author:'';
+ credit.title=author?'MIDI ARRANGER / '+author:'';
+ if(opt&&!actual&&$('work21code').textContent==='EXTERNAL / STANDBY'){
+ $('work21code').textContent='MIDI / LIBRARY';
+ $('work21name').textContent=entry?.work||opt.parentElement?.label||'음악 라이브러리';
+ $('work21jp').textContent='MIDI LIBRARY';
+ const list=options21(),i=list.indexOf(opt);$('work21pos').textContent=(i+1)+' / '+list.length;
+ $('work21next').textContent='NEXT / '+(list[i+1]?.textContent||'END OF LIBRARY');
+ }
+}
+const archiveShow86=showWork21;showWork21=function(k){archiveShow86(k);archive86(k,false);};
+const archiveMeta86=setNowPlaying;setNowPlaying=function(meta){archiveMeta86(meta);archive86(queue21,true);};
+$('demoChoice').addEventListener('change',()=>{if(!mode)showWork21($('demoChoice').value);});
+archive86(queue21,false);
+
 })().catch(e=>{console.error(e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
