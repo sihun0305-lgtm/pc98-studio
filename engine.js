@@ -1,5 +1,5 @@
 
-(async function(){
+window.fonicaEngineReady1417=(async function(){
 const drumPCM23=PC98_DATA["drumPCM23"];
 let ref23=false, trim23=1, eq23=Array.from({length:21},()=>[0,0]);
 const clamp23=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -981,4 +981,4 @@ hopesImport.onchange=async()=>{try{const f=hopesImport.files[0];if(!f)return;con
 libraryRefresh();libRender255();window.pc98DarkReady?.then(()=>{libraryRefresh();libRender255()}).catch(console.warn);window.addEventListener('fonica-local-midi-updated',()=>{libraryRefresh();libRender255()});
 }catch(e){console.warn('Optional Toby Fox library:',e)}
 
-})().catch(e=>{console.error(e);window.fonicaInitError100=String(e.message||e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;});
+})().catch(e=>{console.error(e);window.fonicaInitError100=String(e.message||e);const el=document.getElementById("status");if(el)el.textContent="INIT ERROR: "+e.message;return false;});
