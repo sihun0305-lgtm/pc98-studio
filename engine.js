@@ -349,7 +349,7 @@ function stringNoise1421(t,d,v,ch,pan,a){
 function pitchString1421(o,t,d,a){
  if(!a||pitchTargets||!o.detune||d<.045)return;
  const q=o.detune,base=q.value,style=a.style;
- if(style==='SLIDE'){const cents=-Math.max(-700,Math.min(700,a.step||3))*100; q.setValueAtTime(base+cents,t);q.linearRampToValueAtTime(base,t+Math.min(.11,d*.55));}
+ if(style==='SLIDE'){const cents=-Math.max(-7,Math.min(7,a.step||3))*100; q.setValueAtTime(base+cents,t);q.linearRampToValueAtTime(base,t+Math.min(.11,d*.55));}
  else if(style==='BEND'){q.setValueAtTime(base,t);q.linearRampToValueAtTime(base+100,t+d*.36);q.setValueAtTime(base+100,t+d*.65);q.linearRampToValueAtTime(base,t+d*.93);}
  else if(style==='VIBRATO'){const begin=t+d*.23,period=1/5.4;for(let at=begin+period/4,j=0;at<t+d-.008&&j<40;at+=period/2,j++){q.linearRampToValueAtTime(base+(j%2?-19:19),at);}q.linearRampToValueAtTime(base,t+d);}
 }
