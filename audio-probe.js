@@ -1,0 +1,4 @@
+class FonicaProbe extends AudioWorkletProcessor {
+ constructor(){super();this.frames=0;this.energy=0;this.samples=0;this.peak=0;this.bad=0;this.lastFrame=-1;this.gaps=0;}
+ process(inputs,outputs){const input=inputs[0]||[],out=outputs[0]||[],n=out[0]?.length||128;if(this.lastFrame>=0&&currentFrame!==this.lastFrame)this.gaps++;this.lastFrame=currentFrame+n;for(const ch of input)for(let i=0;i<ch.length;i++){const x=ch[i];if(!Number.isFinite(x)){this.bad++;continue;}this.energy+=x*x;this.samples++;this.peak=Math.max(this.peak,Math.abs(x));}for(const ch of out)ch.fill(0);this.frames+=n;if(this.frames>=sampleRate/2){this.port.postMessage({frame:currentFrame+n,rms:Math.sqrt(this.energy/Math.max(1,this.samples)),peak:this.peak,bad:this.bad,gaps:this.gaps});this.frames=0;this.energy=0;this.samples=0;this.peak=0;this.bad=0;this.gaps=0;}return true;}
+}registerProcessor('fonica-probe-1437',FonicaProbe);
