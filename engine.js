@@ -98,6 +98,7 @@ function taikoVoice35(ch,n,d,v,t,mpan){const ctx=ac,recorded=pickTaiko59(v);cons
 // SC-88Pro source-bank timbre approximations, not original ROM samples.
 const zunBank85={"14:8":[8300,2.5,2600,1],"81:8":[6700,2,1900,0.92],"16:16":[5900,3,1500,0.94],"56:24":[7900,2.8,2100,1],"49:10":[4800,1.5,1700,0.94],"16:29":[7800,3,2700,0.9],"30:17":[4600,2.8,1600,0.92],"80:18":[6400,2,2200,0.92],"48:10":[5200,1.8,2200,0.95],"61:8":[7700,2.6,2100,0.95],"73:1":[7200,1.8,2900,0.98],"1:8":[9200,2.2,3200,0.96],"48:2":[6500,1.5,2400,0.96],"40:1":[7000,2,2700,0.98],"56:2":[6800,1.8,1900,1],"61:1":[6900,2,1800,0.96]};
 function baseTone(ch,n,d,v,t=ac.currentTime,program,mpan){
+ if(mataraUserVoice14317(ch,n,d,v,t,program,mpan))return;
  if(!isDrum(ch)&&!auditioning&&$('engine').value!=='fm'&&!$('sfEnable16').checked&&Number(bank16.bankL)===3){const q=zunBank85[program+':'+Number(bank16.bankM||0)];if(q){const bus=buses[ch],f=ac.createBiquadFilter(),eq=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=Math.min(ac.sampleRate*.43,q[0]);f.Q.value=.55;eq.type='peaking';eq.frequency.value=q[2];eq.Q.value=.85;eq.gain.value=q[1];g.gain.value=q[3];f.connect(eq).connect(g).connect(bus);buses[ch]=f;try{return withFallback1221('SC-88Pro bank approximation / internal PCM',()=>program===56&&realTrumpetSample(ch,n,d,v,t,mpan,{attack:.012,release:.14,bright:1.08,eq:q[1],eqHz:q[2],vib:20,gain:1})?undefined:baseTone242(ch,n,d,v,t,program,mpan));}finally{buses[ch]=bus;retireAux84(Math.max(ac.currentTime+1,t+d+1),[f,eq,g]);}}}
 
  if(program===116&&!isDrum(ch)&&$('engine').value!=='fm')return taikoVoice35(ch,n,d,v,t,mpan);
@@ -545,6 +546,7 @@ function mataraVoice289(ch,n,d,v,t,mpan){const brass=!!session?.notes?.mataraBra
 function yokaiMetal287(n){const root=Math.max(24,Math.min(108,Math.round(n/12)*12)),key='yokai287:'+root;let b=cachedPCM98(key);if(!b){const sr=22050,f=440*2**((root-69)/12),cycles=32,len=Math.max(64,Math.round(sr*cycles/f));b=ac.createBuffer(1,len,sr);const x=b.getChannelData(0),actual=sr*cycles/len;for(let j=0;j<len;j++){const q=2*Math.PI*cycles*j/len;let y=.60*Math.sin(q);for(const [h,a] of [[2,.20],[3,.13],[5,.09],[7,.065],[9,.04]])if(h*actual<sr*.43)y+=a*Math.sin(h*q);if(actual*2.718<sr*.43)y+=.12*Math.sin(q*87/32);if(actual*4.1875<sr*.43)y+=.07*Math.sin(q*134/32);x[j]=y*.78;}cachePCM(key,b);}return {b,rate:440*2**((n-69)/12)*b.duration/32,ls:0,le:b.duration};}
 function yokaiVoice287(ch,n,d,v,t,mpan){const x=yokaiMetal287(n),o=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner(),a=Math.min(.012,d/2),end=t+d+.085,peak=Math.max(.0001,v*1.45);o.buffer=x.b;o.playbackRate.value=x.rate;o.loop=true;o.loopEnd=x.le;capturePitch(o);pan.pan.value=Math.max(-1,Math.min(1,mpan??0));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+d);g.gain.linearRampToValueAtTime(0,end);o.connect(g).connect(pan).connect(buses[ch]);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();g.disconnect();pan.disconnect();};o.start(t);o.stop(end);track(ch,n,t,t+d,v,93);}
 function mobileSample282(n){const ch=n.ch,p=overrides[ch]??n.program??0,dr=isDrum(ch);let b,rate=1,ls=0,le=0,d=Math.max(.03,n.d),amp=Math.max(.0001,n.v||.04),a=.008,r=.035;
+ const user=mataraSample14317(ch,n.n,p);if(user){const dur=Math.min(user.b.duration/user.rate,dr?[.27,.19,2.2,n.n===46?.45:.10,.26,.20][ch-10]:d+.12);return {b:user.b,rate:user.rate,ls:0,le:0,d:Math.max(.002,dur-.015),a:.001,r:.015,amp:amp*(dr?([2.2,2,.85,1,1.8,1.25][ch-10]||1):1.2),p};}
  if(!dr&&p===116){const recorded=pickTaiko59(amp);b=recorded||fallbackTaiko1438();rate=recorded?Math.max(.82,Math.min(1.12,2**((n.n-48)/36))):Math.max(.65,Math.min(1.35,2**((n.n-48)/12)));return {b,rate,ls:0,le:0,d:Math.max(.01,b.duration/rate-.015),a:.001,r:.015,amp:Math.min(.65,amp*2.1),p};}
  if(!dr&&p===107&&n.desireIntro2811){const x=desirePluck2811(n.n,desireKind2815(n.time));return {...x,d:Math.min(2.3,Math.max(1.15,d+.45)),a:.002,r:.08,amp:amp*1.5,p};}
  if(!dr&&p===81&&n.mataraAuth289){const x=mataraWave289(n.n,!!n.mataraBrass291);return {...x,d,a:.012,r:.075,amp:amp*1.45,p};}
@@ -1215,6 +1217,27 @@ libraryRefresh();libRender255();window.pc98DarkReady?.then(()=>{libraryRefresh()
 
 
 
+
+
+// Matara-only user-owned sample bank. MIDI program numbers are zero-based.
+const mataraUserPCM14317=new Map();let mataraUserBytes14317=0;
+function mataraSample14317(ch,n,p){
+ if($('demoChoice')?.value!=='lib_th16_15'||$('engine')?.value==='fm'||auditioning)return null;
+ if(isDrum(ch)){const b=mataraUserPCM14317.get('d'+n);return b?{b,rate:1,dr:true}:null;}
+ let best=null,dist=13;for(const [key,b] of mataraUserPCM14317){const m=/^p(\d+)-n(\d+)$/.exec(key);if(!m||+m[1]!==p)continue;const delta=n-(+m[2]);if(Math.abs(delta)<dist){dist=Math.abs(delta);best={b,rate:2**(delta/12),dr:false};}}return best;
+}
+function mataraUserVoice14317(ch,n,d,v,t,p,mpan){
+ const x=mataraSample14317(ch,n,p);if(!x)return false;
+ const o=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner();o.buffer=x.b;o.playbackRate.value=x.rate;if(!x.dr)capturePitch(o);
+ const len=Math.max(.004,Math.min(x.b.duration/x.rate,x.dr?[.27,.19,2.2,n===46?.45:.10,.26,.20][ch-10]:Math.max(.03,d)+.12)),end=t+len,a=Math.min(.003,len/4),release=Math.min(.025,len/3),peak=Math.max(.0001,v*(x.dr?([2.2,2,.85,1,1.8,1.25][ch-10]||1):1.2));
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,Math.max(t+a,end-release));g.gain.linearRampToValueAtTime(0,end);pan.pan.value=x.dr?([0,-.12,.42,.28,-.32,-.2][ch-10]||0):(mpan??0);
+ o.connect(g).connect(pan).connect(buses[ch]);if(x.dr)chokeHat(ch,o,g,t,end);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();g.disconnect();pan.disconnect()};o.start(t);o.stop(end);track(ch,n,t,end,v,p);return true;
+}
+const mataraPanel14317=document.createElement('details');mataraPanel14317.style.cssText='margin:8px 0;padding:8px;border:1px solid #705044;color:#e8d9c4;background:#111;font:12px monospace';mataraPanel14317.innerHTML='<summary>MATARA / ORIGINAL INSTRUMENT SAMPLES</summary><p>보유한 정식 음원에서 내보낸 WAV·FLAC·OGG 파일을 등록합니다. 비신 마타라에만 적용되며, 서버에 업로드하지 않습니다. 원본 음원은 포함되지 않습니다.</p><p>파일명: d38.wav (MIDI 스네어), d36.wav (킥), p21-n60.wav (프로그램 21, C4). 프로그램 번호는 0부터 시작합니다. 실제 채보의 프로그램 번호에 맞춰 주세요.</p><input type="file" id="mataraPCMFiles14317" accept=".wav,.flac,.ogg" multiple> <button id="mataraPCMClear14317" type="button">CLEAR</button><pre id="mataraPCMStatus14317">NO USER SAMPLES / INTERNAL KIT</pre>';
+$('transportControls').after(mataraPanel14317);
+function mataraPCMStatus14317(extra=''){ $('mataraPCMStatus14317').textContent=mataraUserPCM14317.size+' SAMPLES / '+(mataraUserBytes14317/1048576).toFixed(1)+' MiB / SESSION ONLY\n'+[...mataraUserPCM14317.keys()].join(' ')+'\n'+extra; }
+$('mataraPCMFiles14317').onchange=async function(){const files=Array.from(this.files||[]).slice(0,128);this.value='';if(mode){mataraPCMStatus14317('Stop playback before importing.');return;}this.disabled=true;$('mataraPCMClear14317').disabled=true;let errors=0;try{init();for(const file of files){const key=file.name.toLowerCase().replace(/\.(wav|flac|ogg)$/,'');if(!/^(d\d{1,3}|p\d{1,3}-n\d{1,3})$/.test(key)||key.match(/\d+/g).some(x=>+x>127)||file.size>16*1048576){errors++;continue;}try{const b=await ac.decodeAudioData(await file.arrayBuffer());const old=mataraUserPCM14317.get(key),bytes=b.length*b.numberOfChannels*4,previous=old?old.length*old.numberOfChannels*4:0;if(mataraUserBytes14317-previous+bytes>32*1048576||b.duration>15){errors++;continue;}mataraUserPCM14317.set(key,b);mataraUserBytes14317+=bytes-previous;}catch(e){errors++;}}}catch(e){errors++;}finally{this.disabled=false;$('mataraPCMClear14317').disabled=false;mataraPCMStatus14317(errors?errors+' files skipped (format, size, or decode)':'READY / MATARA ONLY');}};
+$('mataraPCMClear14317').onclick=()=>{if(mode){mataraPCMStatus14317('Stop playback before clearing.');return;}mataraUserPCM14317.clear();mataraUserBytes14317=0;mataraPCMStatus14317();};
 
 /* Fonica performance monitor: bounded, opt-in diagnostic capture. */
 const probe1437={node:null,ctx:null,loading:false,last:null,received:0,log:[],enabled:false,marks:[],lastWrite:0,error:''};
