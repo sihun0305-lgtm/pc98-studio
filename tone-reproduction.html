@@ -1,12 +1,12 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fonica Tone Reproduction Lab</title><style>body{background:#10141a;color:#e2e6eb;font:14px monospace;margin:24px auto;max-width:1000px;padding:0 16px}h1,h2,a{color:#ffad55}section{border:1px solid #47515c;padding:16px;margin:12px 0}button,input,select{background:#202830;color:inherit;border:1px solid #68727e;padding:6px;margin:4px}canvas{width:100%;height:200px;background:#0a0d11}pre{white-space:pre-wrap}label{display:inline-block}small{color:#b1b9c5}</style><h1>FONICA / TONE REPRODUCTION LAB</h1><p>파일 / 탭 오디오 분석 · YouTube 참조 · 원본과 후보 음색 비교 · 프로필 내보내기</p><a href="index.html">MAIN WORKSTATION</a><section id="live-panel"><h2>00 / YOUTUBE REFERENCE & LIVE INPUT</h2>
-<p><label for="ytlink">YouTube 참조 링크</label><br><input id="ytlink" type="url" placeholder="https://www.youtube.com/watch?v=..." style="width:min(95%,640px);box-sizing:border-box"><button id="ytopen" type="button">영상 열기 ↗</button></p>
-<p><small>링크는 공식 영상 열기용입니다. 오디오 직접 추출이나 다운로드는 하지 않습니다. 탭 분석은 직접 제작했거나 이용 권한과 서비스 조건상 분석이 허용된 오디오만 사용하세요.</small></p>
+<p><label for="ytlink">YouTube 참조 링크</label><br><input id="ytlink" type="url" placeholder="https://www.youtube.com/watch?v=..." style="width:min(95%,640px);box-sizing:border-box"><button id="ytopen" type="button">영상 열기 ↗</button></p><div id="ytbox" hidden style="max-width:640px; margin:12px 0"><div id="ytplayer"></div></div>
+<p><small>링크를 입력하면 공식 YouTube 플레이어로 0초부터 재생합니다. 오디오 직접 추출이나 다운로드는 하지 않습니다. 탭 분석은 직접 제작했거나 이용 권한과 서비스 조건상 분석이 허용된 오디오만 사용하세요.</small></p>
 <label><input id="authorized" type="checkbox"> 분석할 오디오에 필요한 이용 권한이 있습니다.</label><br>
 <label>분석 길이 <select id="captureSeconds"><option value="5">5초</option><option value="10" selected>10초</option><option value="15">15초</option></select></label>
 <button id="captureStart" type="button">실시간 음색 분석 시작</button><button id="captureStop" type="button" disabled>분석 종료</button><button id="captureClear" type="button">실시간 기준음 지우기</button>
 <p><progress id="captureProgress" max="10" value="0" style="width:min(100%,450px);accent-color:#ffad55"></progress></p>
 <p id="captureStatus" role="status" aria-live="polite">READY / Chrome 탭 선택 → 탭 오디오 공유 체크 → 공유</p>
-<small>재생 위치를 먼저 맞춰 두세요. 공유를 시작하면 지정된 시간만 수집합니다. 단일 악기·단일 음정을 권장합니다. 오디오 데이터는 이 페이지의 임시 메모리에서만 처리하고 서버로 전송하지 않습니다.</small></section>
+<small>YouTube 링크가 있으면 공유 창에서 ‘이 탭’(Fonica)을 선택하세요. 공유 허용 후 영상 0초부터 자동 재생하고 재생 시작에 맞춰 분석합니다. 링크가 없으면 기존 수동 탭 분석을 사용합니다. 단일 악기·단일 음정을 권장합니다. 오디오 데이터는 이 페이지의 임시 메모리에서만 처리하고 서버로 전송하지 않습니다.</small></section>
 <section><h2>01 / REFERENCE & CANDIDATE</h2><label>REFERENCE <input id="ref" type="file" accept="audio/*"></label><label>CANDIDATE <input id="cand" type="file" accept="audio/*"></label><br><label>기준 MIDI 음 <input id="root" type="number" value="60" min="0" max="127"></label><label>곡 <input id="song" placeholder="Pure Furies"></label><label>프리셋 <input id="preset" placeholder="Romantic Tp"></label><label><input id="match" type="checkbox" checked> A/B RMS LEVEL MATCH</label><br><button id="analyze">ANALYZE</button><button id="pa">PLAY A</button><button id="pb">PLAY B</button><button id="stop">STOP</button><p id="status">READY / 파일 또는 실시간 기준음</p></section><section><h2>02 / SPECTRAL & ENVELOPE MATCH</h2><small>주황: 기준 / 하늘색: 후보 · 상대 스펙트럼 및 시간별 RMS. 단일음, 동일 음정과 주법을 권장.</small><canvas id="spec" width="900" height="200"></canvas><canvas id="env" width="900" height="200"></canvas><pre id="out"></pre></section><section><h2>03 / PROFILE EXPORT</h2><button id="export">EXPORT ANALYSIS JSON</button><small>분석 자료 및 보정 제안만 저장합니다. 메인 엔진을 자동 변경하지 않습니다.</small></section><script>
 'use strict';const $=id=>document.getElementById(id);let ctx,buffers=[],result=null,playing=null;const N=2048,MAX=12*1024*1024;function fft(x){const re=Float64Array.from(x),im=new Float64Array(N);for(let i=1,j=0;i<N;i++){let bit=N>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j)[re[i],re[j]]=[re[j],re[i]];}for(let len=2;len<=N;len*=2){for(let i=0;i<N;i+=len)for(let j=0;j<len/2;j++){const a=-2*Math.PI*j/len,c=Math.cos(a),s=Math.sin(a),u=i+j,v=u+len/2,r=re[v]*c-im[v]*s,k=re[v]*s+im[v]*c;re[v]=re[u]-r;im[v]=im[u]-k;re[u]+=r;im[u]+=k;}}return Array.from(re.slice(0,N/2),(v,i)=>v*v+im[i]*im[i]);}
 async function read(id){const f=$(id).files[0];if(!f)return null;if(f.size>MAX)throw Error('파일당 12 MiB 제한');ctx??=new AudioContext();const b=await ctx.decodeAudioData(await f.arrayBuffer());if(b.duration>15)throw Error('15초 이하 단일 악기 샘플을 사용하세요');return b;}
@@ -16,31 +16,77 @@ $('analyze').onclick=async()=>{try{$('analyze').disabled=true;$('status').textCo
 function stop(){if(playing){try{playing.stop();playing.disconnect()}catch{}playing=null;}}async function play(i){try{if(!buffers[i])throw Error('먼저 ANALYZE');stop();await ctx.resume();const o=ctx.createBufferSource(),g=ctx.createGain();o.buffer=buffers[i];const a=result?.reference?.rms,b=(i?result?.candidate:result?.reference)?.rms;g.gain.value=$('match').checked&&a&&b?Math.min(1,a/b):1;if($('match').checked&&a&&result?.candidate?.rms)g.gain.value=Math.min(a,result.candidate.rms)/Math.max(b,1e-9);o.connect(g).connect(ctx.destination);playing=o;o.onended=()=>{o.disconnect();g.disconnect();if(playing===o)playing=null};o.start()}catch(e){$('status').textContent=e.message}}$('pa').onclick=()=>play(0);$('pb').onclick=()=>play(1);$('stop').onclick=stop;$('export').onclick=()=>{if(!result)return;const u=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='fonica-tone-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 
 let liveReference=null, activeCapture=null, requestingCapture=false;
+let ytApiPromise=null,ytPlayer=null,ytReady=null,ytId='';
+let captureHandle='';
+try{if(navigator.mediaDevices?.setCaptureHandleConfig){captureHandle=crypto.randomUUID();navigator.mediaDevices.setCaptureHandleConfig({handle:captureHandle,exposeOrigin:true,permittedOrigins:[location.origin]});}}catch{captureHandle=''}
+function loadYTAPI(){
+ if(window.YT?.Player)return Promise.resolve();
+ if(ytApiPromise)return ytApiPromise;
+ ytApiPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';
+   let timeout=setTimeout(()=>{script.remove();reject(Error('YouTube 플레이어 연결 시간 초과'));},15000);
+   window.onYouTubeIframeAPIReady=()=>{clearTimeout(timeout);resolve()};
+   script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('YouTube 플레이어를 불러오지 못했습니다.'))};
+   document.head.append(script);
+ }).catch(e=>{ytApiPromise=null;throw e});return ytApiPromise;
+}
+function pauseYT(){try{ytPlayer?.pauseVideo()}catch{}}
+function ytEvent(e){
+ const c=activeCapture;if(!c?.autoYT||c.failed||c.finishing)return;
+ if(e.data===1&&c.waitingForVideo){c.waitingForVideo=false;clearTimeout(c.waitLimit);beginRecording(c);}
+ else if(e.data===0&&!c.waitingForVideo)endCapture();
+}
+async function prepareYT(id){
+ await loadYTAPI();
+ if(ytReady&&ytId===id){await ytReady;return ytPlayer;}
+ if(ytPlayer){try{ytPlayer.destroy()}catch{}}
+ $('ytbox').hidden=false;$('ytbox').replaceChildren(Object.assign(document.createElement('div'),{id:'ytplayer'}));
+ ytId=id;
+ ytReady=new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(Error('YouTube 영상 준비 시간 초과')),15000);
+  ytPlayer=new YT.Player('ytplayer',{width:'100%',height:'360',videoId:id,playerVars:{autoplay:0,controls:1,playsinline:1,origin:location.origin},events:{
+   onReady:e=>{clearTimeout(timer);resolve(e.target)},
+   onStateChange:ytEvent,
+   onAutoplayBlocked:()=>{if(activeCapture?.waitingForVideo)setCaptureStatus('자동 재생이 차단되었습니다. 아래 영상의 ▶ 버튼을 누르면 분석이 시작됩니다.');},
+   onError:e=>{clearTimeout(timer);const err=Error('YouTube 재생 제한 또는 영상 오류 ('+e.data+'). 외부 탭 수동 분석 또는 파일 분석을 사용하세요.');reject(err);if(activeCapture?.autoYT)failCapture(activeCapture,err);}
+  }});
+ }).catch(e=>{ytReady=null;throw e});
+ await ytReady;return ytPlayer;
+}
+function beginRecording(c){
+ if(activeCapture!==c||c.failed||c.finishing||c.recorder.state!=='inactive')return;
+ try{c.recorder.start(250);c.started=performance.now();$('captureProgress').max=c.seconds;$('captureProgress').value=0;captureButtons(true);
+ setCaptureStatus('CAPTURING / '+(c.autoYT?'영상 재생 시작 · ':'')+c.seconds+'초 분석 중');
+ c.tick=setInterval(()=>{$('captureProgress').value=Math.min(c.seconds,(performance.now()-c.started)/1000)},200);
+ c.limit=setTimeout(endCapture,c.seconds*1000);
+ }catch(e){failCapture(c,e)}
+}
 const setCaptureStatus=t=>{$('captureStatus').textContent=t};
-function captureButtons(busy){$('captureStart').disabled=busy;$('captureStop').disabled=!activeCapture||activeCapture.recorder?.state!=='recording';$('captureClear').disabled=busy;$('captureSeconds').disabled=busy;$('analyze').disabled=busy;$('ref').disabled=busy;$('cand').disabled=busy;}
+function captureButtons(busy){$('captureStart').disabled=busy;$('captureStop').disabled=!activeCapture||activeCapture.finishing||(!activeCapture.waitingForVideo&&activeCapture.recorder?.state!=='recording');$('ytlink').disabled=busy;$('ytopen').disabled=busy;$('pa').disabled=busy;$('pb').disabled=busy;$('captureClear').disabled=busy;$('captureSeconds').disabled=busy;$('analyze').disabled=busy;$('ref').disabled=busy;$('cand').disabled=busy;}
 function clearAnalysis(){stop();result=null;buffers=[];$('out').textContent='';for(const id of ['spec','env']){const c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}}
 function youtubeURL(value){const u=new URL(value.trim());if(u.protocol!=='https:'||u.username||u.password||u.port)throw Error('HTTPS YouTube 링크를 입력하세요.');let id;const h=u.hostname.toLowerCase(),p=u.pathname.split('/').filter(Boolean);if(h==='youtu.be')id=p[0];else if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(h)){id=p[0]==='watch'?u.searchParams.get('v'):['shorts','live','embed'].includes(p[0])?p[1]:null;}if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))throw Error('유효한 YouTube 영상 링크를 입력하세요.');const out=new URL('https://www.youtube.com/watch');out.searchParams.set('v',id);for(const k of ['t','start'])if(u.searchParams.has(k))out.searchParams.set(k,u.searchParams.get(k));return out.href;}
 $('ytopen').onclick=()=>{try{window.open(youtubeURL($('ytlink').value),'_blank','noopener,noreferrer');setCaptureStatus('참조 영상 열기 요청 · 권한이 있는 오디오 탭을 선택하세요.')}catch(e){setCaptureStatus(e.message)}};
-function disposeCapture(c){if(!c)return;clearInterval(c.tick);clearTimeout(c.limit);for(const t of c.stream?.getTracks()||[])t.stop();c.chunks.length=0;}
-function endCapture(){const c=activeCapture;if(!c||c.finishing)return;c.finishing=true;$('captureStop').disabled=true;clearTimeout(c.limit);clearInterval(c.tick);setCaptureStatus('오디오 처리 중…');if(c.recorder?.state==='recording')c.recorder.stop();else if(c.recorder?.state==='paused')c.recorder.stop();}
-function failCapture(c,e){if(c){if(c.failed)return;c.failed=true;try{if(c.recorder?.state!=='inactive')c.recorder.stop()}catch{}disposeCapture(c)}if(activeCapture===c)activeCapture=null;requestingCapture=false;captureButtons(false);setCaptureStatus('오류 / '+(e?.message||String(e)));}
+function disposeCapture(c){if(!c)return;clearInterval(c.tick);clearTimeout(c.limit);clearTimeout(c.waitLimit);for(const t of c.stream?.getTracks()||[])t.stop();c.chunks.length=0;}
+function endCapture(){const c=activeCapture;if(!c||c.finishing||c.failed)return;if(c.waitingForVideo){failCapture(c,Error('영상 재생 전 분석이 취소되었습니다.'));return;}c.finishing=true;if(c.autoYT)pauseYT();$('captureStop').disabled=true;clearTimeout(c.limit);clearInterval(c.tick);setCaptureStatus('오디오 처리 중…');if(c.recorder?.state==='recording')c.recorder.stop();else if(c.recorder?.state==='paused')c.recorder.stop();}
+function failCapture(c,e){if(c){if(c.failed)return;c.failed=true;if(c.autoYT)pauseYT();try{if(c.recorder?.state!=='inactive')c.recorder.stop()}catch{}disposeCapture(c)}if(activeCapture===c)activeCapture=null;requestingCapture=false;captureButtons(false);setCaptureStatus('오류 / '+(e?.message||String(e)));}
 $('captureStart').onclick=async()=>{
  if(requestingCapture||activeCapture||$('analyze').disabled)return;
  if(!$('authorized').checked){setCaptureStatus('오디오 이용 권한 확인란을 체크하세요.');return;}
  if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder){setCaptureStatus('탭 오디오 공유를 지원하는 HTTPS 데스크톱 Chrome이 필요합니다. 파일 분석을 사용하세요.');return;}
- if($('ytlink').value.trim()){try{youtubeURL($('ytlink').value)}catch(e){setCaptureStatus(e.message);return}}
+ let videoId='';if($('ytlink').value.trim()){try{videoId=new URL(youtubeURL($('ytlink').value)).searchParams.get('v')}catch(e){setCaptureStatus(e.message);return}}
  const seconds=Number($('captureSeconds').value);if(![5,10,15].includes(seconds))return;
- let c=null,stream=null;requestingCapture=true;captureButtons(true);stop();setCaptureStatus('공유 창에서 Chrome 탭과 탭 오디오 공유를 선택하세요.');
+ let c=null,stream=null;requestingCapture=true;captureButtons(true);stop();pauseYT();setCaptureStatus(videoId?'공유 창에서 이 탭(Fonica)과 탭 오디오 공유를 선택하세요.':'공유 창에서 Chrome 탭과 탭 오디오 공유를 선택하세요.');
  try{
-   stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+   stream=await navigator.mediaDevices.getDisplayMedia(videoId?{video:true,audio:true,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',systemAudio:'exclude'}:{video:true,audio:true});
    const audio=stream.getAudioTracks();
    if(!audio.length)throw Error('공유된 오디오가 없습니다. 탭 오디오 공유를 체크하세요.');
    const surface=stream.getVideoTracks()[0]?.getSettings()?.displaySurface;
    if(surface&&surface!=='browser')throw Error('전체 화면 또는 창이 아닌 Chrome 탭을 선택하세요.');
+   const vt=stream.getVideoTracks()[0];if(videoId&&captureHandle&&typeof vt?.getCaptureHandle==='function'&&vt.getCaptureHandle()?.handle!==captureHandle)throw Error('자동 재생 모드는 이 탭(Fonica)을 공유해야 합니다. 다시 시도하세요.');
    ctx??=new AudioContext();
    const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
    const recorder=new MediaRecorder(new MediaStream(audio),{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:128000});
-   c={stream,recorder,chunks:[],bytes:0,seconds,finishing:false,failed:false,tick:0,limit:0};activeCapture=c;requestingCapture=false;
+   c={stream,recorder,chunks:[],bytes:0,seconds,finishing:false,failed:false,tick:0,limit:0,autoYT:!!videoId,waitingForVideo:!!videoId,waitLimit:0};activeCapture=c;requestingCapture=false;
    recorder.ondataavailable=e=>{if(c.failed||!e.data.size)return;c.bytes+=e.data.size;if(c.bytes>4*1024*1024){failCapture(c,Error('임시 오디오 용량 제한 초과'));return}c.chunks.push(e.data)};
    recorder.onerror=e=>failCapture(c,e.error||Error('오디오 수집 실패'));
    recorder.onstop=async()=>{
@@ -62,15 +108,21 @@ $('captureStart').onclick=async()=>{
      }catch(e){failCapture(c,e)}finally{disposeCapture(c)}
    };
    for(const t of stream.getTracks())t.addEventListener('ended',endCapture,{once:true});
-   recorder.start(250);c.started=performance.now();$('captureProgress').max=seconds;$('captureProgress').value=0;captureButtons(true);
-   setCaptureStatus('CAPTURING / '+seconds+'초 동안 분석할 소리를 재생하세요.');
-   c.tick=setInterval(()=>{$('captureProgress').value=Math.min(seconds,(performance.now()-c.started)/1000)},200);
-   c.limit=setTimeout(endCapture,seconds*1000);
+   if(videoId){
+     captureButtons(true);$('captureProgress').max=seconds;$('captureProgress').value=0;
+     setCaptureStatus('YouTube 공식 플레이어 준비 중 · 0초부터 재생');
+     const player=await prepareYT(videoId);
+     if(activeCapture!==c||c.failed||c.finishing)return;
+     c.waitLimit=setTimeout(()=>failCapture(c,Error('영상 재생 시간 초과 · 영상의 재생 가능 여부를 확인하세요.')),30000);
+     // cue/load at zero rather than controlling a cross-origin external tab.
+     player.loadVideoById({videoId,startSeconds:0});
+     player.playVideo();
+   }else beginRecording(c);
  }catch(e){if(!c)for(const t of stream?.getTracks()||[])t.stop();failCapture(c,e);}
 };
 $('captureStop').onclick=endCapture;
 $('captureClear').onclick=()=>{liveReference=null;clearAnalysis();$('captureProgress').value=0;setCaptureStatus('READY / 실시간 기준음 삭제 완료');$('status').textContent='파일 또는 탭 오디오를 선택하세요.'};
 $('ref').addEventListener('change',()=>{liveReference=null;clearAnalysis();$('captureProgress').value=0;setCaptureStatus('FILE REFERENCE / 선택한 파일을 기준으로 분석합니다.');});
-window.addEventListener('pagehide',()=>{if(activeCapture){activeCapture.failed=true;disposeCapture(activeCapture)}liveReference=null;stop();});
+window.addEventListener('pagehide',()=>{pauseYT();if(activeCapture){activeCapture.failed=true;disposeCapture(activeCapture)}liveReference=null;stop();});
 
 </script></html>
