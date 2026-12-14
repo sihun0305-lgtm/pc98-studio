@@ -159,10 +159,10 @@ const keyWhite28=Array.from({length:128},(_,k)=>k).filter(k=>!keyBlack28.has(k%1
 function keyboard(c,notes){
  const w=Math.max(150,Math.round(c.clientWidth||600)),h=Math.max(12,Math.round(c.clientHeight||17));
  if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;
- const x=c.getContext('2d'),n=keyWhite28.length,studio=!!window.haspStudio47;const activeColor=document.body.classList.contains('fonicaHoot91')?'#ffc078':studio?'#b6ff45':'#ffb000';
+ const x=c.getContext('2d');if(!x)return;const n=keyWhite28.length,studio=!!window.haspStudio47;const activeColor=document.body.classList.contains('fonicaHoot91')?'#ffc078':studio?'#b6ff45':'#ffb000';
  x.fillStyle='#0a0909';x.fillRect(0,0,w,h);
  const edge=i=>Math.round(i*w/n);
- const keyShape=(l,t,kw,kh,radius)=>{if(kw<=0||kh<=0)return;const rad=Math.min(radius,kw/2,kh/2);if(typeof x.roundRect==='function'){x.beginPath();x.roundRect(l,t,kw,kh,[0,0,rad,rad]);x.fill();}else{x.fillRect(l,t,kw,kh);}};
+ const keyShape=(l,t,kw,kh,radius)=>{if(kw<=0||kh<=0)return;const rad=Math.min(radius,kw/2,kh/2);if(typeof x.roundRect==='function'){x.beginPath();x.roundRect(l,t,kw,kh,rad);x.fill();}else{x.fillRect(l,t,kw,kh);}};
  let white=0;const black=[];
  for(let k=0;k<128;k++){
   if(keyBlack28.has(k%12)){black.push([white,k]);continue;}
@@ -178,7 +178,8 @@ function keyboard(c,notes){
  }
 }
 // Paint static piano keys immediately, independent of playback and viewport gating.
-for(const row of rows){const c=row.querySelector('canvas.keys');if(c)keyboard(c,new Set());}
+for(const row of rows){const c=row.querySelector('canvas.keys');if(c){c.style.setProperty('display','block','important');c.style.setProperty('visibility','visible','important');c.style.setProperty('opacity','1','important');c.style.setProperty('min-height','16px','important');try{keyboard(c,new Set())}catch(e){console.warn('Piano init',e)}}}
+window.addEventListener('load',()=>{for(const row of rows){delete row.dataset.keySig;const c=row.querySelector('canvas.keys');if(c)try{keyboard(c,new Set())}catch(e){console.warn('Piano redraw',e)}}},{once:true});
 const strips=names.map((n,i)=>{let el=document.createElement('div');el.className='strip';el.innerHTML='<span>'+String(i).padStart(2,'0')+'</span><div class="bar"><b></b></div><span>'+n.replace('RHY-','')+'</span>';document.getElementById('mixboard').append(el);return el.querySelector('b')});const waveL=new Float32Array(256),waveR=new Float32Array(256);function scope(c,i){let x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#080911';x.fillRect(0,0,w,h);x.strokeStyle='#2b304b';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();if(!meters[i])return;meters[i][0].getFloatTimeDomainData(waveL);meters[i][1].getFloatTimeDomainData(waveR);x.strokeStyle='#a2b1ff';x.beginPath();for(let j=0;j<256;j++){let y=h/2-Math.max(-1,Math.min(1,(waveL[j]+waveR[j])*1.5))*h*.46; if(j===0)x.moveTo(0,y);else x.lineTo(j*w/255,y)}x.stroke();}const smoothMeters28=Array.from({length:21},()=>[0,0]),spectrum28=[new Float32Array(21),new Float32Array(21)];let dt28=.2;function smooth28(prev,next){return prev+(next-prev)*(1-Math.exp(-dt28/(next>prev?.045:.19)))}const specBands29=24,specState29=[new Float32Array(24),new Float32Array(24)],specPeak29=[new Float32Array(24),new Float32Array(24)];const specHold2718=[new Float64Array(24),new Float64Array(24)];let specBounds29=null,specRate29=0,specLast29=0,specCtx29=null;
 function drawSpectrum29(a,b,t){
  if(!spec.getClientRects().length)return;
