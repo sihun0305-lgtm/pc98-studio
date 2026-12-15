@@ -192,7 +192,7 @@ function keyboard(c,notes){
  const x=c.getContext('2d');if(!x)return;const n=keyWhite28.length,studio=!!window.haspStudio47;const activeColor=document.body.classList.contains('fonicaHoot91')?'#ffc078':studio?'#b6ff45':'#ffb000';
  x.fillStyle='#0a0909';x.fillRect(0,0,w,h);
  const edge=i=>Math.round(i*w/n);
- const keyShape=(l,t,kw,kh,radius)=>{if(kw<=0||kh<=0)return;const rad=Math.min(radius,kw/2,kh/2);if(typeof x.roundRect==='function'){x.beginPath();x.roundRect(l,t,kw,kh,rad);x.fill();}else{x.fillRect(l,t,kw,kh);}};
+ const keyShape=(l,t,kw,kh,radius)=>{if(kw<=0||kh<=0)return;const rad=Math.min(radius,kw/2,kh/2);if(typeof x.roundRect==='function'){x.beginPath();x.roundRect(l,t,kw,kh,[0,0,rad,rad]);x.fill();}else{x.fillRect(l,t,kw,kh);}};
  let white=0;const black=[];
  for(let k=0;k<128;k++){
   if(keyBlack28.has(k%12)){black.push([white,k]);continue;}
