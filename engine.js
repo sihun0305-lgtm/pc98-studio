@@ -1445,11 +1445,9 @@ try{libraryRefresh();window.addEventListener('fonica-local-midi-updated',library
 
 // Metadata display only; no audio work or animation.
 function syncWorkArchive14334(k){
- const key=String(k||'').replace(/^lib_/,'');
- const track=$('work21track14334'),label=$('work21themeLabel14334'),char=$('work21char');
- const rank=ostTrack14333(k),entry=trackDB21[key];
+ const track=$('work21track14334'),char=$('work21char');
+ const rank=ostTrack14333(k);
  if(track)track.textContent=k&&Number.isFinite(rank)?'TRK '+String(rank).padStart(2,'0'):'';
- if(label)label.textContent=entry&&/^(?:C|8[89]|9\d)$/.test(entry[0])?'ARTIST / 테마':'CHARACTER / 테마';
  if(char&&char.textContent.startsWith('THEME / '))char.textContent=char.textContent.slice(8);
  if($('work21next'))$('work21next').title=$('work21next').textContent;
 }
