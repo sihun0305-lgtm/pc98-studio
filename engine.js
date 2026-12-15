@@ -1494,6 +1494,27 @@ function updateThumb14339(k){
  const p=portrait14339[raw],kind=symbol14339[raw]||workDB21[trackWork14336(raw)?.[0]]?.[4]||'music',c=thumbCanvas14339.getContext('2d');if(!c)return;c.clearRect(0,0,32,32);const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};const dark='#211a19',skin='#f1c9a4',light='#f6ddad';
  if(p){const [name,h,a,style]=p;r(8,8,16,17,dark);r(6,11,20,12,h);r(9,8,14,3,h);r(10,13,12,10,skin);r(9,11,14,4,h);const eye=raw==='th11_9'?'#ae526f':raw==='cirno'?'#367db6':raw==='owen'||raw==='septette'||raw==='moon'?'#ac3744':dark;r(10,17,2,3,eye);r(20,17,2,3,eye);r(14,21,4,1,'#bd806a');r(8,25,16,5,a);r(13,24,6,3,light);r(15,27,2,3,dark);
  if(style==='long'){r(6,18,4,10,h);r(22,18,4,10,h)}else if(style==='witch'){r(3,10,26,3,dark);r(10,5,13,5,dark);r(14,2,7,3,dark);r(9,8,15,2,light)}else if(style==='ears'){r(8,1,4,9,h);r(20,1,4,9,h);r(9,2,2,5,skin);r(21,2,2,5,skin)}else if(style==='horn'){r(5,3,4,7,light);r(23,3,4,7,light)}else if(style==='wings'){r(2,19,4,8,a);r(26,19,4,8,a);r(3,16,3,3,light);r(26,16,3,3,light)}else if(style==='frog'){r(5,5,22,7,a);r(7,2,6,6,light);r(19,2,6,6,light);r(9,3,2,2,dark);r(21,3,2,2,dark)}else if(style==='cap'||style==='nurse'||style==='maid'){r(7,5,18,6,a);r(10,3,12,3,light);r(12,7,8,2,light);if(style==='nurse')r(15,4,2,6,'#b33b42')}else if(style==='eye'){r(7,8,18,2,'#ad557f');r(22,7,3,4,'#ad557f');r(11,24,10,7,a);r(13,25,6,5,'#a53149');r(14,26,4,3,'#f1b9bd');r(15,26,2,3,'#79243d');r(8,23,2,5,'#ad557f');r(22,21,2,7,'#ad557f');r(12,29,8,2,'#d9a1c6')}else if(style==='rope'){r(4,8,3,16,light);r(25,8,3,16,light)}else{r(5,4,9,5,a);r(18,4,9,5,a);r(14,6,4,5,light)}
+ 
+ // Pixel-level highlights, stepped outlines and character-specific accessories.
+ const shade=(hex,f)=>'#'+hex.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*f)).toString(16).padStart(2,'0')).join('');
+ const hs=shade(h,.68),hh=shade(h,1.19),as=shade(a,.66),ah=shade(a,1.22);
+ r(6,14,1,8,hs);r(25,13,1,9,hs);r(8,12,1,7,hh);r(23,12,1,6,hs);
+ r(10,15,3,1,h);r(14,15,2,1,h);r(19,15,3,1,h);r(11,12,3,1,hh);r(16,12,4,1,hh);
+ r(11,17,1,1,'#fff1dc');r(21,17,1,1,'#fff1dc');r(11,20,2,1,'#e3a28e');r(19,20,2,1,'#e3a28e');r(15,21,2,1,'#ac6d60');
+ r(8,26,1,4,as);r(23,26,1,4,as);r(10,29,3,1,ah);r(19,29,3,1,ah);
+ if(style==='ribbon'){r(5,5,1,3,as);r(26,5,1,3,as);r(7,4,5,1,ah);r(20,4,5,1,ah);r(12,8,2,3,a);r(18,8,2,3,a)}
+ if(style==='cap'||style==='nurse'||style==='maid'){r(7,10,18,1,as);r(9,5,3,1,ah);r(21,5,3,1,ah)}
+ if(style==='long'){r(7,20,1,7,hh);r(24,20,1,7,hs)}
+ if(raw==='moon'){r(3,12,5,3,'#b72d38');r(5,15,2,5,'#b72d38');r(24,11,5,3,'#b72d38');r(26,14,2,5,'#b72d38');r(9,24,5,6,'#eee6d9');r(18,24,5,6,'#eee6d9');r(12,25,2,5,'#b72d38');r(18,25,2,5,'#b72d38')}
+ if(raw==='dream'){r(4,3,9,5,'#c33e3e');r(19,3,9,5,'#c33e3e');r(7,4,4,1,light);r(21,4,4,1,light);r(14,5,4,4,'#c33e3e');r(9,25,4,5,light);r(19,25,4,5,light)}
+ if(raw==='owen'){r(2,19,1,9,dark);r(29,19,1,9,dark);['#b8a0dd','#82b8dc','#8db887','#e9c66e','#cf6f64'].forEach((v,i)=>{r(2+i*2,22+(i%2)*3,2,3,v);r(28-i*2,22+(i%2)*3,2,3,v)})}
+ if(raw==='cirno'){r(3,16,3,6,'#aadcf3');r(26,16,3,6,'#aadcf3');r(1,22,5,3,'#72a9cf');r(26,22,5,3,'#72a9cf');r(12,7,8,3,'#438bc3')}
+ if(raw==='meiji'){r(13,5,6,4,'#e5d184');r(15,4,2,6,'#e5d184');r(6,20,3,8,h);r(23,20,3,8,h)}
+ if(raw==='th11_9'){r(7,22,1,6,'#b55d83');r(24,20,1,7,'#b55d83');r(12,27,1,2,'#a53149');r(19,27,1,2,'#a53149');r(15,27,1,1,'#fff1dc')}
+ if(raw==='th11_15'){r(5,8,22,2,'#32332d');r(9,4,14,5,'#32332d');r(10,7,12,1,'#d8c074');r(13,26,6,3,'#6a8ab0');r(14,27,4,1,'#b6c9da')}
+ if(raw==='spark'){r(9,8,14,2,'#f2e6cb');r(23,8,5,3,'#f2e6cb');r(6,23,3,7,h);r(5,28,5,2,hh)}
+ if(raw==='eyes'){r(9,1,3,9,'#ded8d7');r(20,1,3,9,'#ded8d7');r(10,3,1,5,'#d0a2ae');r(21,3,1,5,'#d0a2ae')}
+ if(raw==='native'){r(9,3,2,2,dark);r(21,3,2,2,dark);r(10,3,1,1,light);r(22,3,1,1,light)}
  thumbCanvas14339.title=name;thumbCanvas14339.setAttribute('aria-label',name+' 도트 캐릭터');
  }else{const gold='#e5b77d',red='#bb5647',green='#779d77',white='#e7ddc9';const shapes={
  moon:()=>{r(8,5,15,22,gold);r(5,10,5,12,gold);r(20,8,6,16,gold);r(16,4,10,16,'#100b08');r(24,3,2,2,white)},
