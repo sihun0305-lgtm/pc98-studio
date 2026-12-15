@@ -1493,3 +1493,14 @@ body.haspStudio47 #rightPane>#work21 :is(.work21head,.work21foot){border-color:v
 body.haspStudio47.fonicaHoot91 #rightPane>#work21 :is(.work21head,.work21foot){border-color:#594337!important}
 body.haspStudio47 #studioPlaying60{grid-template-columns:minmax(0,1fr)!important}
 </style>
+
+<style id="fonicaArchiveAlign14329">
+@media(min-width:761px){
+body.haspStudio47 #workspace>#leftPane,body.haspStudio47 #workspace>#rightPane{align-self:stretch!important;min-height:0!important;box-sizing:border-box!important}
+body.haspStudio47 #rightPane>#work21{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;margin-bottom:0!important}
+body.haspStudio47 #rightPane>#work21 .work21foot{margin-top:auto!important}
+}
+</style>
+<script id="fonicaArchiveHeight14329">
+window.addEventListener('load',()=>{if(!window.haspStudio47)return;const left=document.getElementById('leftPane'),right=document.getElementById('rightPane'),archive=document.getElementById('work21');if(!left||!right||!archive||archive.parentElement!==right)return;let frame=0;const sync=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{archive.style.removeProperty('min-height');archive.style.removeProperty('height');if(!matchMedia('(min-width:761px)').matches)return;const channels=document.getElementById('channels');if(!channels)return;const target=channels.getBoundingClientRect().bottom;const top=archive.getBoundingClientRect().top;const available=Math.floor(target-top);if(available>0){archive.style.setProperty('flex','0 0 auto','important');archive.style.setProperty('height',available+'px','important');archive.style.setProperty('min-height','min-content','important')}})};const observer=new ResizeObserver(sync);observer.observe(left);observer.observe(document.getElementById('channels')||left);window.addEventListener('resize',sync);sync()},{once:true});
+</script>
