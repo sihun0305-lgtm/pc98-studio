@@ -1524,33 +1524,25 @@ body.haspStudio47.fonicaHoot91 dialog.fonicaRackGallery14331 button{background:#
 <script id="fonicaHootRackLogic14331">
 window.addEventListener('load',()=>{
  if(!document.body.classList.contains('fonicaHoot91'))return;
- const colors={gs:'#b99a70',xg:'#9ba88a',sd:'#aaa0b4',xv:'#9ca77b',motif:'#a9aa78',legacy:'#8d9db5',opna:'#96a58b'};
- const mute=(v,amount=.68)=>{
-  if(!/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(v||''))return v;
-  let h=v.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');
-  const n=parseInt(h,16),r=n>>16,g=(n>>8)&255,b=n&255,y=.2126*r+.7152*g+.0722*b;
-  const warm=[y*1.035,y*.96,y*.88];
-  return '#'+[r,g,b].map((c,i)=>Math.round(Math.max(0,Math.min(255,c*(1-amount)+warm[i]*amount))).toString(16).padStart(2,'0')).join('');
- };
+ const bg='#080605',ink='#c9a589';
  for(const svg of document.querySelectorAll('svg.rackArt31')){
-  const skin=Object.keys(colors).find(k=>svg.classList.contains('art-'+k))||'legacy',accent=colors[skin];
-  svg.classList.add('fonicaDotRack14331');
-  for(const g of svg.querySelectorAll('linearGradient,radialGradient')){
-   const id=g.id.toLowerCase(),stops=[...g.querySelectorAll('stop')];if(!stops.length)continue;
-   const lcd=/lcd/.test(id),glass=/glass|finish/.test(id);
-   const center=stops[Math.floor(stops.length/2)].getAttribute('stop-color')||'#333333';
-   const base=mute(center,.78);
-   for(const st of stops){st.setAttribute('stop-color',lcd?mute(accent,.23):glass?'#201b17':base);if(glass)st.setAttribute('stop-opacity','.04');}
-  }
-  for(const el of svg.querySelectorAll('rect,circle,path,line,polygon,ellipse,text,g')){
-   if(el.closest('defs'))continue;
-   const lcd=el.closest('.lcd32'),tag=el.tagName.toLowerCase(),fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke');
-   if(lcd){if(fill&&fill!=='none'&&!fill.startsWith('url('))el.setAttribute('fill','#302b25');if(stroke&&stroke!=='none'&&!stroke.startsWith('url('))el.setAttribute('stroke','#302b25');el.setAttribute('color','#302b25');continue}
-   if(fill&&/url\(#.*grain\)/i.test(fill)){el.setAttribute('opacity','.08');continue}
-   if(fill&&/url\(#.*(?:grid|dot)\)/i.test(fill)){el.setAttribute('opacity','.32');continue}
-   if(fill&&fill.startsWith('#'))el.setAttribute('fill',mute(fill,tag==='text'?.65:.78));
-   if(stroke&&stroke.startsWith('#'))el.setAttribute('stroke',mute(stroke,.8));
-  }
+ svg.classList.add('fonicaDotRack14331');
+ svg.setAttribute('shape-rendering','crispEdges');
+ for(const g of svg.querySelectorAll('linearGradient,radialGradient')){
+ const id=g.id.toLowerCase();for(const st of g.querySelectorAll('stop')){st.setAttribute('stop-color',bg);st.setAttribute('stop-opacity',/glass|finish/.test(id)?'0':'1')}
+ }
+ for(const el of svg.querySelectorAll('rect,circle,path,line,polygon,ellipse,text,g')){
+ if(el.closest('defs'))continue;
+ const tag=el.tagName.toLowerCase(),fill=el.getAttribute('fill'),stroke=el.getAttribute('stroke'),lcd=el.closest('.lcd32');
+ if(fill&&/url\(#.*(?:grain|grid|dot)\)/i.test(fill)){el.setAttribute('fill','none');continue}
+ if(lcd||tag==='text'){el.setAttribute('fill',ink);el.setAttribute('color',ink);if(stroke&&stroke!=='none')el.setAttribute('stroke',ink);continue}
+ if(fill&&fill!=='none'){if(fill.startsWith('url(')){el.setAttribute('fill',bg);if(!/glass|finish/i.test(fill))el.setAttribute('stroke',ink)}else if(/^#/.test(fill)){let h=fill.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16),y=.2126*(n>>16)+.7152*((n>>8)&255)+.0722*(n&255);el.setAttribute('fill',tag==='path'||(tag==='circle'&&y>125)?ink:bg);if(tag==='rect'||tag==='circle'||tag==='ellipse')el.setAttribute('stroke',ink)}}
+ if(stroke&&stroke!=='none')el.setAttribute('stroke',ink);
+ if(el.hasAttribute('rx'))el.setAttribute('rx','0');
+ if(el.hasAttribute('opacity'))el.setAttribute('opacity','1');
+ if(el.hasAttribute('stroke-opacity'))el.setAttribute('stroke-opacity','1');
+ }
  }
 },{once:true});
 </script>
+<style id="fonicaTwoToneRack14332">body.haspStudio47.fonicaHoot91 #pitchRack28,body.haspStudio47.fonicaHoot91 #pitchRack28 .pr-head,body.haspStudio47.fonicaHoot91 dialog.fonicaRackGallery14331{background:#080605!important;color:#c9a589!important;border-color:#c9a589!important}body.haspStudio47.fonicaHoot91 svg.fonicaDotRack14331 .lcd32,body.haspStudio47.fonicaHoot91 svg.fonicaDotRack14331 .lcd32 *{color:#c9a589!important;fill:#c9a589!important}body.haspStudio47.fonicaHoot91 svg.fonicaDotRack14331 text{fill:#c9a589!important}</style>
