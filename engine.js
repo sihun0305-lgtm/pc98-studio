@@ -743,9 +743,29 @@ function privateVoices138(notes,k,credit){
  }return notes;
 }
 // Trim only library playback. Keep imported files and the MIDI editor on their source timeline.
+// Matara only: transparent late-section backing trim, on the playback timeline.
+function mataraLateMix14328(notes){
+ if(notes.originalDrumKey83!=='lib_th16_15'||$('mataraMode272')?.value==='original')return notes;
+ const result=Object.assign([],notes);
+ for(let i=0;i<notes.length;i++){
+  const q=notes[i];if(q.time<130||q.mataraLead288)continue;
+  let target=1;
+  if(isDrum(q.ch)){if([42,44,46,49,51,52,55,57,59].includes(q.n))target=.90;}
+  else if([29,30].includes(q.program))target=.80;
+  else if([27,28,31].includes(q.program))target=.90;
+  else if([3,4].includes(q.ch)&&[56,57,58,59,60,61,62,63].includes(q.program)&&q.n<72)target=.86;
+  else if(q.program>=32&&q.program<=39)target=.95;
+  if(target===1)continue;
+  const amount=Math.min(1,(q.time-130)/.6),gain=1+(target-1)*amount;
+  if(gain===1)continue;
+  result[i]={...q,v:q.v*gain};
+  if(Number.isFinite(q.rawV))result[i].rawV=q.rawV*gain;
+ }
+ return result;
+}
 function playLibraryNotes(notes,label){
  const first=notes.reduce((t,n)=>Math.min(t,n.time),Infinity);
- if(!Number.isFinite(first)||first<1)return playNotes(notes,label);
+ if(!Number.isFinite(first)||first<1)return playNotes(mataraLateMix14328(notes),label);
  const shift=first-0.08;
  // Preserve array metadata and shift each shared controller lane once, including
  // pre-roll events. Seeking and looping reuse this same playback timeline.
@@ -757,7 +777,7 @@ function playLibraryNotes(notes,label){
   if(!lanes.has(ex.lane))lanes.set(ex.lane,ex.lane.map(e=>({...e,time:e.time-shift})));
   copy.expressionData={...ex,time:ex.time-shift,lane:lanes.get(ex.lane)};
  }
- return playNotes(shifted,label);
+ return playNotes(mataraLateMix14328(shifted),label);
 }
 async function playLibrary(k){const epoch=playEpoch84;const original=!!window.pc98OriginalDark;window.pc98OriginalDark=false;await window.pc98DarkReady;await window.fonicaSFReady;if(epoch!==playEpoch84)return;let x=(k==='th07_04'?libraryData[k]:null)||(k==='pristine'&&libraryData[k]!==bundledLibrary[k]?libraryData[k]:null)||localFusionEntry1412(k)||window.pc98DirectMidi143?.[k]||(!original&&window.pc98BuiltInMidi144?.[k])|| (window.pc98PaltoSongs?.[k]?{data:window.pc98PaltoSongs[k],file:k+' KR.Palto47.mid',credit:'KR.Palto47'}:window.pc98BunSongs?.[k]?{data:window.pc98BunSongs[k],file:k+' BUN.mid',credit:'ステンBUN'}:k==='th10_4'&&!original&&window.pc98BunData?{data:window.pc98BunData,file:'BUNmidith10yakuj1.mid',credit:'ステンBUN'}:k==='th10_4'&&!original&&window.pc98XgData?{data:window.pc98XgData,file:'Dark Road - XG.mid',credit:'icebhm23230 (XG)'}:k==='th16_15'&&$('mataraMode272').value==='alternate'?mataraAlt272:libraryData[k]);if(!x&&$('autoNext21').checked&&queue21==='lib_'+k){failedAuto1419.add('lib_'+k);advance21('lib_'+k);return;}if(!x&&(k==='th07_04'||k==='th19_1s')){missingBeep99('lib_'+k,true);$('status').textContent='개인 채보 비교 패널에서 MIDI를 등록하세요';return}if(!x){missingBeep99('lib_'+k,true);$('libChoice').value=k;$('libStatus').textContent='MIDI 파일과 채보 제작자를 등록하세요';$('touhouLibrary').open=true;$('touhouLibrary').scrollIntoView();$('status').textContent='미등록 곡';return}x=await loadSong85(x);if(epoch!==playEpoch84)return;const a=b64ToBytes(x.data);libraryValidate(a);if(x.fusionUnverified){const probe=midi(a);if(!probe.some(n=>isDrum(n.ch))||new Set(probe.filter(n=>!isDrum(n.ch)).map(n=>n.ch)).size<3)throw Error('다중 악기 및 드럼 채보 검증 실패');if(probe.reduce((m,n)=>Math.max(m,n.time+n.d),0)<45)throw Error('45초 미만 채보: 전체 곡 여부 확인 필요');libraryData[k]={...x,fusionUnverified:false};librarySave();}const canonical144=({private143_bun:'th10_4',private143_bunhitok:'th10_2',private143_bunfall:'fall',private143_palto13:'th13_8',private143_palto16:'th16_15',private143_palto19:'th19_1s',private143_paltoTohno:'th07_04'})[k]||k;let notes=privateVoices138(midi(a),canonical144,x.credit);if(notes.length&&(x.credit==='KR.Palto47'||x.credit==='ステンBUN'||k.startsWith('private143_'))){let start=Infinity;for(const n of notes)start=Math.min(start,n.time);if(start>0&&Number.isFinite(start)){for(const n of notes)n.time-=start;}}k=canonical144;if(k==='th07_04'){const hints=notes.moduleHints27;notes=notes.filter(n=>n.time<270).map(n=>({...n,d:Math.min(n.d,270-n.time)}));notes.moduleHints27=hints;}setNowPlaying({file:x.file,title:(libraryTitles[k]||(k==='th07_04'?'토노 환상 이야기':'동방수왕원 Th19_1S')),composer:x.composer||(k==='megalovania'||k==='deathglamour'?'Toby Fox':k.startsWith('demo_')?'Fredrik Johansson':k.startsWith('hasp_')?'HASP Originals':'ZUN / 上海アリス幻樂団'),arranger:x.credit,memo:'MIDI library / key mode selectable'});if(notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)&&$('engine').value!=='fm'){ $('status').textContent='SCC TAIKO PCM LOADING';await loadTaiko59();if(epoch!==playEpoch84)return;}notes.originalDrumKey83='lib_'+k;playLibraryNotes(x.credit==='KR.Palto47'||x.credit==='ステンBUN'?notes:keyNotes182(notes,'lib_'+k),'재생 중 / '+(libraryTitles[k]||(k==='th07_04'?'토노 환상 이야기':'동방수왕원 Th19_1S')));}
 $('demoChoice').addEventListener('change',()=>{$('keyOffset182').value='0';$('keyStatus182').textContent='Key applied at next playback';});
