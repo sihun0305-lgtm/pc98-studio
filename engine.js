@@ -1515,6 +1515,46 @@ function updateThumb14339(k){
  if(raw==='spark'){r(9,8,14,2,'#f2e6cb');r(23,8,5,3,'#f2e6cb');r(6,23,3,7,h);r(5,28,5,2,hh)}
  if(raw==='eyes'){r(9,1,3,9,'#ded8d7');r(20,1,3,9,'#ded8d7');r(10,3,1,5,'#d0a2ae');r(21,3,1,5,'#d0a2ae')}
  if(raw==='native'){r(9,3,2,2,dark);r(21,3,2,2,dark);r(10,3,1,1,light);r(22,3,1,1,light)}
+ 
+ // Distinct silhouettes and signature accessories take priority over shading.
+ const mark=(x,y,w,h,col)=>r(x,y,w,h,col);
+ const bow=(x,y,col)=>{r(x,y,5,4,col);r(x+6,y,5,4,col);r(x+4,y+1,3,3,light)};
+ const star=(x,y,col)=>{r(x+2,y,1,5,col);r(x,y+2,5,1,col);r(x+1,y+1,3,3,col)};
+ switch(raw){
+ case 'moon':r(5,17,4,12,h);r(23,17,4,12,h);bow(10,2,'#b72d38');r(5,20,2,4,'#b72d38');r(25,20,2,4,'#b72d38');break;
+ case 'princess':r(4,9,5,21,h);r(23,9,5,21,h);r(9,10,14,4,h);r(10,25,12,5,'#d58dba');r(13,25,6,3,'#ead7b7');break;
+ case 'meiji':r(5,5,22,5,'#40885c');r(9,2,14,4,'#40885c');star(14,4,'#e7d28a');break;
+ case 'history':r(7,4,18,7,'#e8e4df');r(14,5,3,5,'#b72d38');r(13,6,5,3,'#b72d38');r(8,24,8,6,'#a43c55');r(16,24,8,6,'#526a99');break;
+ case 'native':r(4,5,24,7,'#a58d57');r(6,1,7,7,light);r(19,1,7,7,light);r(8,3,3,3,dark);r(21,3,3,3,dark);break;
+ case 'spark':r(2,10,28,3,'#302a35');r(9,5,15,5,'#302a35');r(13,1,8,5,'#302a35');r(11,8,12,2,light);bow(20,8,light);break;
+ case 'septette':r(6,3,20,8,'#f1d1d3');r(8,9,16,2,'#b94a5b');bow(16,4,'#b94a5b');r(1,18,5,8,'#513444');r(26,18,5,8,'#513444');break;
+ case 'owen':r(7,3,18,7,'#f1d1d3');r(9,8,14,2,'#b94a5b');r(21,14,4,11,h);r(1,18,6,2,dark);r(25,18,6,2,dark);break;
+ case 'lunar':case 'flower':r(7,5,18,4,light);for(let i=0;i<4;i++)r(8+i*5,3,3,3,light);r(6,18,3,8,h);r(23,18,3,8,h);r(7,24,2,2,'#438e63');r(23,24,2,2,'#438e63');break;
+ case 'necro':r(5,4,22,7,'#e8d8d8');r(7,9,18,2,'#ad4b60');bow(10,4,'#ad4b60');r(4,15,4,13,h);r(24,15,4,13,h);break;
+ case 'dream':bow(3,2,'#c33e3e');bow(18,2,'#c33e3e');r(13,3,6,5,'#c33e3e');r(9,25,4,5,light);r(19,25,4,5,light);break;
+ case 'border':case 'th13_3':r(6,4,20,7,'#7da2c4');r(9,3,14,2,'#7da2c4');r(13,5,6,4,light);r(15,6,2,2,'#d78891');break;
+ case 'locked':r(5,4,22,7,'#dbb5d6');r(9,2,14,3,'#dbb5d6');r(20,4,4,5,'#e9cd78');r(22,4,2,3,'#dbb5d6');r(5,16,4,13,h);r(23,16,4,13,h);break;
+ case 'eyes':r(7,0,5,11,'#eee5e0');r(20,0,5,11,'#eee5e0');r(9,2,2,6,'#d5a0af');r(21,2,2,6,'#d5a0af');r(15,24,2,6,'#bd4753');break;
+ case 'cirno':bow(10,4,'#438bc3');r(1,15,3,7,'#a7d9f1');r(5,19,3,7,'#75b1d6');r(28,15,3,7,'#a7d9f1');r(24,19,3,7,'#75b1d6');break;
+ case 'doll':r(7,7,18,3,'#bb4555');r(8,6,3,2,'#bb4555');r(21,6,3,2,'#bb4555');r(13,25,6,4,'#bd4d54');break;
+ case 'hiroari':bow(4,4,'#29272a');r(27,12,2,17,'#dce6e2');r(25,24,5,2,'#bd9b63');break;
+ case 'windgod':case 'th10_9':r(12,2,8,6,'#a53e3d');r(15,1,2,2,'#a53e3d');r(2,19,4,8,dark);r(26,19,4,8,dark);break;
+ case 'th10_3':r(5,3,5,5,'#c47d43');r(10,2,5,5,'#a94b3e');r(20,3,5,5,'#b67641');break;
+ case 'th10_5':bow(10,2,'#bd4e55');r(14,7,4,8,'#bd4e55');break;
+ case 'th10_7':r(5,4,22,7,'#4c9773');r(9,2,14,3,'#4c9773');r(13,5,6,3,'#e0dfb2');break;
+ case 'th10_11':r(5,12,4,15,h);r(23,12,4,15,h);r(6,5,5,4,'#b8d5a4');r(8,4,2,2,dark);r(22,6,4,5,light);break;
+ case 'th10_13':r(2,6,3,22,'#d9d0b4');r(27,6,3,22,'#d9d0b4');for(let y=8;y<28;y+=4){r(2,y,3,1,'#9f8970');r(27,y,3,1,'#9f8970')}break;
+ case 'th11_7':r(13,0,6,8,'#bc4d41');r(15,1,2,4,'#e68c6c');r(6,3,4,6,h);r(22,3,4,6,h);break;
+ case 'th11_9':r(6,8,20,2,'#ad557f');r(12,25,8,5,'#a53149');r(14,26,4,3,'#eac0c5');r(15,26,2,3,'#79243d');r(7,22,1,7,'#ad557f');r(24,20,1,9,'#ad557f');break;
+ case 'th11_11':r(5,2,5,8,dark);r(22,2,5,8,dark);r(7,4,2,4,'#b85544');r(23,4,2,4,'#b85544');r(5,19,3,10,h);r(24,19,3,10,h);break;
+ case 'th11_13':r(1,14,5,13,dark);r(26,14,5,13,dark);r(13,25,6,5,'#c63c3c');r(15,26,2,2,light);r(25,22,5,9,'#7b867d');break;
+ case 'th11_15':r(4,8,24,3,'#34332d');r(9,3,14,6,'#34332d');r(9,7,14,1,'#d8c074');r(12,25,8,4,'#6685a5');r(14,27,4,1,'#c3d2d6');break;
+ case 'th13_7':r(13,3,6,10,'#e7d7ae');r(15,5,2,5,'#8c5d46');break;
+ case 'th15_11':r(7,2,8,7,'#b84b55');r(17,2,8,7,'#527bb0');star(13,5,light);break;
+ case 'th15_15':r(3,2,6,6,'#7da0c4');r(13,0,6,6,'#d1b36f');r(23,2,6,6,'#a85855');break;
+ case 'th14_13':r(4,5,24,4,'#ab7654');r(7,9,18,3,'#ab7654');r(9,4,14,1,'#e2be85');break;
+ case 'pristine':r(2,24,7,6,'#a94c56');r(23,24,7,6,'#a94c56');r(3,24,5,2,light);r(24,24,5,2,light);break;
+ }
  thumbCanvas14339.title=name;thumbCanvas14339.setAttribute('aria-label',name+' 도트 캐릭터');
  }else{const gold='#e5b77d',red='#bb5647',green='#779d77',white='#e7ddc9';const shapes={
  moon:()=>{r(8,5,15,22,gold);r(5,10,5,12,gold);r(20,8,6,16,gold);r(16,4,10,16,'#100b08');r(24,3,2,2,white)},
