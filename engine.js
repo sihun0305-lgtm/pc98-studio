@@ -750,11 +750,11 @@ function mataraLateMix14328(notes){
  for(let i=0;i<notes.length;i++){
   const q=notes[i];if(q.time<130||q.mataraLead288)continue;
   let target=1;
-  if(isDrum(q.ch)){if([42,44,46,49,51,52,55,57,59].includes(q.n))target=.90;}
-  else if([29,30].includes(q.program))target=.80;
-  else if([27,28,31].includes(q.program))target=.90;
-  else if([3,4].includes(q.ch)&&[56,57,58,59,60,61,62,63].includes(q.program)&&q.n<72)target=.86;
-  else if(q.program>=32&&q.program<=39)target=.95;
+  if(isDrum(q.ch)){if([42,44,46,49,51,52,55,57,59].includes(q.n))target=.97;}
+  else if([29,30].includes(q.program))target=.94;
+  else if([27,28,31].includes(q.program))target=.98;
+  else if([3,4].includes(q.ch)&&[56,57,58,59,60,61,62,63].includes(q.program)&&q.n<72)target=.96;
+  else if(q.program>=32&&q.program<=39)target=1;
   if(target===1)continue;
   const amount=Math.min(1,(q.time-130)/.6),gain=1+(target-1)*amount;
   if(gain===1)continue;
