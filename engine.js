@@ -1383,11 +1383,23 @@ $('probeExport1437').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.str
 setInterval(()=>{if(!probe1437.enabled)return;if(!probe1437.node&&ac&&!probe1437.error)attachProbe1437();const x=snapshot1437();probe1437.log.push(x);if(probe1437.log.length>600)probe1437.log.shift();if(perfPanel1437.open)$('probeRead1437').textContent=['AUTO LEVEL '+x.level+' / '+x.state,'SOURCE NODES '+x.nodes+' / PCM '+x.pcmMB+' MB','LATE '+x.late+' / DROPPED '+x.dropped+' / ERRORS '+x.errors,'MASTER RMS '+(x.rms===null?'N/A':x.rms.toFixed(5))+' / PROBE AGE '+(x.probeAge??'N/A')+' ms','OUTPUT LATENCY '+(x.outputLatency==null?'N/A':Math.round(x.outputLatency*1000)+' ms'),x.probeError].join('\n');if(Date.now()-probe1437.lastWrite>=3000){probe1437.lastWrite=Date.now();saveProbe1437()}},500);
 
 function workSort14326(code){if(/^\d{3}$/.test(code))return Number(code)/10;if(/^\d+$/.test(code))return Number(code);return code==='C'?200:code.startsWith('A')?30+Number(code.slice(1)):999;}
+// OST / Music Room track numbers for legacy IDs; numbered TH IDs use their suffix.
+const ostOrder14333=Object.freeze({"apple":7,"romantic":6,"infinite":15,"wonderland":16,"tea":6,"cirno":5,"meiji":7,"voile":8,"locked":9,"lunar":11,"septette":13,"owen":15,"scarletdream":17,"phantom":9,"doll":7,"ancient":10,"hiroari":11,"border":13,"necro":18,"suimusou":1,"broken75":34,"broken75alt":34,"deaf":5,"asia":7,"dream":9,"spark":10,"cage":11,"eyes":12,"voyage":13,"history":14,"princess":15,"extend":17,"moon":18,"flower":4,"windgod":11,"sleepless":4,"gods":6,"fall":8,"native":15,"flawless":14,"broken105":28,"alien":15,"pristine":15,"idol":13,"innocent":1,"hiroshige":1,"greenwich":2,"wheelchair":4,"demystify":5,"satcafe":6,"farside":10,"torifune":1,"ancients":18,"private143_bun":4,"private143_bunhitok":2,"private143_bunfall":8,"private143_palto13":8,"private143_palto16":15,"private143_palto19":1,"private143_paltoTohno":4});
+function ostTrack14333(value){
+ const k=String(value||'').replace(/^lib_/,'');
+ if(Object.hasOwn(ostOrder14333,k))return ostOrder14333[k];
+ const m=/^th\d+_(\d+)$/.exec(k);
+ return m?Number(m[1]):Infinity;
+}
+function ostCompare14333(a,b){
+ const x=ostTrack14333(a.value),y=ostTrack14333(b.value);
+ return x===y?0:x-y;
+}
 function tidyLibrary14326(){
  const demo=$('demoChoice'),selected=libraryAliases14326[demo.value]||demo.value,previousFilter=$('libWork255').value;
  for(const sel of [demo,$('libChoice')]){const isDemo=sel===demo,old=sel.value,keep=libraryAliases14326[isDemo?old:'lib_'+old],seen=new Set(),groups=new Map(),opts=[...sel.options];for(const o of opts){const key=isDemo?o.value.replace(/^lib_/,''):o.value;if(!o.value||o.disabled)continue;if(libraryAliases14326['lib_'+key]||seen.has(o.value)){o.remove();continue;}seen.add(o.value);const raw=key.match(/^th(\d+)_/)?.[1],code=trackDB21[key]?.[0]||(raw?raw.padStart(2,'0'):'?'),label=workDB21[code]?.[0]||o.parentElement?.label||'기타';if(!groups.has(code))groups.set(code,{label,options:[]});groups.get(code).options.push(o);}
  for(const g of [...sel.querySelectorAll('optgroup')])if(!g.querySelector('option:disabled'))g.remove();
- for(const [code,g] of [...groups].sort((a,b)=>workSort14326(a[0])-workSort14326(b[0]))){const el=document.createElement('optgroup');el.label=g.label;for(const o of g.options)el.append(o);sel.append(el);}if(keep)sel.value=isDemo?keep:keep.slice(4);else if([...sel.options].some(o=>o.value===old))sel.value=old;
+ for(const [code,g] of [...groups].sort((a,b)=>workSort14326(a[0])-workSort14326(b[0]))){const el=document.createElement('optgroup');el.label=g.label;for(const o of g.options.sort(ostCompare14333))el.append(o);sel.append(el);}if(keep)sel.value=isDemo?keep:keep.slice(4);else if([...sel.options].some(o=>o.value===old))sel.value=old;
  }
  if([...demo.options].some(o=>o.value===selected))demo.value=selected;
  if(fav284.has('lib_broken75alt')){fav284.delete('lib_broken75alt');fav284.add('lib_broken75');try{localStorage.setItem(favKey284,JSON.stringify([...fav284]))}catch{}}
