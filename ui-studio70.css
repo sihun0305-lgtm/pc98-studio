@@ -192,7 +192,7 @@ body.haspStudio47 #f61codes .f61ring::before{width:2px!important;height:30%!impo
 body.haspStudio47 #f61codes .f61ring{display:block!important;box-sizing:border-box!important;width:min(90%,23px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1 / 1!important;align-self:center!important;justify-self:center!important;margin:0!important;padding:0!important;border-radius:50%!important;line-height:0!important;overflow:hidden!important}
 body.haspStudio47 #f61codes .f61ring::before{width:2px!important;height:37%!important;left:calc(50% - 1px)!important;top:13%!important;transform-origin:50% 100%!important;transition:transform 90ms linear}
 body.haspStudio47 #mixboard .bar b{transition:none!important;will-change:transform;transform-origin:bottom!important}
-body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:clamp(0px,var(--haspPeak70,0%),calc(100% - 1px))}
+body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:0;height:100%;clip-path:inset(calc(100% - 1px) 0 0);transform:translateY(clamp(calc(1px - 100%),calc(0% - var(--haspPeak70,0%)),0px))}
 
 /* Studio 73: uniform FMDSP blue peak meters. */
 body.haspStudio47 #workspace .meter i,body.haspStudio47 #workspace .meter b,body.haspStudio47 #mixboard .bar b,body.haspStudio47 #mixboard .bar::before{background:#8296ed!important;background-image:none!important;box-shadow:none!important}
