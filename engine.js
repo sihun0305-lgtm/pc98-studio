@@ -179,6 +179,9 @@ let eng=$('engine').value;if(isDrum(ch)){if(eng!=='fm'&&$('sfEnable16').checked&
 if(eng!=='fm'&&$('sfEnable16').checked&&!session?.notes?.balance184?.reference&&sfVoice16(ch,n,d,v,t,program,mpan))return;
 if(eng!=='fm'&&recordedVoice143(ch,n,d,v,t,program,mpan))return;
 if(eng!=='fm'&&electricKeys143(ch,n,d,v,t,program,mpan))return;
+// Preserve overdrive/distortion PCM on ASAYAKE, even on FM-numbered channels.
+if(eng!=='fm'&&(program===29||program===30)&&/^(?:lib_)?fusion_95_asayake$/i.test($('demoChoice').value)){if(sampleVoice(ch,n,d,v,t,program,mpan))return;}
+
 if(program>=32&&program<=39){const preserveHistory=program===37&&session?.notes?.balance184?.reference===true&&!auditioning; if(preserveHistory)return bassVoice(ch,n,d,v,t,program,mpan);if(studioOn143('bassTypes1433')&&[35,37,38,39].includes(program)&&bassModel1433(ch,n,d,v,t,program,mpan))return;if(eng!=='fm'&&sampleVoice(ch,n,d,v,t,program,mpan))return;return withFallback1221(eng!=='fm'?'Dedicated bass PCM unavailable; synthesized bass':'',()=>{if(studioOn143('bassTypes1433')&&bassModel1433(ch,n,d,v,t,program,mpan))return;if(!expansion33(ch,n,d,v,t,program,mpan))bassVoice(ch,n,d,v,t,program,mpan)});}
 let romanticTp=program===56&&$('tpMode')&&$('tpMode').value==='romantic';
 if(romanticTp){
