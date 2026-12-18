@@ -267,7 +267,7 @@ if(romanticTp){
 }
 if(eng!=='fm'&&(isDrum(ch)||program!==undefined&&!(ch<6&&patchEdited[ch]))){
   if(sampleVoice(ch,n,d,v*(eng==='hybrid'&&!isDrum(ch)?.85:1),t,program,mpan)){
-    if(eng==='hybrid'&&!isDrum(ch)&&!extendedPrograms.has(program)&&!(session?.notes?.mataraReed271&&[0,1,14,21,32,33,34,35,98,100].includes(program)&&['auth','brass','style'].includes($('mataraMode272').value))&&!pressure21()&&!bank16.stringArt1420?.ghost&&!bank16.stringArt1420?.muted){const profile=window.haspLayer70?.[String($('demoChoice').value)]||{};const weight=profile[program]??($('voice24').value==='hybrid'&&!session?.notes?.balance184?.reference? .32:.18);fmTone(ch,n,d,v*weight,t,program,mpan);live[ch].pop()}
+    if(eng==='hybrid'&&!isDrum(ch)&&!extendedPrograms.has(program)&&!(session?.notes?.mataraReed271&&[0,1,14,21,32,33,34,35,98,100].includes(program)&&['auth','brass','style'].includes($('mataraMode272').value))&&!pressure21()&&!bank16.stringArt1420?.ghost&&!bank16.stringArt1420?.muted){const profile=window.haspLayer70?.[String($('demoChoice').value)]||{};const weight=profile[program]??($('voice24').value==='hybrid'&&!session?.notes?.balance184?.reference? .32:.18);if(weight>0&&[38,39,80,81,82,83,84,85,86,87].includes(program)){fmTone(ch,n,d,v*Math.min(weight,.12),t,program,mpan);live[ch].pop()}}
     return
   }
 }
