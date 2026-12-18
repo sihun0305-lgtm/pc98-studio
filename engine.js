@@ -283,13 +283,14 @@ setNowPlaying({});let rich=true,looping=false,started=0,total=0,eventIndex=0;con
 const keyWhite28=Array.from({length:128},(_,k)=>k).filter(k=>!keyBlack28.has(k%12));
 // v1.25.30: exact MIDI key geometry, integer pixel boundaries and responsive backing store.
 const pianoCache14345=new Map();
+function rgb14362(k,f){return document.body.classList.contains('fonicaGold14359')?(document.body.style.getPropertyValue('--custom-'+k)||f):f}
 function keyboard(c,notes,size){
  const w=Math.max(150,Math.round((size?.w??c.clientWidth)||600)),h=Math.max(12,Math.round((size?.h??c.clientHeight)||17));
  if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;
- const x=c.getContext('2d');if(!x)return;const n=keyWhite28.length,studio=!!window.haspStudio47,activeColor=document.body.classList.contains('fonicaHoot91')?'#ffc078':studio?'#b6ff45':'#ffb000',key=w+':'+h+':'+studio;
+ const x=c.getContext('2d');if(!x)return;const n=keyWhite28.length,studio=!!window.haspStudio47,activeColor=rgb14362('note',document.body.classList.contains('fonicaHoot91')?'#ffc078':studio?'#b6ff45':'#ffb000'),key=w+':'+h+':'+studio+':'+rgb14362('keys','#e6e3dc')+':'+rgb14362('bg','#0a0909');
  let p=pianoCache14345.get(key);
  const shape=(g,q,color)=>{g.fillStyle=color;if(q.w<=0||q.h<=0)return;if(typeof g.roundRect==='function'){g.beginPath();g.roundRect(q.x,1,q.w,q.h,[0,0,q.rad,q.rad]);g.fill()}else g.fillRect(q.x,1,q.w,q.h)};
- if(!p){const bg=document.createElement('canvas'),overlay=document.createElement('canvas');bg.width=overlay.width=w;bg.height=overlay.height=h;const g=bg.getContext('2d'),o=overlay.getContext('2d'),keys=[],black=[];g.fillStyle='#0a0909';g.fillRect(0,0,w,h);let white=0;const edge=i=>Math.round(i*w/n);for(let k=0;k<128;k++){if(keyBlack28.has(k%12)){black.push([white,k]);continue}const l=edge(white),r=edge(white+1),kw=Math.max(1,r-l-(white<n-1?1:0)),kh=h-2,q={x:l,w:kw,h:kh,rad:Math.min(studio?3.5:1.5,kw/2,kh/2),black:false};keys[k]=q;shape(g,q,'#e6e3dc');white++}for(const [i,k] of black){const center=edge(i),bw=Math.max(1,Math.floor(w/n*.62)),l=Math.max(0,center-Math.floor(bw/2)),r=Math.min(w,center+Math.ceil(bw/2)),kh=Math.round((h-2)*.60),q={x:l,w:r-l,h:kh,rad:Math.min(studio?2.6:1,(r-l)/2,kh/2),black:true};keys[k]=q;shape(g,q,'#121010');shape(o,q,'#121010')}p={bg,overlay,keys};if(pianoCache14345.size>=8)pianoCache14345.delete(pianoCache14345.keys().next().value);pianoCache14345.set(key,p)}
+ if(!p){const bg=document.createElement('canvas'),overlay=document.createElement('canvas');bg.width=overlay.width=w;bg.height=overlay.height=h;const g=bg.getContext('2d'),o=overlay.getContext('2d'),keys=[],black=[];g.fillStyle=rgb14362('bg','#0a0909');g.fillRect(0,0,w,h);let white=0;const edge=i=>Math.round(i*w/n);for(let k=0;k<128;k++){if(keyBlack28.has(k%12)){black.push([white,k]);continue}const l=edge(white),r=edge(white+1),kw=Math.max(1,r-l-(white<n-1?1:0)),kh=h-2,q={x:l,w:kw,h:kh,rad:Math.min(studio?3.5:1.5,kw/2,kh/2),black:false};keys[k]=q;shape(g,q,rgb14362('keys','#e6e3dc'));white++}for(const [i,k] of black){const center=edge(i),bw=Math.max(1,Math.floor(w/n*.62)),l=Math.max(0,center-Math.floor(bw/2)),r=Math.min(w,center+Math.ceil(bw/2)),kh=Math.round((h-2)*.60),q={x:l,w:r-l,h:kh,rad:Math.min(studio?2.6:1,(r-l)/2,kh/2),black:true};keys[k]=q;shape(g,q,'#121010');shape(o,q,'#121010')}p={bg,overlay,keys};if(pianoCache14345.size>=8)pianoCache14345.delete(pianoCache14345.keys().next().value);pianoCache14345.set(key,p)}
  x.drawImage(p.bg,0,0);let whites=false;for(const k of notes){const q=p.keys[k];if(q&&!q.black){shape(x,q,activeColor);whites=true}}if(whites)x.drawImage(p.overlay,0,0);for(const k of notes){const q=p.keys[k];if(q?.black)shape(x,q,activeColor)}
 }
 // Paint static piano keys immediately, independent of playback and viewport gating.
@@ -305,21 +306,21 @@ function drawSpectrum29(a,b,t){
  if(rate!==specRate29||!specBounds29){specRate29=rate;specBounds29=Array.from({length:specBands29+1},(_,i)=>Math.max(1,Math.min(2048,Math.round(40*Math.pow(Math.min(20000,rate/2)/40,i/specBands29)/step))));}
  const dt=Math.min(.6,Math.max(.01,(t-(specLast29||t-200))/1000));specLast29=t;
  const left=14,gap=16,panel=(w-2*left-gap)/2,top=25,base=h-25,plot=base-top,cell=panel/specBands29,bw=Math.max(1,Math.floor(cell-1));
- const studio=!!window.haspStudio47,key=[w,h,hoot95,vfd21,studio].join(':');
+ const studio=!!window.haspStudio47,key=[w,h,hoot95,vfd21,studio,...['spectrum','unlit','bg','main','accent'].map(k=>rgb14362(k,''))].join(':');
  if(!specBackground14341||specBackgroundKey14341!==key){const bg=specBackground14341||document.createElement('canvas');bg.width=w;bg.height=h;const g=bg.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,w,h);g.font='10px StudioBitmap, monospace';g.textBaseline='middle';g.fillStyle=hoot95?'#38241f':vfd21?'#143b40':'#28335f';for(let k=0;k<=4;k++)g.fillRect(left,Math.round(top+plot*k/4),w-left*2,1);g.fillStyle=hoot95?'#805a44':vfd21?'#24676c':'#42549d';g.fillRect(Math.floor(w/2),top,1,plot);
- for(let j=0;j<2;j++){const x0=left+j*(panel+gap);g.fillStyle=hoot95?'#e8d9c4':vfd21?'#9eeef0':'#91a5f4';g.textAlign='left';g.fillText(j?'R / RIGHT':'L / LEFT',x0,12);g.fillStyle=hoot95?'#b89b80':vfd21?'#6badb0':'#8798d2';for(const [freq,label] of [[40,'40'],[100,'100'],[250,'250'],[500,'500'],[1000,'1k'],[2000,'2k'],[4000,'4k'],[8000,'8k'],[16000,'16k'],[20000,'20k']]){const px=x0+panel*Math.log(freq/40)/Math.log(500);g.textAlign=freq===40?'left':freq===20000?'right':'center';g.fillText(label,px,h-9);g.fillRect(Math.round(px),base+1,1,4);}g.fillStyle=hoot95?'#39221d':vfd21?'#102a2e':'#19213e';for(let i=0;i<specBands29;i++)for(let y=base-2;y>=top;y-=3)g.fillRect(Math.round(x0+i*cell),y,bw,2);}
+ for(let j=0;j<2;j++){const x0=left+j*(panel+gap);g.fillStyle=hoot95?'#e8d9c4':vfd21?'#9eeef0':'#91a5f4';g.textAlign='left';g.fillText(j?'R / RIGHT':'L / LEFT',x0,12);g.fillStyle=hoot95?'#b89b80':vfd21?'#6badb0':'#8798d2';for(const [freq,label] of [[40,'40'],[100,'100'],[250,'250'],[500,'500'],[1000,'1k'],[2000,'2k'],[4000,'4k'],[8000,'8k'],[16000,'16k'],[20000,'20k']]){const px=x0+panel*Math.log(freq/40)/Math.log(500);g.textAlign=freq===40?'left':freq===20000?'right':'center';g.fillText(label,px,h-9);g.fillRect(Math.round(px),base+1,1,4);}g.fillStyle=rgb14362('unlit',hoot95?'#39221d':vfd21?'#102a2e':'#19213e');for(let i=0;i<specBands29;i++)for(let y=base-2;y>=top;y-=3)g.fillRect(Math.round(x0+i*cell),y,bw,2);}
  specBackground14341=bg;specBackgroundKey14341=key;
  litStrip46=document.createElement('canvas');
  litStrip46.width=bw;litStrip46.height=plot;
  const strip=litStrip46.getContext('2d');
- strip.fillStyle=studio?(hoot95?'#e6ac83':'#8296ed'):(vfd21?'#49d6d8':'#819edb');
+ strip.fillStyle=rgb14362('spectrum',studio?(hoot95?'#e6ac83':'#8296ed'):(vfd21?'#49d6d8':'#819edb'));
  for(let y=plot-2;y>=0;y-=3){
   if(!studio&&y<plot*.18)strip.fillStyle=vfd21?'#d0ffff':'#ffbe55';
   strip.fillRect(0,y,bw,2);
  }
  }
  ctx.drawImage(specBackground14341,0,0);
- ctx.fillStyle=studio?(hoot95?'#ffe0bb':'#8296ed'):(vfd21?'#e0ffff':'#ffe3a4');
+ ctx.fillStyle=rgb14362('accent',studio?(hoot95?'#ffe0bb':'#8296ed'):(vfd21?'#e0ffff':'#ffe3a4'));
  const attack=1-Math.exp(-dt/.045),decay=1-Math.exp(-dt/.22);
  const running=an&&(mode&&!paused||auditioning)&&ac?.state==='running';
  for(let j=0;j<2;j++){const x0=left+j*(panel+gap),arr=j?b:a;
