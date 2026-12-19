@@ -213,7 +213,31 @@ function inLayerVoice14352(ch,n,d,v,t,p,mpan,kind){
  withFallback1221('IN LAYER '+kind+' / dedicated synth',()=>track(ch,n,t,t+s.d,v,p,"SYNTH"));return true;
 }
 
+// Original subtractive lead approximations for Jelly Stone, inspired by documented
+// fan reconstruction research. No original preset, recording or MIDI data is copied.
+// The written modulation wheel/pitch bend is handled by expressiveVoice/capturePitch.
+function jellyLeadVoice143(ch,n,d,v,t,p,mpan){
+ if(!jellyStonePart143(ch,p)||(p!==87&&p!==81)||reference26()||$('engine').value==='pcm'||!ac||!buses[ch])return false;
+ const dark=p===87, dur=Math.max(.03,d),release=dark?.115:.085,end=t+dur+release;
+ const hz=440*2**((n-69)/12),vel=Math.max(0,Math.min(1,(bank16.rawV??v)/.16)),peak=Math.max(.0002,v*(dark?.87:.90));
+ const osc1=ac.createOscillator(),osc2=ac.createOscillator(),mix1=ac.createGain(),mix2=ac.createGain(),lp=ac.createBiquadFilter(),eq=ac.createBiquadFilter(),env=ac.createGain(),pan=ac.createStereoPanner();
+ osc1.type='sawtooth';osc2.type=dark?'triangle':'sawtooth';osc1.frequency.value=hz;osc2.frequency.value=hz;
+ osc1.detune.value=dark?-2.5:-7;osc2.detune.value=dark?3.5:7;capturePitch(osc1);capturePitch(osc2);
+ mix1.gain.value=dark?.64:.54;mix2.gain.value=dark?.36:.46;
+ lp.type='lowpass';lp.Q.value=dark?1.15:.72;
+ const norm=ac.sampleRate*.42,open=Math.min(norm,Math.max(850,Math.min(dark?5800:7800,hz*(dark?9:12))*(.78+.36*vel))),settle=Math.max(350,open*(dark?.67:.82)),sweep=Math.min(dur*.7,dark?.095:.065);
+ lp.frequency.setValueAtTime(open,t);lp.frequency.exponentialRampToValueAtTime(settle,t+sweep);
+ eq.type='peaking';eq.frequency.value=dark?1450:2350;eq.Q.value=.85;eq.gain.value=dark?1.2:.6;
+ const attack=Math.min(dur*.3,dark?.012:.006),decay=Math.min(dur,attack+(dark?.09:.055)),sustain=peak*(dark?.82:.87);
+ env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(peak,t+attack);env.gain.linearRampToValueAtTime(sustain,t+decay);env.gain.setValueAtTime(sustain,t+dur);env.gain.exponentialRampToValueAtTime(.0001,end);
+ pan.pan.value=Math.max(-1,Math.min(1,mpan??0));
+ osc1.connect(mix1).connect(lp);osc2.connect(mix2).connect(lp);lp.connect(eq).connect(env).connect(pan).connect(buses[ch]);
+ const cleanup=[osc1,osc2,mix1,mix2,lp,eq,env,pan];let left=2;
+ for(const o of [osc1,osc2]){voices.push(o);o.onended=()=>{forget21(o);if(--left===0)for(const node of cleanup)node.disconnect()};o.start(t);o.stop(end)}
+ track(ch,n,t,t+dur,v,p,"SYNTH");return true;
+}
 function baseTone(ch,n,d,v,t=ac.currentTime,program,mpan){
+ if(jellyLeadVoice143(ch,n,d,v,t,program,mpan))return;
  if(!auditioning&&!isDrum(ch)&&$('demoChoice').value==='lib_th08_16'&&$('engine').value!=='fm'&&program>=0&&program<=3){if(sampleVoice(ch,n,d,v,t,0,mpan))return;}
  const inKind14352=inLayer14352(ch,program);if(inKind14352)return inLayerVoice14352(ch,n,d,v,t,program,mpan,inKind14352);
  if(hifuuBrassActive14349(ch,program))return hifuuBrassVoice14349(ch,n,d,v,t,mpan);
