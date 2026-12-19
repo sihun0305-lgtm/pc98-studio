@@ -1813,7 +1813,7 @@ body.haspStudio47 #workspace #mixBlock #mixboard .strip .bar b{background:#888bd
 #fonicaTrackDetails .fnTrackData{display:flex;align-items:baseline;flex:1 1 220px;gap:4px 14px;flex-wrap:wrap;min-width:0}
 #fonicaTrackDetails .fnTrackData span{overflow-wrap:anywhere}
 #fonicaTrackDetails .fnTrackData b{font-weight:normal;color:#74769e;margin-right:4px}
-#fonicaTrackDetails .fnEngine{display:flex;flex:0 1 260px;min-width:200px;align-items:center;gap:6px;white-space:nowrap}
+#fonicaTrackDetails .fnEngine{display:flex;flex:0 1 260px;min-width:200px;align-items:center;gap:6px;flex-wrap:wrap}
 #fonicaTrackDetails .fnEngineLabel{color:#74769e}
 #fonicaTrackDetails .fnEngineBar{display:flex;width:64px;height:8px;border:1px solid #393b70;background:#171a35;overflow:hidden}
 #fonicaTrackDetails .fnEngineBar i{height:100%;display:block;background:var(--fn-route);width:0}
@@ -1839,6 +1839,8 @@ window.addEventListener('load',()=>{
  const seg=kinds.map((k,i)=>{const el=document.createElement('i');el.style.setProperty('--fn-route',colors[i]);meter.append(el);return el});
  const output=document.createElement('output');output.textContent='PCM -- / SYNTH -- / FM --';
  engine.append(name,meter,output);panel.append(data,engine);head.after(panel);
+ if(typeof ResizeObserver!=='undefined'){const anchor=dock.parentElement;const fit=()=>{if(anchor&&anchor!==document.body){const h=dock.offsetHeight+'px';if(anchor.style.minHeight!==h)anchor.style.minHeight=h}};new ResizeObserver(fit).observe(dock);fit()}
+ const title=$('dockTitle81');if(title){const full=()=>{title.title=title.textContent.trim()};new MutationObserver(full).observe(title,{childList:true,characterData:true,subtree:true});full()}
  const eq=document.createElement('canvas');eq.id='fnSelectorEQ';eq.width=51;eq.height=13;eq.setAttribute('aria-hidden','true');const ctx=eq.getContext('2d');
  let row=null,prevKey='',lastSignature='';
  const put=(el,v)=>{if(el.textContent!==v)el.textContent=v};
