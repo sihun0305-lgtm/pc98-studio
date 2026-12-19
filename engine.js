@@ -267,7 +267,7 @@ if(romanticTp){
 }
 if(eng!=='fm'&&(isDrum(ch)||program!==undefined&&!(ch<6&&patchEdited[ch]))){
   if(sampleVoice(ch,n,d,v*(eng==='hybrid'&&!isDrum(ch)?.85:1),t,program,mpan)){
-    if(eng==='hybrid'&&!isDrum(ch)&&!extendedPrograms.has(program)&&!(session?.notes?.mataraReed271&&[0,1,14,21,32,33,34,35,98,100].includes(program)&&['auth','brass','style'].includes($('mataraMode272').value))&&!pressure21()&&!bank16.stringArt1420?.ghost&&!bank16.stringArt1420?.muted){const profile=window.haspLayer70?.[String($('demoChoice').value)]||{};const weight=profile[program]??($('voice24').value==='hybrid'&&!session?.notes?.balance184?.reference? .32:.18);if(weight>0&&[38,39,80,81,82,83,84,85,86,87].includes(program)){fmTone(ch,n,d,v*Math.min(weight,.12),t,program,mpan);live[ch].pop()}}
+    if(auditioning&&eng==='hybrid'&&!isDrum(ch)&&!extendedPrograms.has(program)&&!(session?.notes?.mataraReed271&&[0,1,14,21,32,33,34,35,98,100].includes(program)&&['auth','brass','style'].includes($('mataraMode272').value))&&!pressure21()&&!bank16.stringArt1420?.ghost&&!bank16.stringArt1420?.muted){const profile=window.haspLayer70?.[String($('demoChoice').value)]||{};const weight=profile[program]??($('voice24').value==='hybrid'&&!session?.notes?.balance184?.reference? .32:.18);if(weight>0&&[38,39,80,81,82,83,84,85,86,87].includes(program)){fmTone(ch,n,d,v*Math.min(weight,.12),t,program,mpan);live[ch].pop()}}
     return
   }
 }
@@ -1342,7 +1342,7 @@ if(reproductionActive143(ch,p)){
  if(sampleVoice(ch,n,d,v,t,p,pan))return;
  return oldBase242_25(ch,n,d,v,t,p,pan);
 }
-const f=family25(ch,p);if(!enabled25()||f<0||f===6||auditioning||ch<6&&patchEdited[ch])return oldBase242_25(ch,n,d,v,t,p,pan);const desired=moduleRatio27(f),a=window.pc98Lite128?0:pressure21()?(desired>=.5?1:0):desired,b=1-a;let ok=false;const before=live[ch].length;if(a!==desired)reduced21++;
+const f=family25(ch,p);if(!auditioning||!enabled25()||f<0||f===6||auditioning||ch<6&&patchEdited[ch])return oldBase242_25(ch,n,d,v,t,p,pan);const desired=moduleRatio27(f),a=window.pc98Lite128?0:pressure21()?(desired>=.5?1:0):desired,b=1-a;let ok=false;const before=live[ch].length;if(a!==desired)reduced21++;
 if(isSlapPack142()&&$('sfEnable16').checked&&(p===36||p===37)&&!isDrum(ch)&&$('engine').value!=='fm'&&sfVoice16(ch,n,d,v,t,p,pan))return;
 if(b>0){if($('sfEnable16').checked)ok=sfVoice16(ch,n,d,v*b,t,p,pan);if(!ok)ok=p===56&&$('tpMode')?.value==='romantic'?realTrumpetSample(ch,n,d,v*b,t,pan):sampleVoice(ch,n,d,v*b,t,p,pan);}
 const synth=()=>p>=32&&p<=39?bassVoice(ch,n,d,v*(ok?a:1),t,p,pan):fmTone(ch,n,d,v*(ok?a:1),t,p,pan);
@@ -1350,7 +1350,7 @@ if(a>0||!ok){if(b>0&&!ok)withFallback1221('Requested PCM unavailable; synthesize
 };
 const oldDrum25=drumTone;
 let hats25=[null,null];
-drumTone=function(ch,n,v,t=ac.currentTime){if(!enabled25()||auditioning)return oldDrum25(ch,n,v,t);const desired=moduleRatio27(6),a=window.pc98Lite128?0:pressure21()?(desired>=.5?1:0):desired,b=1-a,before=live[ch].length;if(a!==desired)reduced21++;let ok=false;if(b>0){if(ch===13)lastHat=hats25[0];ok=drumVoice23(ch,n,v*b,t);if(ch===13)hats25[0]=lastHat;}if(a>0||!ok){const play=()=>{if(ch===13)lastHat=hats25[1];proceduralDrum(ch,n,v*(ok?a:1),t);if(ch===13)hats25[1]=lastHat;};if(b>0&&!ok)withFallback1221('Requested PCM drum unavailable; electronic rhythm',play);else play();if(ok&&live[ch].length>before+1)live[ch].pop();}};
+drumTone=function(ch,n,v,t=ac.currentTime){if(!auditioning||!enabled25())return oldDrum25(ch,n,v,t);const desired=moduleRatio27(6),a=window.pc98Lite128?0:pressure21()?(desired>=.5?1:0):desired,b=1-a,before=live[ch].length;if(a!==desired)reduced21++;let ok=false;if(b>0){if(ch===13)lastHat=hats25[0];ok=drumVoice23(ch,n,v*b,t);if(ch===13)hats25[0]=lastHat;}if(a>0||!ok){const play=()=>{if(ch===13)lastHat=hats25[1];proceduralDrum(ch,n,v*(ok?a:1),t);if(ch===13)hats25[1]=lastHat;};if(b>0&&!ok)withFallback1221('Requested PCM drum unavailable; electronic rhythm',play);else play();if(ok&&live[ch].length>before+1)live[ch].pop();}};
 
 
 // v1.25.5 library view: independent of playback order and audio engine.
