@@ -1880,30 +1880,30 @@ window.addEventListener('load',()=>{
 @font-face{font-family:FonicaEurostile;src:local("Eurostile Regular"),local("Eurostile"),local("Eurostile LT Std");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-024F}
 @font-face{font-family:FonicaBankGothic;src:local("Bank Gothic Medium"),local("Bank Gothic"),local("BankGothic Md BT");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-024F}
 :root{
- --fn-english:FonicaEurostile,"Chakra Petch",StudioBitmap,"Galmuri11","MS Gothic","Malgun Gothic",monospace;
- --fn-heading:FonicaBankGothic,Orbitron,"Chakra Petch",StudioBitmap,"Galmuri11","MS Gothic","Malgun Gothic",monospace;
+ --fn-english:FonicaEurostile,"Chakra Petch","Arial Narrow",Arial,"Malgun Gothic",sans-serif;
+ --fn-heading:FonicaBankGothic,Orbitron,"Chakra Petch","Arial Narrow",Arial,"Malgun Gothic",sans-serif;
 }
-/* Text fields only: leave original note display, LCD, canvas digits and artwork unchanged. */
-html body #fmdspDock14379 :is(#dockTitle81,#fnTitleMeta,#fnTitleMeta span,#fnTitleMeta b,#fnTitleEngine,#fnTitleEngine span,#fnTitleEngine output,.selectorDesc,#betaSearchPanel input,#betaSearchPanel select,#dockSelector82List button),
-html body #workspace #channels .channel > .instrumentName,
-html body #workspace #channels .channel > .info > span:first-child,
-html body #workspace #channels .channel > .info > span:first-child *,
+/* Modern English chassis labels only; keep track names, channel labels, LCD and logos original. */
+html body #fmdsp15Title#fmdsp15Title > small,
+html body #fmdspReference66 #fmdsp15Title > small,
+html body #fmdspDock14379 #selector14390Bar .selectorDesc,
 html body #workspace #fmdspConsole61 :is(.f61stat label,.f61label,.f61driver span),
-html body #workspace #fmdsp15Title small,
-html body #workspace #mixBlock #mixboard .strip>span,
-html body #workspace #mixBlock #mixScale,
-html body :is(#lowerSettings26,#lowerSettings83,#appNav148) :is(label,select,input[type=text],input[type=search],small,span):not(svg *):not([class*="lcd"]):not([class*="LCD"]){
+html body #fmdsp15Title #denseHoot14338 span{
  font-family:var(--fn-english)!important;
+ font-weight:500!important;
+ font-style:normal!important;
+ text-shadow:none!important;
+}
+html body #fmdsp15Title#fmdsp15Title > small{
+ font-size:10px!important;
+ line-height:1.25!important;
+ letter-spacing:.25px!important;
 }
 html body #workspace .blockTitle,
 html body #workspace #fmdspConsole61 .f61buttons>button,
-html body #fmdspDock14379 #selector14390Bar button,
-html body #fmdspDock14379 #betaSearchPanel button,
-html body :is(#lowerSettings26,#lowerSettings83,#appNav148) :is(button,summary):not(svg *),
-html body #transportControls :is(button,summary):not(svg *){
+html body #fmdspDock14379 #selector14390Bar button{
  font-family:var(--fn-heading)!important;
+ font-weight:500!important;
+ text-shadow:none!important;
 }
-html body #fmdspDock14379 #dockSelector82List button{font-weight:500!important}
-html body #workspace #channels .channel > .instrumentName{font-weight:500!important}
-html body #fmdspDock14379 #dockSelector82List:empty::before{font-family:var(--fn-english)!important}
 </style>
