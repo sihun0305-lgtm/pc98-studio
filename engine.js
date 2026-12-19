@@ -217,7 +217,7 @@ function inLayerVoice14352(ch,n,d,v,t,p,mpan,kind){
 // fan reconstruction research. No original preset, recording or MIDI data is copied.
 // The written modulation wheel/pitch bend is handled by expressiveVoice/capturePitch.
 function jellyLeadVoice143(ch,n,d,v,t,p,mpan){
- if(!jellyStonePart143(ch,p)||(p!==87&&p!==81)||reference26()||$('engine').value==='pcm'||!ac||!buses[ch])return false;
+ if(!jellyStonePart143(ch,p)||(p!==87&&p!==81)||reference26()||$('engine').value==='sample'||!ac||!buses[ch])return false;
  const dark=p===87, dur=Math.max(.03,d),release=dark?.115:.085,end=t+dur+release;
  const hz=440*2**((n-69)/12),vel=Math.max(0,Math.min(1,(bank16.rawV??v)/.16)),peak=Math.max(.0002,v*(dark?.87:.90));
  const osc1=ac.createOscillator(),osc2=ac.createOscillator(),mix1=ac.createGain(),mix2=ac.createGain(),lp=ac.createBiquadFilter(),eq=ac.createBiquadFilter(),env=ac.createGain(),pan=ac.createStereoPanner();
