@@ -60,7 +60,7 @@ const drumEQ=[];const drumBase=[850,2600,3000,2750,1250,1500];const drumLift=[1.
 function retireAux84(end,nodes){auxAudio84.add({end,nodes});}
 function sweepAux84(force=false){const now=ac?.currentTime??0;for(const item of auxAudio84){if(force||now>=item.end){for(const node of item.nodes)try{node.disconnect()}catch{}auxAudio84.delete(item);}}}
 setInterval(()=>{if(auxAudio84.size)sweepAux84();},250);
-function stopAll(keepSuspended=false){clearVoyage14319();clearPureTone14324();lockedPCM14315.clear();recordedPlan14315=null;adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=0;fade94Reset();++playEpoch84;++mobileToken282;clearInterval(timer);timer=null;haspBgPump58=null;haspBgSync58();session=null;clearModule27();paused=false;legatoHistory.fill(null);resetStrings1420();rr143.fill(0);if(keepSuspended!==true&&ac&&ac.state==='suspended')ac.resume().catch(()=>{});if($('pauseResume'))$('pauseResume').textContent='Ⅱ PAUSE';lastHat=null;if(audio){audio.onended=null;audio.pause();audio.removeAttribute("src");audio.load();audio=null}if(url){URL.revokeObjectURL(url);url=null}if(source){source.disconnect();source=null}while(voices.length){
+function stopAll(keepSuspended=false){jellyFinal05?.clear();clearVoyage14319();clearPureTone14324();lockedPCM14315.clear();recordedPlan14315=null;adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=0;fade94Reset();++playEpoch84;++mobileToken282;clearInterval(timer);timer=null;haspBgPump58=null;haspBgSync58();session=null;clearModule27();paused=false;legatoHistory.fill(null);resetStrings1420();rr143.fill(0);if(keepSuspended!==true&&ac&&ac.state==='suspended')ac.resume().catch(()=>{});if($('pauseResume'))$('pauseResume').textContent='Ⅱ PAUSE';lastHat=null;if(audio){audio.onended=null;audio.pause();audio.removeAttribute("src");audio.load();audio=null}if(url){URL.revokeObjectURL(url);url=null}if(source){source.disconnect();source=null}while(voices.length){
  const voice=voices.pop();
  try{voice.stop()}catch{}
  try{voice.disconnect()}catch{}
@@ -219,9 +219,98 @@ function inLayerVoice14352(ch,n,d,v,t,p,mpan,kind){
 // Browser-native approximation, not the Steinberg preset binary. The community's
 // reported Pitch 0.21 is interpreted as a 0.21-semitone maximum vibrato depth.
 const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitones:.21,lfoRateHz:5.4,osc1:'sawtooth',osc2:'triangle',osc1Level:.64,osc2Level:.36,osc1Cents:-2.5,osc2Cents:3.5,filterQ:1.32,filterTracking:9.6,filterSettle:.70,presenceHz:1580,presenceDb:1.8});
+// Jelly Stone CH03: Jelly Stone Final additive voice and shared stereo impulse.
+var jellyFinal05=(()=>{
+let SR=48000;
+const defaults={fourth:84,third:9.5,stereo:70,detune:3,vib:10,rate:5.3,attack:9,release:95,slide:0,delay:12,cutoff:8000,glass:45,room:8,air:1,volume:60};
+
+const H=[0,-39.6,-20.4,-1.5,-29.8,-49.5,-37.2,-44.7], ratio=H.map(db=>10**(db/20));
+function glassIR(k,sr){
+ let seed=73217+k*551,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const taps=[],count=116;let energy=0;
+ for(let i=0;i<count;i++){const t=.031+.82*((i+rand())/count)**1.42;
+ const v=(rand()>.5?1:-1)*Math.exp(-5.8*(t-.031))*(.5+.5*rand());energy+=v*v;taps.push([Math.round(t*sr),v]);}
+ return taps.map(([lag,v])=>[lag,v/Math.sqrt(energy)]);
+}
+function reflections(p){return [[.014,.56],[.021,-.45],[.029,.39],[.037,.33],[.046,-.29],[.058,.23],[.071,-.19],[.086,.15],[.103,.11],[.125,-.08],[.148,.05]].map(([t,v])=>[t,v*p.room/100]);}
+function dry(events,p,offset=0){
+ const length=Math.ceil(SR*(Math.max(...events.map(x=>x[0]+x[2]))+.15)),channels=[new Float32Array(length),new Float32Array(length)];
+ const amps=ratio.slice();amps[3]=p.fourth/100;amps[2]=p.third/100;
+ const width=p.stereo/100*.75, tau=Math.PI*2,attack=p.attack/1000,rel=p.release/1000;
+ for(const [time,n,d,vel] of events){
+  const f=440*2**((n-69)/12),start=Math.round((time+.05)*SR),count=Math.ceil((d+rel)*SR);
+  const amp=amps.map((a,k)=>f*(k+1)>SR*.46?0:a/Math.sqrt(1+(f*(k+1)/p.cutoff)**4));
+  const env=t=>Math.min(1,t/attack)*(1-.18*Math.min(1,Math.max(0,t-attack)/.09));
+  let phase=0;
+  for(let j=0;j<count;j++){
+   const t=j/SR, angle=tau*p.rate*t;
+   const cents=p.slide*Math.max(0,1-t/.05)+p.vib*Math.min(1,t/.42)*Math.sin(angle)+p.detune*Math.sin(3.4*t+(time+offset)*2.1);
+   const spread=width*(1+.17*Math.sin(4.2*(time+offset+t)));
+   let mid=0,side=0;
+   for(let h=1;h<=8;h++){mid+=amp[h-1]*Math.sin(phase*h);side+=amp[h-1]*Math.cos(phase*h)}
+   const level=.29*vel*(t<=d?env(t):env(d)*Math.exp(-8*(t-d)/rel));
+   mid*=level*Math.cos(spread);side*=level*Math.sin(spread);
+   const i=start+j;
+   channels[0][i]+=mid+side;channels[1][i]+=mid-side;
+   phase+=tau*f*2**(cents/1200)/SR;
+  }
+ }
+ return channels;
+ }
+ function impulse(p){
+ const length=Math.ceil(SR*1.15),channels=[new Float32Array(length),new Float32Array(length)];
+ channels[0][0]=channels[1][0]=1;
+ for(let k=0;k<2;k++){const a=channels[k],lag=Math.round(SR*(k?.105:.076));for(let i=length-1;i>=lag;i--)a[i]+=a[i-lag]*p.delay*.005;}
+ // High shelf, 2.4 kHz, S=1. Apply before the short room reflections.
+ const A=10**(p.air/40),w=2*Math.PI*2400/SR,C=Math.cos(w),q=Math.sqrt(2*A)*Math.sin(w);
+ const b0=A*(A+1+(A-1)*C+q),b1=-2*A*(A-1+(A+1)*C),b2=A*(A+1+(A-1)*C-q);
+ const a0=A+1-(A-1)*C+q,a1=2*(A-1-(A+1)*C),a2=A+1-(A-1)*C-q;
+ for(const a of channels){
+ let z1=0,z2=0;
+ for(let i=0;i<a.length;i++){const x=a[i],y=(b0*x+z1)/a0;z1=b1*x-a1*y+z2;z2=b2*x-a2*y;a[i]=y}
+ if(p.room){const dry=a.slice();for(const [seconds,g] of reflections(p)){const lag=Math.round(seconds*SR);for(let i=lag;i<a.length;i++)a[i]+=dry[i-lag]*g}}
+ }
+ if(p.glass)for(let k=0;k<2;k++){
+ const a=channels[k],send=a.slice();
+ for(const [hz,high] of [[1050,true],[6800,false]]){
+ const w=2*Math.PI*hz/SR,C=Math.cos(w),alpha=Math.sin(w)/(2*10**(-3/20)),b=(1+(high?C:-C))/2;
+ let z1=0,z2=0;
+ for(let i=0;i<length;i++){const x=send[i],y=(b*x+z1)/(1+alpha);z1=(high?-2:2)*b*x+2*C*y+z2;z2=b*x-(1-alpha)*y;send[i]=y;}
+ }
+ for(const [lag,v] of glassIR(k,SR)){const g=p.glass*.01*v;for(let i=lag;i<length;i++)a[i]+=send[i-lag]*g;}
+ }
+ return {length,sampleRate:SR,getChannelData:k=>channels[k]};
+}
+
+
+let fx=null,ir=null;
+function clear(){if(fx){fx.node.disconnect();fx=null}}
+function route(bus){
+ if(fx?.bus===bus)return fx.node;
+ clear();
+ if(!ir||SR!==ac.sampleRate){SR=ac.sampleRate;ir=impulse(defaults);}
+ const b=ac.createBuffer(2,ir.length,SR);
+ for(let k=0;k<2;k++)b.copyToChannel(ir.getChannelData(k),k);
+ const node=ac.createConvolver();node.normalize=false;node.buffer=b;node.connect(bus);
+ fx={node,bus};return node;
+}
+function play(ch,n,d,v,t,pan){
+ const dur=Math.max(.03,d),time=Math.max(0,(bank16?.time??11.034432)-11.034432);
+ const a=dry([[0,n,dur,1]],defaults,time);
+ const b=ac.createBuffer(2,a[0].length-Math.round(.05*SR),SR);
+ for(let k=0;k<2;k++)b.copyToChannel(a[k].subarray(Math.round(.05*SR)),k);
+ const o=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner();
+ o.buffer=b;capturePitch(o);g.gain.value=v*1.45;p.pan.value=Math.max(-1,Math.min(1,pan??0));
+ o.connect(g).connect(p).connect(buses[ch]);voices.push(o);
+ o.onended=()=>{forget21(o);o.disconnect();g.disconnect();p.disconnect()};
+ o.start(t);track(ch,n,t,t+dur,v,87,'SYNTH');return true;
+}
+return {route,play,clear};
+})();
 function jellyLeadActive143(ch,p){return jellyStonePart143(ch,p)&&(p===87||p===81)&&!reference26()&&$('engine').value==='hybrid'&&!!ac&&!!buses[ch];}
 function jellyLeadVoice143(ch,n,d,v,t,p,mpan){
  if(!jellyLeadActive143(ch,p))return false;
+ if(ch===3&&p===87&&!bank16?.privateRoute1432)return jellyFinal05.play(ch,n,d,v,t,mpan);
  const dark=p===87,profile=dark?jellySpookyProfile143:null,dur=Math.max(.03,d),release=dark?.115:.085,end=t+dur+release;
  const hz=440*2**((n-69)/12),vel=Math.max(0,Math.min(1,(bank16.rawV??v)/.16)),peak=Math.max(.0002,v*(dark?.87:.90));
  const osc1=ac.createOscillator(),osc2=ac.createOscillator(),mix1=ac.createGain(),mix2=ac.createGain(),lp=ac.createBiquadFilter(),eq=ac.createBiquadFilter(),env=ac.createGain(),pan=ac.createStereoPanner();
@@ -802,7 +891,9 @@ function guitarFX1433(tail,bus,type){if(type==='off'||window.pc98Lite128)return;
 function jellyStonePart143(ch,p){
  return !auditioning&&session?.notes?.originalDrumKey83==='lib_th17_3'&&overrides[ch]==null&&!(ch<6&&patchEdited[ch])&&$('engine').value!=='fm'&&!$('sfEnable16').checked&&[30,33,29,87,0,52,81][ch]===p&&ch>=0&&ch<=6;
 }
-function tone(ch,n,d,v,t=ac.currentTime,program,mpan,expressionData){const patch=expressionData?.privatePatch;if(patch){v*=patch.gain;const bus=buses[ch];if(bus&&ac){const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=Math.min(ac.sampleRate*.45,patch.cutoff);f.Q.value=patch.name==='Reso Pulse'?3:0.65;f.connect(g);g.connect(bus);g.gain.setValueAtTime(patch.attack>0?.12:1,t);if(patch.attack>0)g.gain.linearRampToValueAtTime(1,t+Math.min(d*.5,patch.attack));buses[ch]=f;try{tone(ch,n,d,v,t,program,mpan,{...expressionData,privatePatch:null,neoPatchName:patch.name,privateRoute1432:true});}finally{buses[ch]=bus;retireAux84(Math.max(ac.currentTime+1,t+d+patch.release+1),[f,g]);}return;}}if(!isDrum(ch)&&!auditioning&&overrides[ch]!==null)program=overrides[ch];if(!auditioning&&!isDrum(ch)&&program>=32&&program<=39)v*=naturalBassGain1435(ch,program,v,expressionData?.rawV);if(!auditioning&&!isDrum(ch)&&session?.notes?.originalDrumKey83==='lib_th17_3'&&ch===3&&program===87&&overrides[ch]==null)v*=1.40;if(jellyStonePart143(ch,program)&&$('autoBalance184')?.checked)v*=[.92,1,.94,1,1.06,.88,1.12][ch];bank16=expressionData||{};const art1420=stringArt1420(ch,n,d,t,program,v);if(art1420)bank16={...bank16,stringArt1420:art1420};if(!isDrum(ch)&&program>=24&&program<=39&&studioOn143('rr143'))bank16={...bank16,rr143:rrStep143(ch,n)};panCapture70={pan:Number.isFinite(mpan)?mpan:0,expression:expressionData};const prev=legatoHistory[ch];legatoNow=!!($('legato').checked&&windProgram(program)&&prev&&prev.program===program&&t-prev.end>=-.045&&t-prev.end<=.065&&t>prev.t+.025);if(legatoNow){try{prev.g.gain.cancelAndHoldAtTime(t);prev.g.gain.linearRampToValueAtTime(.0001,t+.022);prev.o.stop(t+.025)}catch{}}if(!windProgram(program))legatoHistory[ch]=null;if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='pizz'){program=45;d=Math.min(d,.22);}if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='staccato')d=Math.min(d*.52,.19);if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='legato')d+=.085;if(!isDrum(ch)&&sustainedString(program)&&$('art16').value!=='staccato')d+=Math.min(.065,Math.max(.015,d*.18));const originalBus143=buses[ch];if(originalBus143&&!isDrum(ch)&&!expressionData?.privateRoute1432)buses[ch]=studioRoute143(originalBus143,ch,program);try{if(expressionData&&!isDrum(ch)&&$('midiExpression').checked&&needsExpression(expressionData,d))expressiveVoice(ch,n,d,v,t,program,mpan,expressionData);else baseTone(ch,n,d,v,t,program,mpan);if(legatoHistory[ch]&&legatoHistory[ch]!==prev)legatoHistory[ch].program=program;}finally{buses[ch]=originalBus143;legatoNow=false;bank16={};panCapture70=null;}}
+function tone(ch,n,d,v,t=ac.currentTime,program,mpan,expressionData){const patch=expressionData?.privatePatch;if(patch){v*=patch.gain;const bus=buses[ch];if(bus&&ac){const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=Math.min(ac.sampleRate*.45,patch.cutoff);f.Q.value=patch.name==='Reso Pulse'?3:0.65;f.connect(g);g.connect(bus);g.gain.setValueAtTime(patch.attack>0?.12:1,t);if(patch.attack>0)g.gain.linearRampToValueAtTime(1,t+Math.min(d*.5,patch.attack));buses[ch]=f;try{tone(ch,n,d,v,t,program,mpan,{...expressionData,privatePatch:null,neoPatchName:patch.name,privateRoute1432:true});}finally{buses[ch]=bus;retireAux84(Math.max(ac.currentTime+1,t+d+patch.release+1),[f,g]);}return;}}if(!isDrum(ch)&&!auditioning&&overrides[ch]!==null)program=overrides[ch];if(!auditioning&&!isDrum(ch)&&program>=32&&program<=39)v*=naturalBassGain1435(ch,program,v,expressionData?.rawV);if(!auditioning&&!isDrum(ch)&&session?.notes?.originalDrumKey83==='lib_th17_3'&&ch===3&&program===87&&overrides[ch]==null)v*=1.40;if(jellyStonePart143(ch,program)&&$('autoBalance184')?.checked)v*=[.92,1,.94,1,1.06,.88,1.12][ch];bank16=expressionData||{};const art1420=stringArt1420(ch,n,d,t,program,v);if(art1420)bank16={...bank16,stringArt1420:art1420};if(!isDrum(ch)&&program>=24&&program<=39&&studioOn143('rr143'))bank16={...bank16,rr143:rrStep143(ch,n)};panCapture70={pan:Number.isFinite(mpan)?mpan:0,expression:expressionData};const prev=legatoHistory[ch];legatoNow=!!($('legato').checked&&windProgram(program)&&prev&&prev.program===program&&t-prev.end>=-.045&&t-prev.end<=.065&&t>prev.t+.025);if(legatoNow){try{prev.g.gain.cancelAndHoldAtTime(t);prev.g.gain.linearRampToValueAtTime(.0001,t+.022);prev.o.stop(t+.025)}catch{}}if(!windProgram(program))legatoHistory[ch]=null;if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='pizz'){program=45;d=Math.min(d,.22);}if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='staccato')d=Math.min(d*.52,.19);if(!isDrum(ch)&&sustainedString(program)&&$('art16').value==='legato')d+=.085;if(!isDrum(ch)&&sustainedString(program)&&$('art16').value!=='staccato')d+=Math.min(.065,Math.max(.015,d*.18));const originalBus143=buses[ch];if(originalBus143&&!isDrum(ch)&&!expressionData?.privateRoute1432)buses[ch]=studioRoute143(originalBus143,ch,program);try{const glass05=ch===3&&program===87&&!expressionData?.privateRoute1432&&jellyLeadActive143(ch,program);
+if(glass05)buses[ch]=jellyFinal05.route(buses[ch]);
+if(expressionData&&!isDrum(ch)&&$('midiExpression').checked&&needsExpression(expressionData,d))expressiveVoice(ch,n,d,v,t,program,mpan,expressionData);else baseTone(ch,n,d,v,t,program,mpan);if(legatoHistory[ch]&&legatoHistory[ch]!==prev)legatoHistory[ch].program=program;}finally{buses[ch]=originalBus143;legatoNow=false;bank16={};panCapture70=null;}}
 function drumTone(ch,n,v,t=ac.currentTime){if(studioOn143('jazzDrum143')&&(n===38||n===40)){const raw=bank16.rawV??v;if(raw<.045)v*=.82;}if(recorded808Selected81()&&playRecorded80881(ch,n,v,t))return;if(manualKit81()!==null&&drumVoice23(ch,n,v,t))return;if(polish31())v*=[1.035,1.015,.96,.96,1.02,1][ch-10]??1;const e=eras29[era29()];if(e)v*=e[2][ch-10]||1;if(use90914()&&play90914(ch,n,v,t))return;if(enabled23('pcm23')){if(drumVoice23(ch,n,v,t))return;return withFallback1221('PCM drum unavailable; procedural rhythm',()=>proceduralDrum(ch,n,v,t));}if([10,14,15].includes(ch)||($('kit').value!=='sample' && [11,12,13].includes(ch)))return proceduralDrum(ch,n,v,t);let key='-1:'+n,item=sampleBank[key];if(!item)return withFallback1221('Drum sample unavailable; procedural rhythm',()=>proceduralDrum(ch,n,v,t));let b=pcmBuffer(key,item);const o=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner(),f=ac.createBiquadFilter();o.buffer=b;o.playbackRate.value=.98+Math.random()*.04;let duration=Math.min(b.duration/o.playbackRate.value,[.43,.33,.85,n===46?.36:.13,.43,.18][ch-10]),end=t+duration,peak=Math.max(.0001,v*(.88+.22*Math.min(1,v/.14))*[3.0,2.6,1.65,1.8,2.5,1.9][ch-10]);f.type='lowpass';f.Q.value=.45;f.frequency.value=[3000,2400,2800,2500,2700,2400][ch-10]*(.78+.22*Math.min(1,v/.12));p.pan.value=[0,-.12,.45,.28,-.32,-.2][ch-10];g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+Math.min(.004,duration*.2));g.gain.setValueAtTime(peak,Math.max(t+Math.min(.004,duration*.2),end-.035));g.gain.linearRampToValueAtTime(.0001,end);o.connect(f).connect(g).connect(p).connect(buses[ch]);chokeHat(ch,o,g,t,end);voices.push(o);o.onended=()=>{forget21(o);[o,g,p,f].forEach(x=>x.disconnect())};o.start(t);o.stop(end);track(ch,n,t,end,v,undefined,"PCM");}
 function warmNote20(n){if(isDrum(n.ch)){if(recorded808Selected81()&&recorded808Buffer81(n.n))return;if(manualKit81()!==null||enabled23('pcm23')){const kit=kitNumber32(n.expressionData),key=drumKey32(n.n,kit);if(!decodedSamples.has(key))warmDrum20(n.n,kit);}else {const k='-1:'+n.n;if(sampleBank[k]&&!decodedSamples.has(k))pcmBuffer(k,sampleBank[k]);}return;}const program=overrides[n.ch]??n.program;if(hifuuBrassActive14349(n.ch,program)){hifuuBrassWave14349(n.n);return;}const inKind=inLayer14352(n.ch,program,n.expressionData);if(inKind){inLayerWave14352(n.n,inKind);return;}if($('sfEnable16').checked&&isSlapPack142()&&(program===36||program===37)&&$('engine').value!=='fm')return;const p=reproductionPCMProgram143(n.ch,program),extra=extendedPrograms.has(p),root=extra&&p>=32&&p<=39?Math.max(24,Math.min(84,24+Math.round((n.n-24)/12)*12)):Math.max(36,Math.min(108,36+Math.round((n.n-36)/18)*18)),key=p+':'+root,item=extra?extendedBank[key]:sampleBank[key];if(item&&!decodedSamples.has(key))pcmBuffer(key,item);}
 let late20=0,maxLate20=0;
@@ -899,7 +990,7 @@ function cachedPCM98(key){
 }
 function cachePCM(key,b){if(decodedSamples.has(key))return;const bytes=b.length*b.numberOfChannels*4;const limit=(+$('cache17').value||12)*1048576;if(bytes>limit)return;while(cacheBytes+bytes>limit&&decodedSamples.size){const k=firstEvictablePCM14341();if(k===undefined)return;const old=decodedSamples.get(k);cacheBytes-=old.length*old.numberOfChannels*4;decodedSamples.delete(k);sfKeys16.delete(k)}decodedSamples.set(key,b);mostRecentPCM46=key;cacheBytes+=bytes}
 let pitchTargets=null;function capturePitch(o){if(pitchTargets&&o.detune)pitchTargets.add(o.detune)}
-function expressiveVoice(ch,n,d,v,t,program,mpan,ex){const lane=ex.lane,offset=ex.time;let lo=0,hi=lane.length;while(lo<hi){const mid=(lo+hi)>>1;if(lane[mid].time<=offset)lo=mid+1;else hi=mid}let initial=lane[Math.max(0,lo-1)],original=initial;if(ex.originalTime!==undefined){let a=0,b=lane.length;while(a<b){let m=(a+b)>>1;if(lane[m].time<=ex.originalTime)a=m+1;else b=m}original=lane[Math.max(0,a-1)]}const ratio=Math.max(.001,original.gain),bus=buses[ch],g=ac.createGain(),pan=ac.createStereoPanner();g.gain.value=initial.gain/ratio;const basePan=mpan??0;pan.pan.value=Math.max(-1,Math.min(1,(initial.pan??basePan)-basePan));g.connect(pan).connect(bus);const targets=new Set();pitchTargets=targets;buses[ch]=g;try{baseTone(ch,n,d,v||((ex.rawV??.08)*.001),t,program,mpan)}finally{buses[ch]=bus;pitchTargets=null}const end=t+d+(sustainedString(program)?.50:.30),events=[];for(let i=lo;i<lane.length&&lane[i].time<offset+d;i++)events.push(lane[i]);for(const e of events){let at=t+e.time-offset;g.gain.setTargetAtTime(e.gain/ratio,at,.008);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,(e.pan??basePan)-basePan)),at,.01)}let lfo=null,depth=null;const spooky=program===87&&jellyLeadActive143(ch,program)?jellySpookyProfile143:null,modDepth=spooky?spooky.pitchDepthSemitones*100:35;if(initial.mod||events.some(e=>e.mod)){lfo=ac.createOscillator();depth=ac.createGain();lfo.frequency.value=spooky?.lfoRateHz??5.4;depth.gain.value=initial.mod/127*modDepth;lfo.connect(depth);for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004);depth.connect(param)}for(const e of events)depth.gain.setTargetAtTime(e.mod/127*modDepth,t+e.time-offset,.01);lfo.start(t);lfo.stop(end);voices.push(lfo);lfo.onended=()=>{forget21(lfo);lfo.disconnect();depth.disconnect();g.disconnect();pan.disconnect()}}else{for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004)}retireAux84(end+.1,[g,pan])}}
+function expressiveVoice(ch,n,d,v,t,program,mpan,ex){const lane=ex.lane,offset=ex.time;let lo=0,hi=lane.length;while(lo<hi){const mid=(lo+hi)>>1;if(lane[mid].time<=offset)lo=mid+1;else hi=mid}let initial=lane[Math.max(0,lo-1)],original=initial;if(ex.originalTime!==undefined){let a=0,b=lane.length;while(a<b){let m=(a+b)>>1;if(lane[m].time<=ex.originalTime)a=m+1;else b=m}original=lane[Math.max(0,a-1)]}const ratio=Math.max(.001,original.gain),bus=buses[ch],g=ac.createGain(),pan=ac.createStereoPanner();g.gain.value=initial.gain/ratio;const basePan=mpan??0;pan.pan.value=Math.max(-1,Math.min(1,(initial.pan??basePan)-basePan));g.connect(pan).connect(bus);const targets=new Set();pitchTargets=targets;buses[ch]=g;try{baseTone(ch,n,d,v||((ex.rawV??.08)*.001),t,program,mpan)}finally{buses[ch]=bus;pitchTargets=null}const end=t+d+(sustainedString(program)?.50:.30),events=[];for(let i=lo;i<lane.length&&lane[i].time<offset+d;i++)events.push(lane[i]);for(const e of events){let at=t+e.time-offset;g.gain.setTargetAtTime(e.gain/ratio,at,.008);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,(e.pan??basePan)-basePan)),at,.01)}let lfo=null,depth=null;const spooky=program===87&&jellyLeadActive143(ch,program)?jellySpookyProfile143:null,modDepth=spooky?spooky.pitchDepthSemitones*100:35;if((!spooky||initial.mod!==40||events.some(e=>e.mod!==40))&&(initial.mod||events.some(e=>e.mod))){lfo=ac.createOscillator();depth=ac.createGain();lfo.frequency.value=spooky?.lfoRateHz??5.4;depth.gain.value=initial.mod/127*modDepth;lfo.connect(depth);for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004);depth.connect(param)}for(const e of events)depth.gain.setTargetAtTime(e.mod/127*modDepth,t+e.time-offset,.01);lfo.start(t);lfo.stop(end);voices.push(lfo);lfo.onended=()=>{forget21(lfo);lfo.disconnect();depth.disconnect();g.disconnect();pan.disconnect()}}else{for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004)}retireAux84(end+.1,[g,pan])}}
 
 
 function bandMax(a,l,h){let m=0;for(let i=l;i<h;i++)if(a[i]>m)m=a[i];return m}
