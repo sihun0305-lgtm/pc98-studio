@@ -558,6 +558,13 @@ function refineString1421(a,last,p,d,raw,forced,autoSlide){
  else if(guitar&&a.muted&&d<.065&&raw<.24)style='DEAD';
  else if(guitar&&p>=26&&p<=28&&d<.11&&last&&a.t-last.t<.24&&raw>=.24)style='FUNK';
  else if(autoSlide&&guitar&&last&&last.string===a.string&&a.t-last.t>.035&&a.t-last.end>=-.035&&a.t-last.end<.025&&Math.abs(a.step)>=4&&Math.abs(a.step)<=7&&raw<last.raw*.76)style='SLIDE';
+ // Guitar-only articulation inference: conservative, never override explicit MIDI technique.
+ if(guitar&&!stringModes1421.has(forced)){
+ const connected=last&&a.t-last.t>.025&&a.t-last.end>=-.035&&a.t-last.end<=.035&&a.string===last.string;
+ if(p>=29&&p<=30&&a.muted&&d<.14&&raw>=.28)style='MUTE';
+ else if(connected&&Math.abs(a.step)>=1&&Math.abs(a.step)<=3&&raw<last.raw*.88&&d>=.065)style=a.step>0?'HAMMER':'PULL';
+ else if(p>=26&&p<=30&&d>=.48&&raw>=.52&&!a.muted&&!a.ghost)style='VIBRATO';
+ }
  if(stringModes1421.has(forced))style=forced;
  return {...a,style,muted:['MUTE','FUNK','DEAD'].includes(style),ghost:style==='GHOST'||style==='DEAD',legato:['HAMMER','PULL','SLIDE','TAP'].includes(style),accent:a.accent||style==='SLAP'||style==='POP'};
 }
@@ -590,9 +597,9 @@ function overtoneString1421(ch,n,d,v,t,pan,a){
 function stringArt1420(ch,n,d,t,p,v){if(!Number.isInteger(p)||p<24||p>39||isDrum(ch)||!$('stringModel1420')?.checked||$('engine').value==='fm'||session?.notes?.balance184?.reference||auditioning)return null;const st=stringState1420[ch],last=st.p===p?st.last:null,raw=Math.max(0,Math.min(1,(bank16.rawV??v)/.16)),a=chooseString1420(st,n,d,t,p,raw);return refineString1421(a,last,p,d,raw,bank16.stringTechnique1421,$('autoSlide1421')?.checked);}
 function shapeString1420(param,t,d,end,peak,a,bass){
  if(!a||d<.006||end<t+d||peak<=.0001)return;
- const attack=Math.min(d*.3,a.style==='TAP'?.003:a.legato?.008:a.ghost?.0015:.003),hold=t+d,decay=Math.min(hold,t+Math.max(attack+.001,a.muted||a.ghost?.028:.065));
+ const attack=Math.min(d*.3,a.style==='TAP'?.003:!bass&&a.style==='HAMMER'?.005:!bass&&a.style==='PULL'?.004:a.legato?.008:a.ghost?.0015:.003),hold=t+d,decay=Math.min(hold,t+Math.max(attack+.001,a.muted||a.ghost?.028:.065));
  const level=a.style==='DEAD'?.035:a.style==='FUNK'?.29:a.ghost?.12:a.muted?.37:a.legato?.83:a.accent?.79:bass?.86:.73;
- const start=peak*(a.ghost?.55:a.legato?.74:a.accent?(bass&&studioOn143('naturalBass1435')?1.02:1.10):a.alternate?.94:1);
+ const start=peak*(a.ghost?.55:a.legato?(bass?.74:a.style==='HAMMER'?.66:a.style==='PULL'?.71:.74):a.accent?(bass&&studioOn143('naturalBass1435')?1.02:1.10):a.alternate?.94:1);
  param.cancelScheduledValues(t);param.setValueAtTime(.0001,t);param.linearRampToValueAtTime(Math.max(.0001,start),t+attack);param.exponentialRampToValueAtTime(Math.max(.0001,peak*level),decay);if(a.style==='TREMOLO'){for(let at=decay+.045,j=0;at<hold-.006&&j<40;at+=.045,j++){param.linearRampToValueAtTime(Math.max(.0001,peak*level*(j%2?1:.25)),at);}}param.setValueAtTime(Math.max(.0001,peak*level),hold);param.exponentialRampToValueAtTime(.0001,end);
 }
 function colorString1420(filter,t,d,a){if(!a)return;const f=Math.max(250,filter.frequency.value),attack=f*(a.ghost?.48:a.muted?.65:a.legato?.84:a.accent?1.18:a.alternate?.93:1.04);filter.frequency.setValueAtTime(Math.max(200,Math.min(ac.sampleRate*.42,attack)),t);filter.frequency.exponentialRampToValueAtTime(Math.max(180,Math.min(ac.sampleRate*.42,attack*(a.ghost?.56:a.muted?.60:.89))),t+Math.min(.075,Math.max(.006,d*.65)));}
@@ -644,7 +651,7 @@ function recordedVoice143(ch,n,d,v,t,p,mpan){
  if(!studioOn143('recorded143')||window.pc98Lite128||ch<6&&patchEdited[ch])return false;const decision=recordedPlan14315?.get(ch+':'+p);if(decision===false)return false;if(decision!==true&&pressure21())return false;
  const a=bank16.stringArt1420,raw=Math.max(0,Math.min(1,(bank16.rawV??v)/.16)),q=recordedPick143(p,n,raw,bank16.rr143??0,a);if(!q)return false;
  let chosen=q,b=cachedPCM98('record143:'+q.url);if(!b){if(decision===undefined)recordedLoad143(q);const alt=recordedPick143(p,n,raw,(bank16.rr143??0)^1,a);if(alt){b=cachedPCM98('record143:'+alt.url);if(b)chosen=alt;}if(!b)return false;}
- const o=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner(),lp=ac.createBiquadFilter();o.buffer=b;o.playbackRate.value=2**((n-chosen.root)/12);capturePitch(o);const dur=Math.max(.03,d),end=t+dur+.12,peak=Math.max(.0001,v*1.2);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.003);g.gain.setValueAtTime(peak*.83,t+dur);g.gain.exponentialRampToValueAtTime(.0001,end);if(a)shapeString1420(g.gain,t,dur,end,peak,a,p>=32);lp.type='lowpass';lp.frequency.value=p>=32?3500:7600;lp.Q.value=.35;if(a){colorString1420(lp,t,dur,a);pitchString1421(o,t,dur,a);}pan.pan.value=mpan??0;o.connect(lp).connect(g).connect(pan).connect(buses[ch]);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();lp.disconnect();g.disconnect();pan.disconnect()};o.start(t);o.stop(end);if(a){stringNoise1421(t,dur,v,ch,mpan,a);sympathetic143(ch,n,dur,v,t,mpan,a);}track(ch,n,t,t+dur,v,p);return true;
+ const o=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner(),lp=ac.createBiquadFilter();o.buffer=b;o.playbackRate.value=2**((n-chosen.root)/12);capturePitch(o);const dur=Math.max(.03,d),end=t+dur+.12,peak=Math.max(.0001,v*1.2);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.003);g.gain.setValueAtTime(peak*.83,t+dur);g.gain.exponentialRampToValueAtTime(.0001,end);if(a)shapeString1420(g.gain,t,dur,end,peak,a,p>=32);lp.type='lowpass';lp.frequency.value=p>=32?3500:7600;lp.Q.value=.35;if(a){colorString1420(lp,t,dur,a);pitchString1421(o,t,dur,a);}pan.pan.value=mpan??0;o.connect(lp).connect(g).connect(pan).connect(buses[ch]);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();lp.disconnect();g.disconnect();pan.disconnect()};o.start(t);o.stop(end);if(a){stringNoise1421(t,dur,v,ch,mpan,a);if(p>=24&&p<=31)overtoneString1421(ch,n,dur,v,t,mpan,a);sympathetic143(ch,n,dur,v,t,mpan,a);}track(ch,n,t,t+dur,v,p);return true;
 }
 
 
