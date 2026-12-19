@@ -218,7 +218,7 @@ function inLayerVoice14352(ch,n,d,v,t,p,mpan,kind){
 // The written modulation wheel/pitch bend is handled by expressiveVoice/capturePitch.
 // Browser-native approximation, not the Steinberg preset binary. The community's
 // reported Pitch 0.21 is interpreted as a 0.21-semitone maximum vibrato depth.
-const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitones:.21,lfoRateHz:5.4,osc1:'sawtooth',osc2:'triangle',osc1Level:.64,osc2Level:.36,osc1Cents:-2.5,osc2Cents:3.5,filterQ:1.15});
+const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitones:.21,lfoRateHz:5.4,osc1:'sawtooth',osc2:'triangle',osc1Level:.64,osc2Level:.36,osc1Cents:-2.5,osc2Cents:3.5,filterQ:1.32,filterTracking:9.6,filterSettle:.70,presenceHz:1580,presenceDb:1.8});
 function jellyLeadActive143(ch,p){return jellyStonePart143(ch,p)&&(p===87||p===81)&&!reference26()&&$('engine').value==='hybrid'&&!!ac&&!!buses[ch];}
 function jellyLeadVoice143(ch,n,d,v,t,p,mpan){
  if(!jellyLeadActive143(ch,p))return false;
@@ -229,9 +229,9 @@ function jellyLeadVoice143(ch,n,d,v,t,p,mpan){
  osc1.detune.value=profile?.osc1Cents??-7;osc2.detune.value=profile?.osc2Cents??7;capturePitch(osc1);capturePitch(osc2);
  mix1.gain.value=profile?.osc1Level??.54;mix2.gain.value=profile?.osc2Level??.46;
  lp.type='lowpass';lp.Q.value=profile?.filterQ??.72;
- const norm=ac.sampleRate*.42,open=Math.min(norm,Math.max(850,Math.min(dark?5800:7800,hz*(dark?9:12))*(.78+.36*vel))),settle=Math.max(350,open*(dark?.67:.82)),sweep=Math.min(dur*.7,dark?.095:.065);
+ const norm=ac.sampleRate*.42,open=Math.min(norm,Math.max(850,Math.min(dark?5800:7800,hz*(profile?.filterTracking??12))*(.78+.36*vel))),settle=Math.max(350,open*(profile?.filterSettle??.82)),sweep=Math.min(dur*.7,dark?.095:.065);
  lp.frequency.setValueAtTime(open,t);lp.frequency.exponentialRampToValueAtTime(settle,t+sweep);
- eq.type='peaking';eq.frequency.value=dark?1450:2350;eq.Q.value=.85;eq.gain.value=dark?1.2:.6;
+ eq.type='peaking';eq.frequency.value=profile?.presenceHz??2350;eq.Q.value=.85;eq.gain.value=profile?.presenceDb??.6;
  const attack=Math.min(dur*.3,dark?.012:.006),decay=Math.min(dur,attack+(dark?.09:.055)),sustain=peak*(dark?.82:.87);
  env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(peak,t+attack);env.gain.linearRampToValueAtTime(sustain,t+decay);env.gain.setValueAtTime(sustain,t+dur);env.gain.exponentialRampToValueAtTime(.0001,end);
  pan.pan.value=Math.max(-1,Math.min(1,mpan??0));
