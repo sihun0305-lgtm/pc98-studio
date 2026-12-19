@@ -861,7 +861,11 @@ function titleParts14384(value,fallback=''){
  const key=raw.startsWith('private143_')?({"fightman":"fusion_95_fightman","deantown":"fusion_92_dean_town","fuguestate":"fusion_92_fugue_state","teetime":"fusion_92_tee_time","sunnyside":"fusion_94_sunnyside_cruise","dolphin":"fusion_93_dolphin_shoals","superbell":"fusion_93_super_bell_subway","sunshine":"fusion_93_sunshine_airport","bigblue":"fusion_93_big_blue","mutecity":"fusion_93_mute_city","komugi":"th10_4","sweetmusic":"th10_4","icebhm23230":"th10_4","bun":"th10_4","bunhitok":"th10_2","bunfall":"fall","palto13":"th13_8","palto16":"th16_15","palto19":"th19_1s","paltoTohno":"th07_04"})[raw.slice(11)]||raw:raw;
 
  const clean=String(libraryTitles[key]||fallback||key).replace(/\s*\[(?:등록|미등록|저장됨|외부 MIDI \/ 미검증|REMOTE \/ TEST|재생 오류|중복 MIDI)\]\s*$/,'');
- const parts=koreanTitleOverrides14384[key];if(parts)return {ko:parts[0],jp:parts.slice(1).join(' / ')};
+ const parts=koreanTitleOverrides14384[key];if(parts){
+ const officialSubtitles={tea:'Chinese Tea',princess:'Lunatic Princess',egoist:'Egoistic Flowers.',innocent:'Innocent Treasures',hiroshige:'Neo Super-Express',scarletdream:'Eastern Dream',ancients:'Ancients',infinite:'Infinite Being',cage:'Kagome-Kagome',th08_20:'Eternal Dream'};
+ if(key==='windgod')return {ko:'풍신소녀',jp:'風神少女'};
+ return {ko:parts[0],jp:(parts[1]||'')+(officialSubtitles[key]?' ～ '+officialSubtitles[key]:'')};
+ }
  const [a,b='']=clean.split(' | ');
  if(key.startsWith('fusion_'))return {ko:a,jp:''};
  const hangul=s=>/[가-힣]/.test(s),japanese=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s);
@@ -874,7 +878,7 @@ function titleParts14384(value,fallback=''){
  if(jp&&en){
    const suffix=main.match(/^(.*?)\s*[～~]\s*(.*)$/);
    if(suffix&&suffix[2].replace(/[.\s]+$/,'').toLowerCase()===en.replace(/[.\s]+$/,'').toLowerCase())main=suffix[1];
-   return {ko:main,jp:jp+' / '+en};
+   return {ko:main,jp:jp+' ～ '+en};
  }
  return {ko:main,jp:original};
 }
