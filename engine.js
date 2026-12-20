@@ -286,23 +286,57 @@ function dry(events,p,offset=0){
 }
 
 
-let fx=null,ir=null;
-function clear(){if(fx){fx.node.disconnect();fx=null}}
+// Exact per-note stereo cache, isolated to Jelly Stone; no quantization or pitch approximation.
+let fx=null,ir=null,irRate=0,cacheRate=0,cacheBytes05=0,cancelPrepare05=null;
+const cache05=new Map(),limit05=64*1048576;
+function cancel(){cancelPrepare05?.();}
+function clear(){cancel();if(fx){fx.node.disconnect();fx=null}}
+function release(){clear();cache05.clear();cacheBytes05=0;cacheRate=0;ir=null;irRate=0;}
+function selectRate(){const rate=ac.sampleRate;if(cacheRate!==rate){cache05.clear();cacheBytes05=0;cacheRate=rate;}if(irRate!==rate){ir=null;irRate=rate;}SR=rate;return rate;}
+function phaseOf(time){return Math.max(0,(time??11.034432)-11.034432);}
+function jobOf(n,d,time){const dur=Math.max(.03,d),phaseTime=phaseOf(time);return {n,dur,phaseTime,key:[SR,n,dur,phaseTime].join(':')};}
+function putPCM(job,a,ctx=ac){const trim=Math.round(.05*SR),len=a[0].length-trim,bytes=len*8;const b=ctx.createBuffer(2,len,SR);for(let k=0;k<2;k++)b.copyToChannel(a[k].subarray(trim),k);if(!cache05.has(job.key)&&cacheBytes05+bytes<=limit05){cache05.set(job.key,b);cacheBytes05+=bytes;}return b;}
+function putIR(a,ctx=ac){const b=ctx.createBuffer(2,a[0].length,SR);for(let k=0;k<2;k++)b.copyToChannel(a[k],k);ir=b;irRate=SR;}
+function jobsFor(notes){selectRate();const jobs=new Map();for(const x of notes)if(x.ch===3&&x.program===87){const time=x.expressionData?.time;const j=jobOf(x.n,x.d,time);jobs.set(j.key,j);if(time===undefined&&window.pc98Mobile282){const mobile=jobOf(x.n,x.d,x.time);jobs.set(mobile.key,mobile);}}return jobs;}
+function needs(notes){const jobs=jobsFor(notes);return jobs.size>0&&(!ir||[...jobs.keys()].some(k=>!cache05.has(k)));}
 function route(bus){
  if(fx?.bus===bus)return fx.node;
- clear();
- if(!ir||SR!==ac.sampleRate){SR=ac.sampleRate;ir=impulse(defaults);}
- const b=ac.createBuffer(2,ir.length,SR);
- for(let k=0;k<2;k++)b.copyToChannel(ir.getChannelData(k),k);
- const node=ac.createConvolver();node.normalize=false;node.buffer=b;node.connect(bus);
- fx={node,bus};return node;
+ // Reconnecting the bus must not cancel or discard prepared audio.
+ if(fx){fx.node.disconnect();fx=null;}
+ selectRate();
+ if(!ir){const v=impulse(defaults);putIR([v.getChannelData(0),v.getChannelData(1)]);}
+ const node=ac.createConvolver();node.normalize=false;node.buffer=ir;node.connect(bus);fx={node,bus};return node;
 }
 function sample(n,d,time){
- const dur=Math.max(.03,d),phaseTime=Math.max(0,(time??11.034432)-11.034432);
- const a=dry([[0,n,dur,1]],defaults,phaseTime);
- const b=ac.createBuffer(2,a[0].length-Math.round(.05*SR),SR);
- for(let k=0;k<2;k++)b.copyToChannel(a[k].subarray(Math.round(.05*SR)),k);
- return b;
+ selectRate();const j=jobOf(n,d,time),b=cache05.get(j.key);if(b)return b;
+ // Rare exact fallback: seek into a sustained note or an overdue shortened note.
+ return putPCM(j,dry([[0,n,j.dur,1]],defaults,j.phaseTime));
+}
+async function prepare(notes,onProgress){
+ cancel();const ctx=ac,jobs=jobsFor(notes);if(!jobs.size)return true;
+ for(const [k,b] of cache05)if(!jobs.has(k)){cache05.delete(k);cacheBytes05-=b.length*8;}
+ const selected=[];let planned=cacheBytes05;
+ for(const j of jobs.values()){if(cache05.has(j.key))continue;const bytes=(Math.ceil(SR*(j.dur+.15))-Math.round(.05*SR))*8;if(planned+bytes>limit05)continue;planned+=bytes;selected.push(j);}
+ let cancelled=false,worker=null,url=null,resolveWorker=null,done=0;
+ const alive=()=>!cancelled&&ac===ctx,progress=()=>onProgress?.(done,selected.length);
+ const cancelThis=()=>{cancelled=true;worker?.terminate();resolveWorker?.(false);};cancelPrepare05=cancelThis;
+ const cleanWorker=()=>{if(worker){worker.terminate();worker=null;}if(url){URL.revokeObjectURL(url);url=null;}resolveWorker=null;};
+ try{
+  // Generate on a background worker where supported; transfer Float32 data without changing it.
+  if(typeof Worker==='function'&&typeof Blob==='function'){
+   try{
+    const source='const SR='+SR+',defaults='+JSON.stringify(defaults)+',ratio='+JSON.stringify(ratio)+';\n'+[glassIR,reflections,dry,impulse].map(fn=>fn.toString()).join('\n')+'\nself.onmessage=e=>{try{if(e.data.ir){const v=impulse(defaults),a=[v.getChannelData(0),v.getChannelData(1)];self.postMessage({ir:a},a.map(x=>x.buffer));}for(const j of e.data.jobs){const a=dry([[0,j.n,j.dur,1]],defaults,j.phaseTime);self.postMessage({key:j.key,a},a.map(x=>x.buffer));}self.postMessage({done:true});}catch(error){self.postMessage({error:String(error.message||error)});}};';
+    url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(url);
+    const byKey=new Map(selected.map(j=>[j.key,j]));
+    const ok=await new Promise(resolve=>{resolveWorker=resolve;worker.onerror=()=>resolve(false);worker.onmessage=e=>{if(!alive()){resolve(false);return;}try{const data=e.data;if(data.error){resolve(false);return;}if(data.ir)putIR(data.ir,ctx);if(data.a){const j=byKey.get(data.key);if(j&&!cache05.has(j.key)){putPCM(j,data.a,ctx);done++;if(done%12===0||done===selected.length)progress();}}if(data.done)resolve(true);}catch(e){resolve(false);}};worker.postMessage({jobs:selected,ir:!ir});});
+    cleanWorker();if(ok&&alive())return true;if(!alive())return false;
+   }catch(e){cleanWorker();if(!alive())return false;}
+  }
+  // Fallback for browsers that block blob workers: prepare in short yielding batches.
+  if(!ir&&alive()){const v=impulse(defaults);putIR([v.getChannelData(0),v.getChannelData(1)],ctx);await new Promise(r=>setTimeout(r,0));}
+  let last=performance.now();for(const j of selected){if(!alive())return false;if(!cache05.has(j.key)){putPCM(j,dry([[0,j.n,j.dur,1]],defaults,j.phaseTime),ctx);done++;if(done%12===0||done===selected.length)progress();}if(performance.now()-last>=8){await new Promise(r=>setTimeout(r,0));last=performance.now();}}
+  return alive();
+ }finally{cleanWorker();if(cancelPrepare05===cancelThis)cancelPrepare05=null;}
 }
 function play(ch,n,d,v,t,pan){
  const dur=Math.max(.03,d),b=sample(n,dur,bank16?.time);
@@ -312,7 +346,7 @@ function play(ch,n,d,v,t,pan){
  o.onended=()=>{forget21(o);o.disconnect();g.disconnect();p.disconnect()};
  o.start(t);track(ch,n,t,t+dur,v,87,'SYNTH');return true;
 }
-return {route,play,clear,sample};
+return {route,play,clear,sample,prepare,needs,release};
 })();
 function jellyFinalActive05(ch,p){return !auditioning&&ch===3&&p===87&&session?.notes?.originalDrumKey83==='lib_th17_3'&&overrides[ch]==null&&!!ac&&!!buses[ch];}
 function jellyLeadActive143(ch,p){return jellyFinalActive05(ch,p)||jellyStonePart143(ch,p)&&(p===87||p===81)&&!reference26()&&$('engine').value==='hybrid'&&!!ac&&!!buses[ch];}
@@ -955,7 +989,7 @@ window.addEventListener('pageshow',recoverAudio101);window.addEventListener('foc
 document.addEventListener('pointerdown',()=>{if(!document.hidden&&ac&&ac.state!=='running')recoverAudio101()},{passive:true});
 
 
-let taikoPlayToken1438=0;function playNotes(notes,label,offset=0,taikoPrepared=false,pcmPrepared=false){if(!pcmPrepared&&!taikoPrepared&&offset===0)toneAudit14325.clear();if(!pcmPrepared&&ac&&$('recorded143')?.checked&&!window.pc98Lite128&&$('engine').value!=='fm'&&notes.some(n=>!isDrum(n.ch)&&[26,27,28,33].includes(overrides[n.ch]??n.program))){const epoch=playEpoch84,token=++taikoPlayToken1438;lockedPCM14315.clear();$('status').textContent='PCM / PREPARING SONG SAMPLES';prepareRecorded14315(notes,epoch).then(plan=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;recordedPlan14315=plan;playNotes(notes,label,offset,taikoPrepared,true)}).catch(e=>{if(epoch===playEpoch84&&token===taikoPlayToken1438){recordedPlan14315=new Map();playNotes(notes,label,offset,taikoPrepared,true)}});return;}if(!taikoPrepared&&$('engine').value!=='fm'&&taikoPCM59?.ctx!==ac&&notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='TAIKO PCM LOADING';loadTaiko59().then(ok=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,true,pcmPrepared)});return;}++taikoPlayToken1438;markChannels79(notes);clearTimeout(idleCache70);if(queue21)showWork21(queue21);if(window.pc98Mobile282==='ultra'||window.pc98Mobile282==='balanced')return ultra282(notes,label,offset);if(window.pc98Mobile282==='render'){if(notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null&&notes.some(n=>n.ch===3&&n.program===87))return ultra282(notes,label,offset);return prerender282(notes,label,offset);}if(!notes.length)throw Error('No supported notes found');setBalance184(notes);refresh23(notes);session={notes,label};applyModule27(notes);guitarStatus1434();total=notes.reduce((m,n)=>Math.max(m,n.time+n.d),0);offset=Math.max(0,Math.min(total,offset));let i=notes.findIndex(n=>n.time>=offset);if(i<0)i=notes.length;let warmIndex=i;late20=0;maxLate20=0;reduced21=0;dropped16=0;const warmStart=performance.now();while(warmIndex<notes.length&&notes[warmIndex].time<offset+3&&performance.now()-warmStart<12){warmNote20(notes[warmIndex++]);}let start=ac.currentTime+(window.pc98Lite128?.85:.55)-offset;started=start;eventIndex=i;mode='music';paused=false;$('status').textContent=label;$('pauseResume').textContent='Ⅱ PAUSE';if(offset>0)for(const n of notes){if(n.time>=offset)break;if(!isDrum(n.ch)&&n.time+n.d>offset)tone(n.ch,n.n,Math.max(.03,n.time+n.d-offset),n.v*(n.yokaiMelody286?1.77827941:1),start+offset,n.program,n.pan,n.expressionData?{...n.expressionData,time:offset,originalTime:n.time,rawV:n.rawV*(n.yokaiMelody286?1.77827941:1)}:null);}adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=performance.now();let lastPump83=-1,nextResumeAt=0;const pump58=()=>{if(paused||mode!=='music'||haspBgPump58!==pump58)return;if(ac.state!=='running'){
+let taikoPlayToken1438=0;function playNotes(notes,label,offset=0,taikoPrepared=false,pcmPrepared=false,spookyPrepared=false){const jelly=notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null;if(!jelly)jellyFinal05.release();if(!pcmPrepared&&!taikoPrepared&&offset===0)toneAudit14325.clear();if(!pcmPrepared&&ac&&$('recorded143')?.checked&&!window.pc98Lite128&&$('engine').value!=='fm'&&notes.some(n=>!isDrum(n.ch)&&[26,27,28,33].includes(overrides[n.ch]??n.program))){const epoch=playEpoch84,token=++taikoPlayToken1438;lockedPCM14315.clear();$('status').textContent='PCM / PREPARING SONG SAMPLES';prepareRecorded14315(notes,epoch).then(plan=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;recordedPlan14315=plan;playNotes(notes,label,offset,taikoPrepared,true)}).catch(e=>{if(epoch===playEpoch84&&token===taikoPlayToken1438){recordedPlan14315=new Map();playNotes(notes,label,offset,taikoPrepared,true)}});return;}if(!taikoPrepared&&$('engine').value!=='fm'&&taikoPCM59?.ctx!==ac&&notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='TAIKO PCM LOADING';loadTaiko59().then(ok=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,true,pcmPrepared)});return;}if(jelly&&!spookyPrepared&&ac&&jellyFinal05.needs(notes)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='SPOOKY LEAD / PREPARING PCM';const finish=()=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,taikoPrepared,pcmPrepared,true);};jellyFinal05.prepare(notes,(done,count)=>{if(epoch===playEpoch84&&token===taikoPlayToken1438)$('status').textContent='SPOOKY LEAD / PCM '+done+' / '+count;}).then(ok=>{if(ok)finish();}).catch(e=>{console.warn('Spooky lead PCM preparation:',e);finish();});return;}++taikoPlayToken1438;markChannels79(notes);clearTimeout(idleCache70);if(queue21)showWork21(queue21);if(window.pc98Mobile282==='ultra'||window.pc98Mobile282==='balanced')return ultra282(notes,label,offset);if(window.pc98Mobile282==='render'){if(notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null&&notes.some(n=>n.ch===3&&n.program===87))return ultra282(notes,label,offset);return prerender282(notes,label,offset);}if(!notes.length)throw Error('No supported notes found');setBalance184(notes);refresh23(notes);session={notes,label};applyModule27(notes);guitarStatus1434();total=notes.reduce((m,n)=>Math.max(m,n.time+n.d),0);offset=Math.max(0,Math.min(total,offset));let i=notes.findIndex(n=>n.time>=offset);if(i<0)i=notes.length;let warmIndex=i;late20=0;maxLate20=0;reduced21=0;dropped16=0;const warmStart=performance.now();while(warmIndex<notes.length&&notes[warmIndex].time<offset+3&&performance.now()-warmStart<12){warmNote20(notes[warmIndex++]);}let start=ac.currentTime+(window.pc98Lite128?.85:.55)-offset;started=start;eventIndex=i;mode='music';paused=false;$('status').textContent=label;$('pauseResume').textContent='Ⅱ PAUSE';if(offset>0)for(const n of notes){if(n.time>=offset)break;if(!isDrum(n.ch)&&n.time+n.d>offset)tone(n.ch,n.n,Math.max(.03,n.time+n.d-offset),n.v*(n.yokaiMelody286?1.77827941:1),start+offset,n.program,n.pan,n.expressionData?{...n.expressionData,time:offset,originalTime:n.time,rawV:n.rawV*(n.yokaiMelody286?1.77827941:1)}:null);}adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=performance.now();let lastPump83=-1,nextResumeAt=0;const pump58=()=>{if(paused||mode!=='music'||haspBgPump58!==pump58)return;if(ac.state!=='running'){
  // A suspended context also stops the worklet clock. Let the timer recover it
  // only for active playback, respecting the background preference and pause.
  if(!document.hidden)recoverAudio101();
