@@ -1235,6 +1235,31 @@ const editions05={
     "remoteMidi": "https://www.vgmusic.com/new-files/BattleAgainstATrueHero.mid",
     "file": "BattleAgainstATrueHero.mid",
     "credit": "S_T_D"
+  },
+  "th14_13": {
+    "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/14%20-%20Double%20Dealing%20Character/13.%20Kobito%20of%20the%20Shining%20Needle%20~%20Little%20Princess%20(Hisaraito).mid",
+    "file": "13. Kobito of the Shining Needle ~ Little Princess (Hisaraito).mid",
+    "credit": "Hisaraito"
+  },
+  "th10_11": {
+    "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/10%20-%20Mountain%20of%20Faith/11.%20Faith%20is%20for%20the%20Transient%20People%20(Hisaraito).mid",
+    "file": "11. Faith is for the Transient People (Hisaraito).mid",
+    "credit": "Hisaraito"
+  },
+  "th15_7": {
+    "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/15%20-%20Legacy%20of%20Lunatic%20Kingdom/7.%20Eternal%20Spring%20Dream%20(hisaraito).mid",
+    "file": "7. Eternal Spring Dream (hisaraito).mid",
+    "credit": "Hisaraito"
+  },
+  "th13_8": {
+    "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/13%20-%20Ten%20Desires/8.%20Desire%20Drive%20(hisaraito).mid",
+    "file": "8. Desire Drive (hisaraito).mid",
+    "credit": "Hisaraito"
+  },
+  "th11_14": {
+    "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/11%20-%20Subterranean%20Animism/14.%20Last%20Remote%20(hisaraito).mid",
+    "file": "14. Last Remote (hisaraito).mid",
+    "credit": "Hisaraito"
   }
 };
 const editionPrefs05=Object.create(null);
@@ -1245,7 +1270,7 @@ function editionKey05(){return $('demoChoice').value.replace(/^lib_/,'')}
 function showEdition05(k=editionKey05(),actual){
  const bar=$('editionBar05');if(!bar||k!==editionKey05())return;
  const next=editions05[k];bar.hidden=!next;bar.style.display=next?'block':'none';if(!next)return;
- const old=previousEntry05(k),personal=(old?.userImportedMidi||old?.data&&old!==bundledLibrary[k]);
+ const old=previousEntry05(k),personal=(old?.userImportedMidi||old?.data&&old===libraryData[k]&&old!==bundledLibrary[k]);
  const sel=$('editionSelect05');sel.disabled=!!personal;sel.value=editionPrefs05[k];
  const x=actual||availableEntry1412(k);
  $('editionState05').textContent=(personal?'개인 MIDI':actual?.editionFallback05?'최신판 로드 실패 · 이전판 재생':actual?(actual.remoteMidi===next.remoteMidi?'최신판 재생':'기존 선택 재생'):'다음 재생')+' · '+(x?.credit||'');
@@ -1263,7 +1288,7 @@ function setupEdition05(){
 }
 function availableEntry1412(k,original=false){
  const old=previousEntry05(k,original);
- if(!Object.hasOwn(editions05,k)||original||(old?.userImportedMidi||old?.data&&old!==bundledLibrary[k])||editionPrefs05[k]==='old')return old;
+ if(!Object.hasOwn(editions05,k)||original||(old?.userImportedMidi||old?.data&&old===libraryData[k]&&old!==bundledLibrary[k])||editionPrefs05[k]==='old')return old;
  return {...editions05[k],editionOld05:old,composer:old?.composer,work:old?.work};
 }
 const parsedEditions05=new WeakMap();
