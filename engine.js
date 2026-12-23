@@ -2368,8 +2368,30 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();restoreOutput(true)
  }
 },true);
+// Only infer a stalled sink after observing a working output clock.
+let sinkOwner=null,sinkStamp=0,sinkMoving=false,sinkLast=0;
+function outputStalled(ctx){
+ if(typeof ctx.getOutputTimestamp!=='function')return false;
+ let stamp;
+ try{stamp=ctx.getOutputTimestamp().contextTime}catch{return false}
+ if(!Number.isFinite(stamp)||stamp<=0){sinkOwner=null;return false}
+ if(sinkOwner!==session||stamp<sinkStamp){
+  sinkOwner=session;sinkStamp=stamp;sinkMoving=false;sinkLast=ctx.currentTime;
+ }else if(stamp>sinkStamp){
+  sinkMoving=true;sinkLast=ctx.currentTime;sinkStamp=stamp;
+ }
+ return sinkMoving&&ctx.currentTime-sinkLast>=3&&ctx.currentTime-stamp>2;
+}
+if(!window.fonicaMobileClean)window.addEventListener('load',()=>setTimeout(()=>{
+ const bar=$('selector14390Bar');if(!bar)return;
+ const b=document.createElement('button');b.type='button';b.textContent='AUDIO';
+ b.title='소리가 끊기면 오디오 출력 재시작 (F8)';b.setAttribute('aria-label',b.title);
+ b.onclick=()=>{if(mode==='music'&&!paused)restoreOutput(true);else $('unlock26')?.click()};
+ bar.querySelector('#selectorPlay')?.after(b);
+},0),{once:true});
 setInterval(()=>{
- if(!ac||!session||mode!=='music'||paused||ac.state!=='running'||!an||!anR||+vol.value===0){silentChecks=0;return}
+ if(!ac||!session||mode!=='music'||paused||ac.state!=='running'||!an||!anR||+vol.value===0){silentChecks=0;sinkOwner=null;return}
+ if(outputStalled(ac)){restoreOutput();return}
  const time=ac.currentTime,pos=time-started;
  if(guardSession!==session){guardSession=session;silentChecks=0;guardClock=-1}
  if(pos<1||pos>total-2||time===guardClock){silentChecks=0;return}
