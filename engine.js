@@ -122,7 +122,7 @@ function horizon58(normal,limit){
  reserve58=Math.min(limit,reserve58+.10);
  return Math.max(normal,reserve58);
 }
-function init(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0;
+function init(replacement){if(!ac||replacement?.createGain){ac=replacement?.createGain?replacement:new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0;
 function retireAux84(end,nodes){auxAudio84.add({end,nodes});}
 function sweepAux84(force=false){const now=ac?.currentTime??0;for(const item of auxAudio84){if(force||now>=item.end){for(const node of item.nodes)try{node.disconnect()}catch{}auxAudio84.delete(item);}}}
 setInterval(()=>{if(auxAudio84.size)sweepAux84();},250);
@@ -1140,7 +1140,52 @@ function cachedPCM98(key){
 }
 function cachePCM(key,b){if(decodedSamples.has(key))return;const bytes=b.length*b.numberOfChannels*4;const limit=(+$('cache17').value||12)*1048576;if(bytes>limit)return;while(cacheBytes+bytes>limit&&decodedSamples.size){const k=firstEvictablePCM14341();if(k===undefined)return;const old=decodedSamples.get(k);cacheBytes-=old.length*old.numberOfChannels*4;decodedSamples.delete(k);sfKeys16.delete(k)}decodedSamples.set(key,b);mostRecentPCM46=key;cacheBytes+=bytes}
 let pitchTargets=null;function capturePitch(o){if(pitchTargets&&o.detune)pitchTargets.add(o.detune)}
-function expressiveVoice(ch,n,d,v,t,program,mpan,ex){const lane=ex.lane,offset=ex.time;let lo=0,hi=lane.length;while(lo<hi){const mid=(lo+hi)>>1;if(lane[mid].time<=offset)lo=mid+1;else hi=mid}let initial=lane[Math.max(0,lo-1)],original=initial;if(ex.originalTime!==undefined){let a=0,b=lane.length;while(a<b){let m=(a+b)>>1;if(lane[m].time<=ex.originalTime)a=m+1;else b=m}original=lane[Math.max(0,a-1)]}const ratio=Math.max(.001,original.gain),bus=buses[ch],g=ac.createGain(),pan=ac.createStereoPanner();g.gain.value=initial.gain/ratio;const basePan=mpan??0;pan.pan.value=Math.max(-1,Math.min(1,(initial.pan??basePan)-basePan));g.connect(pan).connect(bus);const targets=new Set();pitchTargets=targets;buses[ch]=g;try{baseTone(ch,n,d,v||((ex.rawV??.08)*.001),t,program,mpan)}finally{buses[ch]=bus;pitchTargets=null}const end=t+d+(sustainedString(program)?.50:.30),events=[];for(let i=lo;i<lane.length&&lane[i].time<offset+d;i++)events.push(lane[i]);for(const e of events){let at=t+e.time-offset;g.gain.setTargetAtTime(e.gain/ratio,at,.008);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,(e.pan??basePan)-basePan)),at,.01)}let lfo=null,depth=null;const spooky=program===87&&jellyLeadActive143(ch,program)?jellySpookyProfile143:null,modDepth=spooky?spooky.pitchDepthSemitones*100:35;if((!spooky||initial.mod!==40||events.some(e=>e.mod!==40))&&(initial.mod||events.some(e=>e.mod))){lfo=ac.createOscillator();depth=ac.createGain();lfo.frequency.value=spooky?.lfoRateHz??5.4;depth.gain.value=initial.mod/127*modDepth;lfo.connect(depth);for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004);depth.connect(param)}for(const e of events)depth.gain.setTargetAtTime(e.mod/127*modDepth,t+e.time-offset,.01);lfo.start(t);lfo.stop(end);voices.push(lfo);lfo.onended=()=>{forget21(lfo);lfo.disconnect();depth.disconnect();g.disconnect();pan.disconnect()}}else{for(const param of targets){const base=param.value;param.setValueAtTime(base+initial.bend,t);for(const e of events)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004)}retireAux84(end+.1,[g,pan])}}
+function expressiveVoice(ch,n,d,v,t,program,mpan,ex){const lane=ex.lane,offset=ex.time;let lo=0,hi=lane.length;while(lo<hi){const mid=(lo+hi)>>1;if(lane[mid].time<=offset)lo=mid+1;else hi=mid}let initial=lane[Math.max(0,lo-1)],original=initial;if(ex.originalTime!==undefined){let a=0,b=lane.length;while(a<b){let m=(a+b)>>1;if(lane[m].time<=ex.originalTime)a=m+1;else b=m}original=lane[Math.max(0,a-1)]}const ratio=Math.max(.001,original.gain),bus=buses[ch],basePan=mpan??0;
+ // A pitch wheel stream should not schedule volume and pan automation.
+ const changes={gain:[],pan:[],bend:[],mod:[]};
+ let prev=initial;
+ for(let i=lo;i<lane.length&&lane[i].time<offset+d;i++){
+  const e=lane[i];
+  if(e.gain!==prev.gain)changes.gain.push(e);
+  if(e.pan!==prev.pan)changes.pan.push(e);
+  if(e.bend!==prev.bend)changes.bend.push(e);
+  if(e.mod!==prev.mod)changes.mod.push(e);
+  prev=e;
+ }
+ const aux=[];
+ let input=bus;
+ const panOf=e=>Math.max(-1,Math.min(1,(e.pan??basePan)-basePan));
+ if(panOf(initial)||changes.pan.length){
+  const pan=ac.createStereoPanner();pan.pan.value=panOf(initial);
+  for(const e of changes.pan)pan.pan.setTargetAtTime(panOf(e),t+e.time-offset,.01);
+  pan.connect(input);input=pan;aux.push(pan);
+ }
+ if(initial.gain!==ratio||changes.gain.length){
+  const g=ac.createGain();g.gain.value=initial.gain/ratio;
+  for(const e of changes.gain)g.gain.setTargetAtTime(e.gain/ratio,t+e.time-offset,.008);
+  g.connect(input);input=g;aux.push(g);
+ }
+ const targets=new Set();pitchTargets=targets;buses[ch]=input;
+ try{baseTone(ch,n,d,v||((ex.rawV??.08)*.001),t,program,mpan)}
+ finally{buses[ch]=bus;pitchTargets=null}
+ const end=t+d+(sustainedString(program)?.50:.30);
+ for(const param of targets){
+  const base=param.value;param.setValueAtTime(base+initial.bend,t);
+  for(const e of changes.bend)param.setTargetAtTime(base+e.bend,t+e.time-offset,.004);
+ }
+ const spooky=program===87&&jellyLeadActive143(ch,program)?jellySpookyProfile143:null;
+ if(targets.size&&(!spooky||initial.mod!==40||changes.mod.length)&&(initial.mod||changes.mod.length)){
+  const modDepth=spooky?spooky.pitchDepthSemitones*100:35;
+  const lfo=ac.createOscillator(),depth=ac.createGain();
+  lfo.frequency.value=spooky?.lfoRateHz??5.4;depth.gain.value=initial.mod/127*modDepth;
+  lfo.connect(depth);for(const param of targets)depth.connect(param);
+  for(const e of changes.mod)depth.gain.setTargetAtTime(e.mod/127*modDepth,t+e.time-offset,.01);
+  lfo.start(t);lfo.stop(end);voices.push(lfo);
+  lfo.onended=()=>{forget21(lfo);lfo.disconnect();depth.disconnect()};
+ }
+ // Do not cut off a release tail at the end of its modulation.
+ if(aux.length)retireAux84(end+1,aux);
+}
 
 
 function bandMax(a,l,h){let m=0;for(let i=l;i<h;i++)if(a[i]>m)m=a[i];return m}
@@ -1533,7 +1578,7 @@ const glyph17=document.createElement('canvas');glyph17.width=8;glyph17.height=10
 const mixState18=names.map(()=>({pan:0,low:0,high:0})),mixNodes18=[],masterNodes18={};
 function setupMixer18(i,g){let low=ac.createBiquadFilter(),high=ac.createBiquadFilter(),pan=ac.createStereoPanner();low.type='lowshelf';low.frequency.value=180;high.type='highshelf';high.frequency.value=3500;g.connect(low).connect(high).connect(pan);mixNodes18[i]={low,high,pan};updateMix18(i);return pan}
 function updateMix18(i){let n=mixNodes18[i],m=mixState18[i];if(n){n.low.gain.value=m.low+(eq23[i]?.[0]||0);n.high.gain.value=m.high+(eq23[i]?.[1]||0);n.pan.pan.value=m.pan/100}}
-function setupMaster18(src,split){let dry=ac.createGain(),wet=ac.createGain(),trim=ac.createGain(),comp=ac.createDynamicsCompressor();comp.threshold.value=-3;comp.knee.value=0;comp.ratio.value=20;comp.attack.value=.001;comp.release.value=.10;src.connect(dry);src.connect(trim).connect(comp).connect(wet);fade94Node=ac.createGain();fade94Node.gain.value=1;for(let x of [dry,wet])x.connect(fade94Node);fade94Node.connect(ac.destination);if(split)fade94Node.connect(split);Object.assign(masterNodes18,{dry,wet,trim,comp});updateMaster18()}
+function setupMaster18(src,split){let dry=ac.createGain(),wet=ac.createGain(),trim=ac.createGain(),comp=ac.createDynamicsCompressor();comp.threshold.value=-3;comp.knee.value=0;comp.ratio.value=20;comp.attack.value=.001;comp.release.value=.10;src.connect(dry);src.connect(trim).connect(comp).connect(wet);fade94Node=ac.createGain();fade94Node.gain.value=1;for(let x of [dry,wet])x.connect(fade94Node);const output=ac.createGain();output.gain.value=10**(-2/20);fade94Node.connect(output).connect(ac.destination);if(split)output.connect(split);Object.assign(masterNodes18,{dry,wet,trim,comp});updateMaster18()}
 function updateMaster18(){let {dry,wet,trim}=masterNodes18;if(!dry)return;let on=$('master18').checked;dry.gain.value=on?0:1;wet.gain.value=on?1:0;trim.gain.value=10**(Math.max(-12,Math.min(6,+$('trim18').value||0))/20)}
 $('master18').onchange=updateMaster18;$('trim18').oninput=updateMaster18;
 function ensembleVoice18(original,b,env,t,d,end,pan,ch,v){let amount=+$('width18').value/100;if(!amount||pressure21()||voices.length+4>=Math.max(32,+$('cap17').value||192))return;for(let sign of [-1,1]){let o=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner();o.buffer=b;o.playbackRate.value=original.playbackRate.value;o.detune.value=original.detune.value+sign*8;capturePitch(o);o.loop=original.loop;if(o.loop){o.loopStart=original.loopStart;o.loopEnd=original.loopEnd}p.pan.value=Math.max(-1,Math.min(1,pan+sign*.42));let at=Math.min(.035,d*.2),peak=Math.max(.0001,v*amount*(polish31()?.58:.65));g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+at);g.gain.setValueAtTime(peak,t+Math.max(at+.001,d));g.gain.exponentialRampToValueAtTime(.0001,end);o.connect(g).connect(p).connect(buses[ch]);voices.push(o);o.onended=()=>{forget21(o);o.disconnect();g.disconnect();p.disconnect()};o.start(t+.006);o.stop(end)}}
@@ -2281,6 +2326,53 @@ showWork21=function(k){if(window.fonicaMobileClean)return;showArchive14334(k);ap
 showWork21($('demoChoice').value);
 const reproductionLink14326=document.createElement('a');reproductionLink14326.href='tone-reproduction.html';reproductionLink14326.target='_blank';reproductionLink14326.rel='noopener';reproductionLink14326.textContent='TONE REPRODUCTION LAB / 음색 재현 실험실';reproductionLink14326.style.cssText='display:block;margin:8px;color:#ffad55';$('transportControls').after(reproductionLink14326);
 /* Read-only UI priority signals. The audio scheduler itself is not modified. */
+// Watch both master channels only during active MIDI passages.
+let guardSession=null,silentChecks=0,lastRepair=-Infinity,guardClock=-1;
+const guardSamples=new Float32Array(512);
+function restoreOutput(manual=false){
+ if(!session||mode!=='music'||paused||!ac||(!manual&&performance.now()-lastRepair<30000))return;
+ const previous=ac,{notes,label}=session,pos=Math.max(0,Math.min(total,previous.currentTime-started));
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ let fresh;
+ try{fresh=new Ctx({latencyHint:'playback'})}catch{if(manual)seekTo(pos);return}
+ lastRepair=performance.now();silentChecks=0;
+ stopAll(true);
+ if(haspBgNode58){haspBgNode58.port.onmessage=null;haspBgNode58.disconnect();haspBgNode58=null}
+ detachProbe1437();
+ previous.close().catch(()=>{});
+ buses.length=meters.length=drumEQ.length=fx16.length=0;
+ for(const map of [expansionWaves80,brassWaves,romanticTpWaves,bassWaves1433])map.clear();
+ monitorSweepAt=-Infinity;
+ init(fresh);
+ playNotes(notes,label,pos);
+ if(fresh.state!=='running')recover26();
+}
+window.addEventListener('keydown',e=>{
+ if(e.key==='F8'&&!e.repeat&&!e.isComposing&&mode==='music'&&!paused){
+  e.preventDefault();restoreOutput(true)
+ }
+},true);
+setInterval(()=>{
+ if(!ac||!session||mode!=='music'||paused||ac.state!=='running'||!an||!anR||+vol.value===0){silentChecks=0;return}
+ const time=ac.currentTime,pos=time-started;
+ if(guardSession!==session){guardSession=session;silentChecks=0;guardClock=-1}
+ if(pos<1||pos>total-2||time===guardClock){silentChecks=0;return}
+ guardClock=time;
+ for(const meter of [an,anR]){
+  meter.getFloatTimeDomainData(guardSamples);
+  for(const v of guardSamples)if(Number.isFinite(v)&&Math.abs(v)>0.00001){silentChecks=0;return}
+ }
+ const notes=session.notes;
+ let lo=0,hi=notes.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(notes[m].time<pos-.55)lo=m+1;else hi=m}
+ let hits=0;
+ for(let j=lo;j<notes.length&&notes[j].time<pos-.08;j++){
+  const n=notes[j];if(n.v>.006&&audible(n.ch)&&buses[n.ch]?.gain.value>.001)hits++;
+ }
+ silentChecks=hits?silentChecks+1:0;
+ if(silentChecks>=5)restoreOutput();
+},500);
+
 window.fonicaAudioUIActive=()=>!!(mode&&!paused&&ac?.state==='running');
 window.fonicaAudioUIBusy=()=>!!(away58&&mode==='music'&&!paused)||!!(mode==='music'&&!paused&&haspBgPump58&&ac?.state==='running'&&performance.now()<(window.pc98AudioPriority14342||0));
 /* Fonica UI-only live monitor. Counts active note events by actual voice route, not MIDI channel name or RMS. */
