@@ -1273,6 +1273,164 @@ async function librarySong85(k){return loadSong85(libraryData[k]);}
 Object.assign(libraryTitles,{"th06_02":"ほおずきみたいに紅い魂 | 꽈리처럼 붉은 혼","th06_03":"妖魔夜行 | 요마야행","th06_04":"ルーネイトエルフ | 루네이트 엘프","th06_10":"メイドと血の懐中時計 | 메이드와 피의 회중시계","th06_12":"ツェペシュの幼き末裔 | 체페슈의 어린 후예","th06_14":"魔法少女達の百年祭 | 마법소녀들의 백년제","th06_16":"紅より儚い永遠 | 붉음보다 덧없는 영원"});
 Object.assign(bundledLibrary,{"th06_02":{"credit":"ZUN (archive attribution)","file":"2. A Soul that is Red, like a Ground Cherry (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/2.%20A%20Soul%20that%20is%20Red%2C%20like%20a%20Ground%20Cherry%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_03":{"credit":"ZUN (archive attribution)","file":"3. Apparitions Stalk the Night (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/3.%20Apparitions%20Stalk%20the%20Night%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_04":{"credit":"ZUN (archive attribution)","file":"4. Lunate Elf (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/4.%20Lunate%20Elf%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_10":{"credit":"ZUN (archive attribution)","file":"10. The Maid and the Pocket Watch of Blood (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/10.%20The%20Maid%20and%20the%20Pocket%20Watch%20of%20Blood%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_12":{"credit":"ZUN (archive attribution)","file":"12. The Young Descendant of Tepes (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/12.%20The%20Young%20Descendant%20of%20Tepes%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_14":{"credit":"ZUN (archive attribution)","file":"14. The Centennial Festival for Magical Girls (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/14.%20The%20Centennial%20Festival%20for%20Magical%20Girls%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_16":{"credit":"ZUN (archive attribution)","file":"16. An Eternity that is More Transient than Scarlet (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/16.%20An%20Eternity%20that%20is%20More%20Transient%20than%20Scarlet%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"}});
 // v1.43.31: verified remote source MIDI for TH12, TH16, TH18.
+const additions11={
+ "th15_01": {
+  "title": "宇宙巫女現る | 우주무녀 나타나다",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/15%20-%20Legacy%20of%20Lunatic%20Kingdom/1.%20The%20Space%20Shrine%20Maiden%20Appears%20(Karl%20Zu%C3%B1iga).mid",
+   "credit": "Karl Zuñiga",
+   "file": "1. The Space Shrine Maiden Appears (Karl Zuñiga).mid",
+   "work": "동방감주전",
+   "composer": "ZUN"
+  }
+ },
+ "th15_06": {
+  "title": "宇宙を飛ぶ不思議な巫女 | 우주를 나는 신비한 무녀",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/15%20-%20Legacy%20of%20Lunatic%20Kingdom/6.%20The%20Mysterious%20Shrine%20Maiden%20Flying%20Through%20Space%20(Kitaichi%20Rei).mid",
+   "credit": "Kitaichi Rei",
+   "file": "6. The Mysterious Shrine Maiden Flying Through Space (Kitaichi Rei).mid",
+   "work": "동방감주전",
+   "composer": "ZUN"
+  }
+ },
+ "th15_08": {
+  "title": "凍り付いた永遠の都 | 얼어붙은 영원의 도시",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/15%20-%20Legacy%20of%20Lunatic%20Kingdom/8.%20Frozen%20Capital%20of%20Eternity%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "8. Frozen Capital of Eternity (ryoya1295).mid",
+   "work": "동방감주전",
+   "composer": "ZUN"
+  }
+ },
+ "th15_16": {
+  "title": "神社から見える月 | 신사에서 보이는 달",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/15%20-%20Legacy%20of%20Lunatic%20Kingdom/16.%20The%20Moon%20as%20Seen%20from%20the%20Shrine%20(TheDUBSpeedArts).mid",
+   "credit": "TheDUBSpeedArts",
+   "file": "16. The Moon as Seen from the Shrine (TheDUBSpeedArts).mid",
+   "work": "동방감주전",
+   "composer": "ZUN"
+  }
+ },
+ "th16_03": {
+  "title": "真夏の妖精の夢 | 한여름 요정의 꿈",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/3.%20A%20Midsummer%20Fairy%27s%20Dream%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "3. A Midsummer Fairy's Dream (ryoya1295).mid",
+   "work": "동방천공장",
+   "composer": "ZUN"
+  }
+ },
+ "th16_06": {
+  "title": "桜色の海を泳いで | 벚꽃빛 바다를 헤엄쳐",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/6.%20Swim%20In%20a%20Sakura-Colored%20Sea%20(ShinkoNet).mid",
+   "credit": "ShinkoNet",
+   "file": "6. Swim In a Sakura-Colored Sea (ShinkoNet).mid",
+   "work": "동방천공장",
+   "composer": "ZUN"
+  }
+ },
+ "th16_12": {
+  "title": "イントゥ・バックドア | 인투 백도어",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/12.%20Into%20Backdoor%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "12. Into Backdoor (ryoya1295).mid",
+   "work": "동방천공장",
+   "composer": "ZUN"
+  }
+ },
+ "th16_14": {
+  "title": "もうドアには入れない | 이젠 문으로 들어갈 수 없어",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/14.%20No%20More%20Going%20Through%20Doors%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "14. No More Going Through Doors (ryoya1295).mid",
+   "work": "동방천공장",
+   "composer": "ZUN"
+  }
+ },
+ "th17_10": {
+  "title": "ビーストメトロポリス | 비스트 메트로폴리스",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/17%20-%20Wily%20Beast%20and%20Weakest%20Creature/10.%20Beast%20Metropolis%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "10. Beast Metropolis (ryoya1295).mid",
+   "work": "동방귀형수",
+   "composer": "ZUN"
+  }
+ },
+ "th17_11": {
+  "title": "セラミックスの杖刀人 | 세라믹스의 조도인",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/17%20-%20Wily%20Beast%20and%20Weakest%20Creature/11.%20Joutounin%20of%20Ceramics%20(hisaraito).mid",
+   "credit": "hisaraito",
+   "file": "11. Joutounin of Ceramics (hisaraito).mid",
+   "work": "동방귀형수",
+   "composer": "ZUN"
+  }
+ },
+ "th17_12": {
+  "title": "エレクトリックヘリテージ | 일렉트릭 헤리티지",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/17%20-%20Wily%20Beast%20and%20Weakest%20Creature/12.%20Electric%20Heritage%20(KR.Palto47%20-%20SC88pro%20-%20GS).mid",
+   "credit": "KR.Palto47 - SC88pro - GS",
+   "file": "12. Electric Heritage (KR.Palto47 - SC88pro - GS).mid",
+   "work": "동방귀형수",
+   "composer": "ZUN"
+  }
+ },
+ "th17_15": {
+  "title": "聖徳太子のペガサス ～ Dark Pegasus | 쇼토쿠 태자의 페가수스 ~ Dark Pegasus",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/17%20-%20Wily%20Beast%20and%20Weakest%20Creature/15.%20Prince%20Shoutoku%27s%20Pegasus%20~%20Dark%20Pegasus%20(ryoya1295).mid",
+   "credit": "ryoya1295",
+   "file": "15. Prince Shoutoku's Pegasus ~ Dark Pegasus (ryoya1295).mid",
+   "work": "동방귀형수",
+   "composer": "ZUN"
+  }
+ },
+ "th18_12": {
+  "title": "ルナレインボー | 루나 레인보우",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/12.%20Lunar%20Rainbow%20(Karl%20Zu%C3%B1iga).mid",
+   "credit": "Karl Zuñiga",
+   "file": "12. Lunar Rainbow (Karl Zuñiga).mid",
+   "work": "동방홍룡동",
+   "composer": "ZUN"
+  }
+ },
+ "th18_14": {
+  "title": "幻想の地下大線路網 | 환상 지하 대선로망",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/14.%20The%20Great%20Fantastic%20Underground%20Railway%20Network%20(Karl%20Zu%C3%B1iga).mid",
+   "credit": "Karl Zuñiga",
+   "file": "14. The Great Fantastic Underground Railway Network (Karl Zuñiga).mid",
+   "work": "동방홍룡동",
+   "composer": "ZUN"
+  }
+ },
+ "th18_15": {
+  "title": "龍王殺しのプリンセス | 용왕을 죽이는 프린세스",
+  "entry": {
+   "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/15.%20The%20Princess%20Who%20Slays%20Dragon%20Kings%20(KR.Palto47)%20SD80-90%20(Native).mid",
+   "credit": "KR.Palto47",
+   "file": "15. The Princess Who Slays Dragon Kings (KR.Palto47) SD80-90 (Native).mid",
+   "work": "동방홍룡동",
+   "composer": "ZUN"
+  }
+ }
+};
+const newSongs11=new Set(Object.keys(additions11).map(k=>'lib_'+k));
+window.fonicaNew11=value=>newSongs11.has(value);
+for(const [key,record] of Object.entries(additions11)){
+ libraryTitles[key]=record.title;
+ bundledLibrary[key]=record.entry;
+}
 Object.assign(libraryTitles,{"th12_01": "青空の影 | 푸른 하늘의 그림자","th12_17": "空の帰り道 ～ Sky Dream | 하늘의 귀갓길 ～ Sky Dream","th12_02": "春の湊に | 봄의 항구에서","th12_05": "万年置き傘にご注意を | 만년 방치된 우산에 주의를","th12_06": "スカイルーイン | 스카이 루인","th12_03":"小さな小さな賢将 | 작고 작은 현장","th12_04":"閉ざせし雲の通い路 | 닫힌 구름의 통행로","th12_07":"時代親父とハイカラ少女 | 시대 아저씨와 하이칼라 소녀","th12_09":"キャプテン・ムラサ | 캡틴 무라사","th12_10":"魔界地方都市エソテリア | 마계 지방도시 에소테리아","th16_02":"希望の星は青霄に昇る | 희망의 별은 푸른 하늘에 오른다","th16_05":"山奥のエンカウンター | 산속 깊은 곳의 인카운터","th16_07":"一対の神獣 | 한 쌍의 신수","th16_08":"幻想のホワイトトラベラー | 환상의 화이트 트래블러","th16_13":"秘匿されたフォーシーズンズ | 비닉된 포시즌스","th18_03":"大吉キトゥン | 대길 키튼","th18_05":"バンデットリィテクノロジー | 밴디트리 테크놀로지","th18_07":"スモーキングドラゴン | 스모킹 드래곤","th18_09":"神代鉱石 | 신대광석","th18_11":"星降る天魔の山 | 별이 내리는 천마의 산"});
 Object.assign(bundledLibrary,{"th12_01": {"credit": "terebi", "file": "1. A Shadow In The Blue Sky (terebi).mid", "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/1.%20A%20Shadow%20In%20The%20Blue%20Sky%20(terebi).mid", "work": "동방성련선", "composer": "ZUN"},"th12_17": {"credit": "terebi", "file": "17. Returning Home From the Sky ~ Sky Dream (terebi).mid", "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/17.%20Returning%20Home%20From%20the%20Sky%20~%20Sky%20Dream%20(terebi).mid", "work": "동방성련선", "composer": "ZUN"},"th12_02": {"credit": "terebi", "file": "2. At the End of Spring (terebi).mid", "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/2.%20At%20the%20End%20of%20Spring%20(terebi).mid", "work": "동방성련선", "composer": "ZUN"},"th12_05": {"credit": "terebi", "file": "5. Beware The Umbrella Left There Forever (terebi).mid", "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/5.%20Beware%20The%20Umbrella%20Left%20There%20Forever%20(terebi).mid", "work": "동방성련선", "composer": "ZUN"},"th12_06": {"credit": "terebi", "file": "6. Sky Ruin (terebi).mid", "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/6.%20Sky%20Ruin%20(terebi).mid", "work": "동방성련선", "composer": "ZUN"},"th12_03":{"credit":"hisaraito","file":"3. A Tiny, Tiny, Clever Commander (hisaraito).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/3.%20A%20Tiny%2C%20Tiny%2C%20Clever%20Commander%20(hisaraito).mid","work":"동방성련선","composer":"ZUN"},"th12_04":{"credit":"terebi","file":"4. The Sealed Cloud Route (terebi).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/4.%20The%20Sealed%20Cloud%20Route%20(terebi).mid","work":"동방성련선","composer":"ZUN"},"th12_07":{"credit":"sweetmusic","file":"7. The Traditional Old Man And The Stylish Girl (sweetmusic).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/7.%20The%20Traditional%20Old%20Man%20And%20The%20Stylish%20Girl%20(sweetmusic).mid","work":"동방성련선","composer":"ZUN"},"th12_09":{"credit":"terebi","file":"9. Captain Murasa (terebi).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/9.%20Captain%20Murasa%20(terebi).mid","work":"동방성련선","composer":"ZUN"},"th12_10":{"credit":"hisaraito","file":"10. Rural Makai City Esoteria (hisaraito).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/12%20-%20Undefined%20Fantastic%20Object/10.%20Rural%20Makai%20City%20Esoteria%20(hisaraito).mid","work":"동방성련선","composer":"ZUN"},"th16_02":{"credit":"Hisaraito","file":"2. A Star of Hope Rises in the Blue Sky (Hisaraito).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/2.%20A%20Star%20of%20Hope%20Rises%20in%20the%20Blue%20Sky%20(Hisaraito).mid","work":"동방천공장","composer":"ZUN"},"th16_05":{"credit":"ryoya1295","file":"5. Deep-Mountain Encounter (ryoya1295).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/5.%20Deep-Mountain%20Encounter%20(ryoya1295).mid","work":"동방천공장","composer":"ZUN"},"th16_07":{"credit":"Hisaraito","file":"7. A Pair of Divine Beasts (Hisaraito - Ver. 2).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/7.%20A%20Pair%20of%20Divine%20Beasts%20(Hisaraito%20-%20Ver.%202).mid","work":"동방천공장","composer":"ZUN"},"th16_08":{"credit":"Hisaraito","file":"8. Illusionary White Traveler (Hisaraito).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/8.%20Illusionary%20White%20Traveler%20(Hisaraito).mid","work":"동방천공장","composer":"ZUN"},"th16_13":{"credit":"ShinkoNet","file":"13. The Concealed Four Seasons (ShinkoNet).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/13.%20The%20Concealed%20Four%20Seasons%20(ShinkoNet).mid","work":"동방천공장","composer":"ZUN"},"th18_03":{"credit":"Karl Zuñiga","file":"3. Kitten of Great Fortune (Karl Zuñiga).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/3.%20Kitten%20of%20Great%20Fortune%20(Karl%20Zu%C3%B1iga).mid","work":"동방홍룡동","composer":"ZUN"},"th18_05":{"credit":"Karl Zuñiga","file":"5. Banditry Technology (Karl Zuñiga).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/5.%20Banditry%20Technology%20(Karl%20Zu%C3%B1iga).mid","work":"동방홍룡동","composer":"ZUN"},"th18_07":{"credit":"KR.Palto47 (GS)","file":"7. Smoking Dragon (KR.Palto47) SC88pro (GS).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/7.%20Smoking%20Dragon%20(KR.Palto47)%20SC88pro%20(GS).mid","work":"동방홍룡동","composer":"ZUN"},"th18_09":{"credit":"Karl Zuñiga","file":"9. Ore from the Age of the Gods (Karl Zuñiga).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/9.%20Ore%20from%20the%20Age%20of%20the%20Gods%20(Karl%20Zu%C3%B1iga).mid","work":"동방홍룡동","composer":"ZUN"},"th18_11":{"credit":"Karl Zuñiga","file":"11. Starry Mountain of Tenma (Karl Zuñiga).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/18%20-%20Unconnected%20Marketeers/11.%20Starry%20Mountain%20of%20Tenma%20(Karl%20Zu%C3%B1iga).mid","work":"동방홍룡동","composer":"ZUN"}});
 // Hifuu additions: source-attributed remote MIDI and a personal-import slot.
@@ -1866,7 +2024,7 @@ const favKey284='pc98.favorites.v1';let fav284=new Set(),favOnly284=false,favSav
 function favRefresh284(){const f=$('favFilter284');f.textContent=(favOnly284?'★':'☆')+' 즐겨찾기 ('+fav284.size+')';f.setAttribute('aria-pressed',String(favOnly284));f.title=favSaved284?'즐겨찾기만 표시':'브라우저 저장 제한: 현재 세션에만 유지';}
 function favToggle284(k){if(fav284.has(k))fav284.delete(k);else fav284.add(k);try{localStorage.setItem(favKey284,JSON.stringify([...fav284]));favSaved284=true;}catch(e){favSaved284=false;}const root=$('libRows255'),pos=root.scrollTop;libRender255();root.scrollTop=pos;}
 function libSync255(){if(window.fonicaMobileClean)return;const selected=$('demoChoice').value,active=queue21;for(const b of $('libRows255').querySelectorAll('button[data-key]')){b.setAttribute('aria-selected',String(b.dataset.key===selected));b.classList.toggle('playing255',b.dataset.key===active);b.querySelector('.state255').textContent=b.dataset.key===active?'▶':b.dataset.key===selected?'◆':'';}const item=libAll255.find(x=>x.value===active);$('libNow255').textContent=item?'▶ 재생곡 / '+item.ko:'재생 대기 / 외부 파일은 별도 재생';}
-function libRender255(){if(window.fonicaMobileClean)return;const q=libNorm255($('libSearch255').value),code=$('libWork255').value,items=libAll255.filter(x=>(!favOnly284||fav284.has(x.value))&&(!code||x.code===code)&&libNorm255([x.ko,x.jp,x.char,x.work,x.code].join(' ')).includes(q));const root=$('libRows255');root.replaceChildren();$('libCount255').textContent=items.length+' / '+libAll255.length+' TRACKS';for(const c of libGroups255){const group=items.filter(x=>x.code===c);if(!group.length)continue;const h=document.createElement('h4');h.textContent=((Number(c)>=92||c==='C'||c==='?')?'':'TH '+c+' / ')+group[0].work+' · '+group.length+'곡';root.append(h);for(const x of group){const b=document.createElement('button');b.type='button';b.dataset.key=x.value;b.setAttribute('role','option');const num=document.createElement('span');num.className='num255';num.textContent=String(x.index).padStart(2,'0');const label=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small'),state=document.createElement('span');title.textContent=x.ko;sub.textContent=[x.jp,x.char].filter(Boolean).join(' · ');state.className='state255';state.style.color='#6cf6ac';const entry=availableEntry1412(x.value.replace(/^lib_/,''));if(x.value.startsWith('lib_fusion_'))sub.textContent+=' · '+((entry?.data||entry?.path)?'등록 완료':entry?.remoteMidi?'외부 MIDI / 미검증':'MIDI 미등록');label.append(title,sub);b.append(num,label,state);if(Object.hasOwn(editions05,x.value.replace(/^lib_/,''))){const badge=document.createElement('span');badge.textContent='[update]';badge.style.cssText='position:absolute;right:22px;top:50%;transform:translateY(-50%);color:#ff4545!important;font-size:11px;font-weight:bold;white-space:nowrap;pointer-events:none';badge.title='새 MIDI 악보가 추가된 곡';b.style.position='relative';b.style.paddingRight='85px';b.append(badge);}b.onclick=e=>{if(e.detail>1)return;const selected=$('demoChoice');if(selected.value!==x.value){selected.value=x.value;selected.dispatchEvent(new Event('change'));}if(selected.value===x.value)$('play').click();libSync255();};const row=document.createElement('div');row.className='favRow284';const star=document.createElement('button');star.type='button';star.className='favStar284';star.textContent=fav284.has(x.value)?'★':'☆';star.setAttribute('aria-pressed',String(fav284.has(x.value)));star.setAttribute('aria-label',x.ko+' 즐겨찾기 '+(fav284.has(x.value)?'해제':'추가'));star.onclick=()=>favToggle284(x.value);row.append(b,star);root.append(row);}}if(!items.length){const msg=document.createElement('p');msg.textContent=favOnly284?'표시할 즐겨찾기 없음 — ☆ 버튼으로 추가하세요.':'검색 결과 없음';msg.style.padding='12px';root.append(msg);}favRefresh284();libSync255();}
+function libRender255(){if(window.fonicaMobileClean)return;const q=libNorm255($('libSearch255').value),code=$('libWork255').value,items=libAll255.filter(x=>(!favOnly284||fav284.has(x.value))&&(!code||x.code===code)&&libNorm255([x.ko,x.jp,x.char,x.work,x.code].join(' ')).includes(q));const root=$('libRows255');root.replaceChildren();$('libCount255').textContent=items.length+' / '+libAll255.length+' TRACKS';for(const c of libGroups255){const group=items.filter(x=>x.code===c);if(!group.length)continue;const h=document.createElement('h4');h.textContent=((Number(c)>=92||c==='C'||c==='?')?'':'TH '+c+' / ')+group[0].work+' · '+group.length+'곡';root.append(h);for(const x of group){const b=document.createElement('button');b.type='button';b.dataset.key=x.value;b.setAttribute('role','option');const num=document.createElement('span');num.className='num255';num.textContent=String(x.index).padStart(2,'0');const label=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small'),state=document.createElement('span');title.textContent=x.ko;sub.textContent=[x.jp,x.char].filter(Boolean).join(' · ');state.className='state255';state.style.color='#6cf6ac';const entry=availableEntry1412(x.value.replace(/^lib_/,''));if(x.value.startsWith('lib_fusion_'))sub.textContent+=' · '+((entry?.data||entry?.path)?'등록 완료':entry?.remoteMidi?'외부 MIDI / 미검증':'MIDI 미등록');label.append(title,sub);b.append(num,label,state);const fresh11=newSongs11.has(x.value);if(fresh11||Object.hasOwn(editions05,x.value.replace(/^lib_/,''))){const badge=document.createElement('span');badge.textContent='[update]';badge.style.cssText='position:absolute;right:22px;top:50%;transform:translateY(-50%);color:#ff4545!important;font-size:11px;font-weight:bold;white-space:nowrap;pointer-events:none';if(fresh11){badge.textContent='[NEW!]';badge.style.setProperty('color','#45f2c1','important')}badge.title=fresh11?'BETA 1.1 신규 등록곡':'새 MIDI 악보가 추가된 곡';b.style.position='relative';b.style.paddingRight='85px';b.append(badge);}b.onclick=e=>{if(e.detail>1)return;const selected=$('demoChoice');if(selected.value!==x.value){selected.value=x.value;selected.dispatchEvent(new Event('change'));}if(selected.value===x.value)$('play').click();libSync255();};const row=document.createElement('div');row.className='favRow284';const star=document.createElement('button');star.type='button';star.className='favStar284';star.textContent=fav284.has(x.value)?'★':'☆';star.setAttribute('aria-pressed',String(fav284.has(x.value)));star.setAttribute('aria-label',x.ko+' 즐겨찾기 '+(fav284.has(x.value)?'해제':'추가'));star.onclick=()=>favToggle284(x.value);row.append(b,star);root.append(row);}}if(!items.length){const msg=document.createElement('p');msg.textContent=favOnly284?'표시할 즐겨찾기 없음 — ☆ 버튼으로 추가하세요.':'검색 결과 없음';msg.style.padding='12px';root.append(msg);}favRefresh284();libSync255();}
 $('libSearch255').addEventListener('input',libRender255);$('libWork255').addEventListener('change',libRender255);$('favFilter284').onclick=()=>{favOnly284=!favOnly284;libRender255();};$('libClear255').onclick=()=>{$('libSearch255').value='';$('libWork255').value='';favOnly284=false;libRender255();};$('libPlay255').onclick=()=>$('play').click();$('demoChoice').addEventListener('change',libSync255);const libShow255=showWork21;showWork21=function(k){libShow255(k);libSync255();};$('stop').addEventListener('click',libSync255);for(const id of ['file','music'])$(id).addEventListener('change',()=>{queue21=null;showWork21(null);},true);libRender255();
 
 
@@ -2228,7 +2386,7 @@ for(const k of ["th06_02","th06_03","th06_04","th06_10","th06_12","th06_14","th0
   if(![...sel.options].some(o=>o.value===value))sel.append(new Option(libraryTitles[k]+' [등록]',value));
  }
 }
-for(const [k,entry] of Object.entries({"th12_01": ["12", ""],"th12_17": ["12", ""],"th12_02": ["12", ""],"th12_05": ["12", "타타라 코가사"],"th12_06": ["12", ""],"th12_03":["12","나즈린"],"th12_04":["12",""],"th12_07":["12","쿠모이 이치린"],"th12_09":["12","무라사 미나미츠"],"th12_10":["12",""],"th16_02":["16",""],"th16_05":["16","사카타 네무노"],"th16_07":["16","코마노 아운"],"th16_08":["16",""],"th16_13":["16","마타라 오키나"],"th18_03":["18","고토쿠지 미케"],"th18_05":["18","야마시로 타카네"],"th18_07":["18","코마쿠사 산뇨"],"th18_09":["18","타마츠쿠리 미스마루"],"th18_11":["18","이즈나마루 메구무"]})){
+for(const [k,entry] of Object.entries({...Object.fromEntries(Object.keys(additions11).map(k=>[k,[k.slice(2,4),'']])),"th12_01" : ["12", ""],"th12_17": ["12", ""],"th12_02": ["12", ""],"th12_05": ["12", "타타라 코가사"],"th12_06": ["12", ""],"th12_03":["12","나즈린"],"th12_04":["12",""],"th12_07":["12","쿠모이 이치린"],"th12_09":["12","무라사 미나미츠"],"th12_10":["12",""],"th16_02":["16",""],"th16_05":["16","사카타 네무노"],"th16_07":["16","코마노 아운"],"th16_08":["16",""],"th16_13":["16","마타라 오키나"],"th18_03":["18","고토쿠지 미케"],"th18_05":["18","야마시로 타카네"],"th18_07":["18","코마쿠사 산뇨"],"th18_09":["18","타마츠쿠리 미스마루"],"th18_11":["18","이즈나마루 메구무"]})){
  trackDB21[k]=entry;
  for(const [sel,value] of [[$('demoChoice'),'lib_'+k],[$('libChoice'),k]]){
   if(![...sel.options].some(o=>o.value===value))sel.append(new Option(libraryTitles[k]+' [등록]',value));
@@ -2450,7 +2608,7 @@ window.fonicaLiveDisplay=()=>{
 function mountMidiPlayer(){
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica · MIDI Player';
+ document.title='Fonica BETA 1.1 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#f3f3ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 system-ui,sans-serif;max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
@@ -2463,7 +2621,7 @@ function mountMidiPlayer(){
  [aria-current]{color:#c0baff;background:#22213c}footer{background:#191a2b;border-top:1px solid #373750;padding:14px 20px calc(12px + env(safe-area-inset-bottom))}
  #seek{width:100%;margin:0;accent-color:#b7b1ff;height:30px}nav{justify-content:space-evenly;margin-top:4px}nav button{width:54px;border-radius:50%;height:54px;display:grid;place-items:center}#toggle{background:#b9b5ff;color:#151526}svg{width:23px;fill:currentColor}
  @media(max-height:480px){main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}header,#find,section{grid-column:1}footer{grid-column:2;grid-row:1/4;min-width:0;align-content:center}header{padding-block:0}}
- </style><main><header><div><strong>Fonica</strong>　<small>MIDI PLAYER</small></div><button id="open">＋ 파일 열기</button></header>
+ </style><main><header><div><strong>Fonica</strong>　<small>MIDI PLAYER · 1.1</small></div><button id="open">＋ 파일 열기</button></header>
  <input id="find" type="search" placeholder="곡명 또는 작품 검색" aria-label="곡 검색">
  <section aria-label="곡 목록"><p id="empty" hidden>검색 결과가 없어요.</p></section>
  <footer><b id="title"></b><span id="state" role="status"></span>
@@ -2490,6 +2648,10 @@ function mountMidiPlayer(){
   button.innerHTML='<small></small><div><b></b><span></span></div>';
   button.firstChild.textContent=String(song.index).padStart(3,'0');
   button.querySelector('b').textContent=song.ko||song.jp;
+  if(newSongs11.has(song.value)){
+   button.style.gridTemplateColumns='40px minmax(0,1fr) auto';
+   const badge=document.createElement('small');badge.style.cssText='color:#45f2c1;font-weight:bold;margin-left:8px';badge.textContent='[NEW!]';button.append(badge);
+  }
   button.querySelector('span').textContent=[song.work,song.jp].filter(Boolean).join(' · ');
   button.onclick=()=>start(song.value);list.append(button);
   rowsByKey.set(song.value,{song,button,terms:libNorm255(button.textContent)});
