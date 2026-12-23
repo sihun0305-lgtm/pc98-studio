@@ -1487,11 +1487,7 @@ const editions05={
     "file": "Undertale_-_Bonetrousle.mid",
     "credit": "Jay Reichard"
   },
-  "hopesdreams": {
-    "remoteMidi": "https://www.vgmusic.com/music/computer/microsoft/windows/Undertale_Hopes-and-Dreams.mid",
-    "file": "Undertale_Hopes-and-Dreams.mid",
-    "credit": "Dracula9AntiChapel"
-  },
+  "hopesdreams": {"path": "midi/undertale/hopesdreams.json", "file": "Undertale_Hopes-and-Dreams.mid", "credit": "Dracula9AntiChapel", "source": "https://www.vgmusic.com/music/computer/microsoft/windows/Undertale_Hopes-and-Dreams.mid", "work": "언더테일", "composer": "Toby Fox"},
   "truehero": {
     "remoteMidi": "https://www.vgmusic.com/new-files/BattleAgainstATrueHero.mid",
     "file": "BattleAgainstATrueHero.mid",
@@ -2240,6 +2236,91 @@ try {
  for(const [k,url,file,credit] of [["megalovania","https://raw.githubusercontent.com/MythicManiac/MidiToMaplestory/master/Undertale_-_100_MEGALOVANIA.mid","Undertale_-_100_MEGALOVANIA.mid","채보 제작자 미확인"],["rudebuster","https://raw.githubusercontent.com/LukeZGD/LukeZGD.github.io/main/midi-files/midis/Deltarune%20-%20Rude%20Buster%20-%20MIDI%20by%20LukeeGD.mid","Deltarune - Rude Buster - MIDI by LukeeGD.mid","LukeeGD"],["worldrevolving","https://raw.githubusercontent.com/LukeZGD/LukeZGD.github.io/main/midi-files/midis/Deltarune%20-%20The%20World%20Revolving%20-%20MIDI%20by%20LukeeGD.mid","Deltarune - The World Revolving - MIDI by LukeeGD.mid","LukeeGD"]])Object.assign(foxTracks[k],{remoteMidi:url,file,credit});
 for(const [k,url,file,credit] of [["fieldhopes","https://raw.githubusercontent.com/LukeZGD/LukeZGD.github.io/main/midi-files/midis/Deltarune%20-%20Field%20of%20Hopes%20and%20Dreams%20(MIDI%20by%20LukeeGD).mid","Deltarune - Field of Hopes and Dreams (MIDI by LukeeGD).mid","LukeeGD"],["bigshot","https://raw.githubusercontent.com/HunteRae1/midis/main/BIG_SHOT.mid","BIG_SHOT.mid","채보 제작자 미확인"],["bonetrousle","https://raw.githubusercontent.com/Wyn-Price/SkeletalBand/master/midis/bonetrousle.mid","bonetrousle.mid","채보 제작자 미확인"],["hopesdreams","https://raw.githubusercontent.com/vVvOvOvVv/Lightners-Live/main/Assets/Audio/Music/Song%20Tracks/Hopes%20and%20Dreams/Hopes%20and%20Dreams.mid","Hopes and Dreams.mid","채보 제작자 미확인"],["truehero","https://raw.githubusercontent.com/cymheart/tauMidi/main/TauTest/midi/Battle%20Against%20a%20True%20Hero.mid","Battle Against a True Hero.mid","채보 제작자 미확인"]])Object.assign(foxTracks[k],{remoteMidi:url,file,credit});
 Object.assign(foxTracks,{"checkerdance":{"credit":"LukeeGD","file":"Deltarune - Checker Dance (MIDI by LukeeGD).mid","remoteMidi":"https://raw.githubusercontent.com/LukeZGD/LukeZGD.github.io/main/midi-files/midis/Deltarune%20-%20Checker%20Dance%20(MIDI%20by%20LukeeGD).mid","work":"델타룬","composer":"Toby Fox"},"vssusie":{"credit":"LukeeGD","file":"Deltarune - vs Susie - MIDI by LukeeGD.mid","remoteMidi":"https://raw.githubusercontent.com/LukeZGD/LukeZGD.github.io/main/midi-files/midis/Deltarune%20-%20vs%20Susie%20-%20MIDI%20by%20LukeeGD.mid","work":"델타룬","composer":"Toby Fox"}});Object.assign(foxTitles,{"checkerdance":"Checker Dance | 체커 댄스","vssusie":"Vs. Susie | 수지와의 전투"});
+const undertaleAdditions11={
+  "ut34": {
+    "path": "midi/undertale/ut34.json",
+    "file": "UT_Once_Upon_A_Time_Lu9.mid",
+    "credit": "Lu9",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/UT_Once_Upon_A_Time_Lu9.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut18": {
+    "path": "midi/undertale/ut18.json",
+    "file": "Undertale-Toriels_Theme.mid",
+    "credit": "Mrshadowcat",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/Undertale-Toriels_Theme.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut38": {
+    "path": "midi/undertale/ut38.json",
+    "file": "UT_Ruins_Lu9.mid",
+    "credit": "Lu9",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/UT_Ruins_Lu9.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut21": {
+    "path": "midi/undertale/ut21.json",
+    "file": "14_-_Heartache.mid",
+    "credit": "Revle",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/14_-_Heartache.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut58": {
+    "path": "midi/undertale/ut58.json",
+    "file": "ut_muscle.mid",
+    "credit": "JJokerDude",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/ut_muscle.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut3": {
+    "path": "midi/undertale/ut3.json",
+    "file": "AnotherMedium-Updated.mid",
+    "credit": "SNN135",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/AnotherMedium-Updated.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut44": {
+    "path": "midi/undertale/ut44.json",
+    "file": "UT_Spider_Dance_v2_Lu9.mid",
+    "credit": "Lu9",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/UT_Spider_Dance_v2_Lu9.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut28": {
+    "path": "midi/undertale/ut28.json",
+    "file": "metal_crusher.mid",
+    "credit": "ShinkoNetCavy",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/metal_crusher.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut1": {
+    "path": "midi/undertale/ut1.json",
+    "file": "Undertale_ASGORE.mid",
+    "credit": "Dracula9AntiChapel",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/Undertale_ASGORE.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  },
+  "ut56": {
+    "path": "midi/undertale/ut56.json",
+    "file": "Your_Best_Nightmare.mid",
+    "credit": "ShinkoNetCavy + yoyoo1",
+    "source": "https://www.vgmusic.com/music/computer/microsoft/windows/Your_Best_Nightmare.mid",
+    "work": "언더테일",
+    "composer": "Toby Fox"
+  }
+};
+Object.assign(foxTracks,undertaleAdditions11);
+Object.assign(foxTitles,{"ut34": "Once Upon a Time | 옛날 옛적에", "ut18": "Fallen Down | 떨어진 아이", "ut38": "Ruins | 폐허", "ut21": "Heartache | 마음의 고통", "ut58": "sans. | 샌즈", "ut3": "Another Medium | 또 다른 매체", "ut44": "Spider Dance | 거미의 춤", "ut28": "Metal Crusher | 메탈 크러셔", "ut1": "ASGORE | 아스고어", "ut56": "Your Best Nightmare | 최고의 악몽"});
+for(const k of Object.keys(undertaleAdditions11))newSongs11.add('lib_'+k);
 for(const [k,entry] of Object.entries(foxTracks)){
   if(!libraryData[k]||(!libraryData[k].data&&libraryData[k].remoteMidi?.includes('vgmusic.com')))libraryData[k]=entry;
   libraryTitles[k]=foxTitles[k];
@@ -2272,7 +2353,7 @@ host.append(select,button,pick);pick.onchange=async()=>{try{const f=pick.files[0
 const hopesImport=document.createElement('input');hopesImport.type='file';hopesImport.accept='.mid,.midi';hopesImport.hidden=true;
 const hopesButton=document.createElement('button');hopesButton.type='button';hopesButton.textContent='Hopes and Dreams MIDI 교체';hopesButton.onclick=()=>hopesImport.click();
 $('libFile').parentElement.append(hopesButton,hopesImport);
-hopesImport.onchange=async()=>{try{const f=hopesImport.files[0];if(!f)return;const a=new Uint8Array(await f.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>isDrum(n.ch))||new Set(notes.filter(n=>!isDrum(n.ch)).map(n=>n.ch)).size<4)throw Error('다중 악기 및 드럼 MIDI 필요');libraryData.hopesdreams={data:libraryEncode(a),credit:'Dracula9AntiChapel (user-supplied MIDI)',file:f.name,work:'언더테일',composer:'Toby Fox'};librarySave();libRender255();$('demoChoice').value='lib_hopesdreams';$('demoChoice').dispatchEvent(new Event('change'));$('libStatus').textContent='Hopes and Dreams 다중 악기 채보 교체 완료';}catch(e){$('libStatus').textContent=e.message}finally{hopesImport.value=''}};
+hopesImport.onchange=async()=>{try{const f=hopesImport.files[0];if(!f)return;const a=new Uint8Array(await f.arrayBuffer());libraryValidate(a);const notes=midi(a);if(!notes.some(n=>isDrum(n.ch))||new Set(notes.filter(n=>!isDrum(n.ch)).map(n=>n.ch)).size<4)throw Error('다중 악기 및 드럼 MIDI 필요');libraryData.hopesdreams={data:libraryEncode(a),credit:'사용자 등록 MIDI',file:f.name,work:'언더테일',composer:'Toby Fox'};librarySave();libRender255();$('demoChoice').value='lib_hopesdreams';$('demoChoice').dispatchEvent(new Event('change'));$('libStatus').textContent='Hopes and Dreams 다중 악기 채보 교체 완료';}catch(e){$('libStatus').textContent=e.message}finally{hopesImport.value=''}};
 for(const id of ['autoGuitarFX1434','guitarFXType1433','cabType143','guitarFX1433','amp16','cab143'])$(id)?.addEventListener('change',guitarStatus1434);guitarStatus1434();
 $('naturalBass1435')?.addEventListener('change',()=>updateBass1435(session?.notes));const leadCtrl1433=$('leadProtect1433');if(leadCtrl1433)leadCtrl1433.onchange=()=>{if(session?.notes)setBalance184(session.notes)};const sampleStatus143=$('sampleStatus143');if(sampleStatus143){const sync=()=>{if(sampleStatus143.getClientRects().length){let count=0;for(const k of decodedSamples.keys())if(k.startsWith('record143:'))count++;const msg='RECORDED '+count+' / 84 · FETCH '+recordedPending143.size+' · FAILED '+recordedFail143.size;if(sampleStatus143.textContent!==msg)sampleStatus143.textContent=msg;}};(window.fonicaUIPoll||setInterval)(()=>{if(!document.hidden)sync()},1200,sampleStatus143);$('sampleRetry143').onclick=()=>{recordedFail143.clear();sync()};}
 const stringTest1420=$('stringTest1420');if(stringTest1420)stringTest1420.onclick=async()=>{try{init();stopAll();const epoch=playEpoch84;await ac.resume();if(epoch!==playEpoch84)return;const p=+$('stringTestProgram1420').value,bass=p>=32,root=bass?40:52;const selected=$('stringTechnique1421')?.value||'AUTO',normal=[[0,.16,.78,0],[2,.18,.52,.16],[0,.17,.38,.34],[0,.05,.19,.59],[5,.12,.86,.69],[5,.085,.36,.85],[7,.13,.90,1],[12,.55,.75,1.22]],phrases={HAMMER:[[0,.16,.82,0,'DOWN'],[2,.38,.55,.16,'HAMMER']],PULL:[[5,.16,.82,0,'DOWN'],[2,.38,.55,.16,'PULL']],SLIDE:[[0,.18,.82,0,'DOWN'],[5,.55,.56,.18,'SLIDE']],SWEEP:[[0,.5,.70,0,'SWEEP'],[4,.5,.68,.032,'SWEEP'],[7,.5,.66,.064,'SWEEP'],[12,.5,.63,.096,'SWEEP']],FUNK:Array.from({length:8},(_,i)=>[i%4===0?4:0,.065,i%2?.44:.8,i*.12,i%2?'DEAD':'FUNK']),TREMOLO:[[0,.85,.78,0,'TREMOLO']],TAP:[[0,.18,.8,0,'DOWN'],[7,.22,.67,.18,'TAP'],[12,.36,.62,.40,'TAP']]};const phrase=selected==='AUTO'?normal:phrases[selected]||[[0,.28,.78,0,'DOWN'],[0,.68,.78,.42,selected]];const notes=phrase.map(([step,d,vel,time,tech])=>({ch:0,n:root+step,d,v:.12*vel,rawV:.16*vel,program:p,time,pan:0,expressionData:{rawV:.16*vel,stringTechnique1421:tech}}));setNowPlaying({file:'INTERNAL / STRING MODEL',title:'Guitar & Bass Articulation Test',composer:'Fonica / original test phrase',arranger:'Internal model',memo:'Pick, legato, ghost, accent and sustained note'});playNotes(notes,'STRING MODEL / '+(GM_NAMES[p]||p));queue21=null;}catch(e){$('status').textContent='STRING TEST ERROR: '+e.message;}};
