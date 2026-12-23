@@ -278,7 +278,7 @@ const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitone
 // Jelly Stone CH03: Jelly Stone Final additive voice and shared stereo impulse.
 var jellyFinal05=(()=>{
 let SR=48000;
-const defaults={fourth:84,third:9.5,stereo:70,detune:3,vib:10,rate:5.3,attack:9,release:95,slide:0,delay:12,cutoff:8000,glass:45,room:8,air:1,volume:60};
+const defaults={fourth:84,third:9.5,stereo:70,detune:3,vib:8,rate:5.3,attack:9,release:95,slide:0,delay:12,cutoff:8000,glass:45,room:8,air:1,volume:60};
 
 const H=[0,-39.6,-20.4,-1.5,-29.8,-49.5,-37.2,-44.7], ratio=H.map(db=>10**(db/20));
 function glassIR(k,sr){
