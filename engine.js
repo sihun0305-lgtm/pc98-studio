@@ -1488,11 +1488,7 @@ const editions05={
     "credit": "Jay Reichard"
   },
   "hopesdreams": {"path": "midi/undertale/hopesdreams.json", "file": "Undertale_Hopes-and-Dreams.mid", "credit": "Dracula9AntiChapel", "source": "https://www.vgmusic.com/music/computer/microsoft/windows/Undertale_Hopes-and-Dreams.mid", "work": "언더테일", "composer": "Toby Fox"},
-  "truehero": {
-    "remoteMidi": "https://www.vgmusic.com/new-files/BattleAgainstATrueHero.mid",
-    "file": "BattleAgainstATrueHero.mid",
-    "credit": "S_T_D"
-  },
+  "truehero": {"path": "midi/undertale/truehero.json", "file": "98_-_Battle_Against_a_True_Hero.mid", "credit": "Revle", "source": "https://www.vgmusic.com/music/computer/microsoft/windows/98_-_Battle_Against_a_True_Hero.mid", "work": "언더테일", "composer": "Toby Fox"},
   "th14_13": {
     "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/14%20-%20Double%20Dealing%20Character/13.%20Kobito%20of%20the%20Shining%20Needle%20~%20Little%20Princess%20(Hisaraito).mid",
     "file": "13. Kobito of the Shining Needle ~ Little Princess (Hisaraito).mid",
