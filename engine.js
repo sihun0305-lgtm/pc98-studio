@@ -574,14 +574,16 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
  const tail46=!window.fonicaMobileClean&&!active46&&(specState29.some(a=>a.some(v=>v>.003))||specPeak29.some(a=>a.some(v=>v>.015)));
  const mobileVisual=window.fonicaMobileClean||window.pc98Lite128||['ultra','balanced','render'].includes(window.pc98Mobile282);const ecoPressure=ecoPlaybackPressure();
  const displayFps46=Math.min(ecoPressure?5:60,Math.max(1,Number($('displayRate').value)||12));
- const specPeriod=active46||tail46?1000/Math.min(15,displayFps46):200;
+ const specPeriod=active46||tail46?1000/Math.min(10,displayFps46):200;
  if(specPeriod!==specPeriod46){specPeriod46=specPeriod;nextSpectrum46=nowT;}
- if(!window.fonicaMobileClean&&!window.pc98Mini128&&!audioUrgent14343&&nowT-lastFrameT>=1000/12-2){
+ if(!window.pc98Mini128&&!audioUrgent14343&&nowT-lastFrameT>=1000/Math.min(12,displayFps46)-2){
   if(nowT-visualGeometry14341At>=350){visualGeometry14341=rows.map(r=>{const k=rowElements1418(r).keys;const v=r.getBoundingClientRect();return {top:v.top,bottom:v.bottom,w:k.clientWidth,h:k.clientHeight}});visualGeometry14341At=nowT;}
  }
  if(!window.fonicaMobileClean&&!window.pc98Mini128&&!audioUrgent14343){
   // Preserve fractional timing across display ticks. Never catch up in bursts.
   const period=active46?1000/Math.min(20,displayFps46):200;
+  if(document.documentElement.classList.contains('audioBusy')!==!!ecoPressure)
+   document.documentElement.classList.toggle('audioBusy',!!ecoPressure);
   if(period!==meterPeriod){
    meterPeriod=period;nextMeterTime=nowT;
    document.documentElement.style.setProperty('--meter-tween',Math.min(155,Math.round(period))+'ms');
@@ -598,7 +600,7 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
    drawSpectrum29(fftScratchL,fftScratchR,nowT);
   }}
  }
- if(audioUrgent14343||nowT-lastFrameT<1000/12-2)return;const idle1421=!mode&&!voices.length;if(idle1421&&nowT-idlePaint1421<500)return;if(idle1421)idlePaint1421=nowT;if(document.hidden||nowT-lastFrameT<1000/(!mode&&!voices.length?4:Math.min(mobileVisual?8:12,displayFps46))-2)return;fpsVal+=(1000/Math.max(1,nowT-lastFrameT)-fpsVal)*.08;lastFrameT=nowT;let now=ac?.currentTime||0;let count=0;const uiState=mode+':'+paused,paintChannels=!window.fonicaMobileClean||!mode||paused||uiState!==mobileChannelState||nowT-mobileChannelUIAt>=1000;if(paintChannels){mobileChannelUIAt=nowT;mobileChannelState=uiState;}rows.forEach((r,i)=>{const lane=live[i],current=currentNotes46[i];
+ if(audioUrgent14343||nowT-lastFrameT<1000/10-2)return;const idle1421=!mode&&!voices.length;if(idle1421&&nowT-idlePaint1421<500)return;if(idle1421)idlePaint1421=nowT;if(document.hidden||nowT-lastFrameT<1000/(!mode&&!voices.length?4:Math.min(mobileVisual?8:12,displayFps46))-2)return;fpsVal+=(1000/Math.max(1,nowT-lastFrameT)-fpsVal)*.08;lastFrameT=nowT;let now=ac?.currentTime||0;let count=0;const uiState=mode+':'+paused,paintChannels=!window.fonicaMobileClean||!mode||paused||uiState!==mobileChannelState||nowT-mobileChannelUIAt>=1000;if(paintChannels){mobileChannelUIAt=nowT;mobileChannelState=uiState;}rows.forEach((r,i)=>{const lane=live[i],current=currentNotes46[i];
  current.length=0;
  let w=0;
  for(const note of lane)if(note.end>now){
@@ -1020,9 +1022,9 @@ function ultra282(notes,label,offset){mobileSetup282(notes,label,offset);const t
    const now=ac.currentTime;if(lastTick===now)return;const gap=lastTick<0?0:now-lastTick;lastTick=now;
    if(i<ordered.length&&origin+ordered[i].time<now+.018){origin+=now+.18-(origin+ordered[i].time);started=origin;lateCount++;late20++;window.pc98AudioPriority14342=performance.now()+180;}
    fade94Sync();
-   const headroom=i<ordered.length?origin+ordered[i].time-now:3,urgent=headroom<.35;
+   const headroom=i<ordered.length?origin+ordered[i].time-now:3,urgent=headroom<.6;
    if(urgent)window.pc98AudioPriority14342=performance.now()+100;
-   const deadline=performance.now()+(urgent?14:8),until=now+(document.hidden?3.5:gap>.15?1.55:1.25);
+   const deadline=performance.now()+(urgent?13:6),until=now+(document.hidden?3.5:gap>.15?2.35:2.1);
    try{
     while(i<ordered.length&&origin+ordered[i].time<=until){
      const n=ordered[i],at=origin+n.time;
@@ -1088,7 +1090,7 @@ const firstPendingTime=i<notes.length?start+notes[i].time:Infinity;
  started=start;
  fonicaRecover83At=performance.now();
  window.pc98AudioPriority14342=fonicaRecover83At+150;
-}fade94Sync();let t=ac.currentTime-start;try{const headroom14342=i<notes.length?start+notes[i].time-ac.currentTime:3;const pcForeground=!window.fonicaMobileClean&&!window.pc98Lite128&&!document.hidden;const urgent14342=headroom14342<(pcForeground?.35:.65);if(urgent14342)window.pc98AudioPriority14342=performance.now()+70;const pumpStart=performance.now(),deadline=pumpStart+(window.fonicaMobileClean?(urgent14342?14:8):urgent14342?22:document.hidden?16:10),lookahead=document.hidden?($('haspBg58')?.checked?3.8:2):window.fonicaMobileClean?(gap83>.15?1.45:1.15):pcForeground?(gap83>.10?1.6:1.25):window.pc98Lite128?1.9:1.7;let processed=0;while(i<notes.length&&notes[i].time<=t+lookahead){if(window.fonicaMobileClean&&start+notes[i].time<ac.currentTime+.008){window.pc98AudioPriority14342=performance.now()+150;break;}if(!catchingUp&&!window.fonicaMobileClean&&processed&&start+notes[i].time<ac.currentTime-.035)break;const n=notes[i++];processed++;eventIndex=i;const lateness=ac.currentTime-(start+n.time);if(lateness>.015){late20++;maxLate20=Math.max(maxLate20,lateness);}try{
+}fade94Sync();let t=ac.currentTime-start;try{const headroom14342=i<notes.length?start+notes[i].time-ac.currentTime:3;const pcForeground=!window.fonicaMobileClean&&!window.pc98Lite128&&!document.hidden;const urgent14342=headroom14342<(pcForeground?.65:.75);if(urgent14342)window.pc98AudioPriority14342=performance.now()+70;const pumpStart=performance.now(),deadline=pumpStart+(window.fonicaMobileClean?(urgent14342?14:8):urgent14342?15:document.hidden?16:6),lookahead=document.hidden?($('haspBg58')?.checked?3.8:2):window.fonicaMobileClean?(gap83>.15?1.45:1.15):pcForeground?(gap83>.10?2.5:2.1):2.1;let processed=0;while(i<notes.length&&notes[i].time<=t+lookahead){if(window.fonicaMobileClean&&start+notes[i].time<ac.currentTime+.008){window.pc98AudioPriority14342=performance.now()+150;break;}if(!catchingUp&&!window.fonicaMobileClean&&processed&&start+notes[i].time<ac.currentTime-.035)break;const n=notes[i++];processed++;eventIndex=i;const lateness=ac.currentTime-(start+n.time);if(lateness>.015){late20++;maxLate20=Math.max(maxLate20,lateness);}try{
  const missed=catchingUp?Math.max(0,lateness):0;
  if(missed>0&&(missed>=n.d-.02||(isDrum(n.ch)&&missed>.08))){dropped16++;}
  else{
