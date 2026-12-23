@@ -123,16 +123,24 @@ function queueBudget58(){
  return window.fonicaMobileClean?72:Math.min(128,Math.max(64,Math.floor(cap*.60)));
 }
 function minLead58(){
- if(away58)return haspBgEnabled87?1.65:2.1;
+ if(document.hidden)return haspBgEnabled87?1.65:2.1;
  return window.fonicaMobileClean?1.25:.9;
 }
 function horizon58(normal,limit){
- if(!away58||!$('haspBg58')?.checked)return normal;
+ if(!document.hidden||!$('haspBg58')?.checked)return normal;
  // Extend the queue in small batches instead of adding a whole bar on blur.
  reserve58=Math.min(limit,reserve58+.10);
  return Math.max(normal,reserve58);
 }
-function init(replacement){if(!ac||replacement?.createGain){ac=replacement?.createGain?replacement:new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0;
+// Ask for a modest output buffer on desktop without changing sample rate.
+function playbackContext58(recovering=false){
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!window.fonicaMobileClean){
+  try{return new Ctx({latencyHint:recovering?0.075:0.050})}catch{}
+ }
+ return new Ctx({latencyHint:'playback'});
+}
+function init(replacement){if(!ac||replacement?.createGain){ac=replacement?.createGain?replacement:playbackContext58();if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0;
 function retireAux84(end,nodes){auxAudio84.add({end,nodes});}
 function sweepAux84(force=false){const now=ac?.currentTime??0;for(const item of auxAudio84){if(force||now>=item.end){for(const node of item.nodes)try{node.disconnect()}catch{}auxAudio84.delete(item);}}}
 setInterval(()=>{if(auxAudio84.size)sweepAux84();},250);
@@ -554,7 +562,7 @@ let frame=0,lastFrameT=performance.now(),fpsVal=60;let spectrumTick2717=0,idlePa
   }
  }
  const target=Math.max(0,Math.min(1,(20*Math.log10(Math.max(1e-8,raw))+60)/60));const prev=meterLevel71[i];const next=prev+(target-prev)*(target>prev?attack:decay);meterLevel71[i]=next<.002?0:next;if(target>0&&target>=meterPeak71[i]){meterPeak71[i]=target;meterHold71[i]=t+350}else if(t>meterHold71[i])meterPeak71[i]=Math.max(next,meterPeak71[i]-dt*.72);if(mixVisible){const bar=strips[i],scale='scaleY('+meterLevel71[i].toFixed(4)+')';if(bar.style.getPropertyValue('transform')!==scale)bar.style.setProperty('transform',scale,'important');if(!bar.style.getPropertyValue('transform-origin'))bar.style.setProperty('transform-origin','center bottom','important');paint75(bar.parentElement,'--haspPeak70',(meterPeak71[i]*100).toFixed(2)+'%');}}}let visualGeometry14341At=-Infinity,visualGeometry14341=[];const visualRows1418=new WeakMap();function rowElements1418(r){let e=visualRows1418.get(r);if(!e){e={label:r.querySelector('.instrumentName'),info:r.querySelector('.info'),keys:r.querySelector('.keys'),scope:r.querySelector('.scope'),meters:r.querySelectorAll('.meter i'),note:r.querySelector('.note')};visualRows1418.set(r,e)}return e;}
-let visualFrame14341=0;function queueVisual14341(){if(window.fonicaMobileClean)return;if(document.hidden||visualFrame14341)return;const callback=()=>{visualFrame14341=0;draw()};{const active=!!(mode||voices.length||auditioning);visualFrame14341=setTimeout(callback,away58?300:active?1000/30:200);}}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(visualFrame14341){clearTimeout(visualFrame14341);}visualFrame14341=0;}else queueVisual14341();});// Independent meter and FFT clocks. Carry fractional FFT time forward
+let visualFrame14341=0;function queueVisual14341(){if(window.fonicaMobileClean)return;if(document.hidden||visualFrame14341)return;const callback=()=>{visualFrame14341=0;draw()};{const active=!!(mode||voices.length||auditioning);visualFrame14341=setTimeout(callback,away58?200:active?1000/30:200);}}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(visualFrame14341){clearTimeout(visualFrame14341);}visualFrame14341=0;}else queueVisual14341();});// Independent meter and FFT clocks. Carry fractional FFT time forward
 // after a late frame; audio scheduling still takes priority.
 let nextMeterTime=0,meterPeriod=0;
 let nextSpectrum46=0,specPeriod46=0,specVisible46=!!spec;
@@ -574,7 +582,7 @@ if(!window.fonicaMobileClean&&spec&&typeof ResizeObserver!=='undefined'){
  observer.observe(spec);
 }
 
-function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(document.hidden)return;let nowT=performance.now();if(away58||nowT<(window.pc98VisualResumeAt||0))return;const audioUrgent14343=mode==='music'&&!paused&&haspBgPump58&&ac?.state==='running'&&nowT<(window.pc98AudioPriority14342||0);
+function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(document.hidden)return;let nowT=performance.now();if(nowT<(window.pc98VisualResumeAt||0))return;const audioUrgent14343=mode==='music'&&!paused&&haspBgPump58&&ac?.state==='running'&&nowT<(window.pc98AudioPriority14342||0);
  const active46=!!((mode&&!paused)||voices.length||auditioning);
  const tail46=!window.fonicaMobileClean&&!active46&&(specState29.some(a=>a.some(v=>v>.003))||specPeak29.some(a=>a.some(v=>v>.015)));
  const mobileVisual=window.fonicaMobileClean||window.pc98Lite128||['ultra','balanced','render'].includes(window.pc98Mobile282);const ecoPressure=ecoPlaybackPressure()||!!(mode&&!paused&&voices.length>=queueBudget58());
@@ -1074,12 +1082,21 @@ function switchWindow58(away){
  if(away===away58)return;
  away58=away;reserve58=2.1;
  haspBgSync58();
- if(!away)window.pc98VisualResumeAt=performance.now()+650;
+ if(!away)window.pc98VisualResumeAt=performance.now()+180;
  if(!paused&&mode==='music'&&(!away||$('haspBg58')?.checked))recoverAudio101();
 }
 window.addEventListener('blur',()=>switchWindow58(true));
-window.addEventListener('focus',()=>switchWindow58(document.hidden));
-document.addEventListener('visibilitychange',()=>switchWindow58(document.hidden||!document.hasFocus()));
+function resumeDisplay58(){
+ if(document.hidden||window.fonicaMobileClean)return;
+ clearTimeout(visualFrame14341);visualFrame14341=0;
+ visualGeometry14341At=-Infinity;nextSpectrum46=nextMeterTime=performance.now();
+ queueVisual14341();
+}
+window.addEventListener('focus',()=>{switchWindow58(document.hidden);resumeDisplay58()});
+window.addEventListener('pageshow',resumeDisplay58);
+document.addEventListener('resume',resumeDisplay58);
+window.addEventListener('pointerdown',()=>{if(away58&&!document.hidden){switchWindow58(false);resumeDisplay58()}},true);
+document.addEventListener('visibilitychange',()=>switchWindow58(document.hidden));
 $('haspBg58')?.addEventListener('change',haspBgSync58);
 window.addEventListener('pageshow',recoverAudio101);
 document.addEventListener('pointerdown',()=>{if(!document.hidden&&ac&&ac.state!=='running')recoverAudio101()},{passive:true});
@@ -1276,6 +1293,7 @@ function midiEntryUsable14338(x){return !!x&&(typeof x.data==='string'&&x.data.t
 
 // Editions are Fonica adoption order, independent of the player's sound mode.
 const editions05={
+ "th16_07":{"remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/16%20-%20Hidden%20Star%20in%20Four%20Seasons/7.%20A%20Pair%20of%20Divine%20Beasts%20(ryoya1295).mid", "file": "7. A Pair of Divine Beasts (ryoya1295).mid", "credit": "ryoya1295", "work": "\ub3d9\ubc29\ucc9c\uacf5\uc7a5", "composer": "ZUN"},
   "th10_9": {
     "remoteMidi": "https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/5a11a0a184102aa28ea85605e20a678fe68ea42e/1%20-%20Shooter%20Games/10%20-%20Mountain%20of%20Faith/9.%20The%20Youkai%20Mountain%20~%20Mysterious%20Mountain%20(LeastLPZ).mid",
     "file": "9. The Youkai Mountain ~ Mysterious Mountain (LeastLPZ).mid",
@@ -1864,7 +1882,7 @@ $('test26').onclick=()=>{if(paused&&mode){audioErr26='먼저 RESUME 또는 STOP'
 const pause26=$('pauseResume').onclick;
 $('pauseResume').onclick=async function(ev){try{await pause26.call(this,ev);audioErr26='';}catch(e){audioErr26=String(e.message||e);if(ac&&ac.state!=='running'&&mode){paused=true;$('pauseResume').textContent='▶ RESUME';}}showAudio26();};
 let resumePending83=false;function recover26(){if(recoverAudio101Pending)return;if(ac&&mode&&!paused&&ac.state!=='running'&&ac.state!=='closed'&&!resumePending83){resumePending83=true;const ctx=ac;Promise.race([ctx.resume(),new Promise((_,reject)=>setTimeout(()=>reject(Error('resume timeout')),2000))]).then(()=>{if(ac===ctx&&mode&&!paused){haspBgSync58();haspBgPump58?.();}}).catch(()=>{}).finally(()=>{resumePending83=false;showAudio26();});}else if(ac?.state==='running'&&mode&&!paused){haspBgSync58();haspBgPump58?.();}showAudio26();}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){window.pc98VisualResumeAt=performance.now()+650;if(ac)prunePlaybackMonitor(ac.currentTime);recover26();}});window.addEventListener('pageshow',recover26);window.addEventListener('focus',()=>{if(mode&&!paused){window.pc98VisualResumeAt=Math.max(window.pc98VisualResumeAt||0,performance.now()+350);recover26();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){window.pc98VisualResumeAt=performance.now()+180;if(ac)prunePlaybackMonitor(ac.currentTime);recover26();}});window.addEventListener('pageshow',recover26);window.addEventListener('focus',()=>{if(mode&&!paused){window.pc98VisualResumeAt=Math.max(window.pc98VisualResumeAt||0,performance.now()+180);recover26();}});
 document.addEventListener('pointerup',e=>{if(ac&&mode&&!paused&&ac.state!=='running'&&!e.target.closest('#stop,#pauseResume,#play,#unlock26,#test26'))recover26();},true);
 $('vol').addEventListener('input',showAudio26);setInterval(()=>{if(!document.hidden){if(mode&&!paused){if(!window.fonicaMobileClean||ac?.state!=='running')recover26();}else showAudio26();}},1000);showAudio26();
 // Touch double-click is unreliable: the existing library PLAY button remains available.
@@ -2348,9 +2366,8 @@ const guardSamples=new Float32Array(512);
 function restoreOutput(manual=false){
  if(!session||mode!=='music'||paused||!ac||(!manual&&performance.now()-lastRepair<30000))return;
  const previous=ac,{notes,label}=session,pos=Math.max(0,Math.min(total,previous.currentTime-started));
- const Ctx=window.AudioContext||window.webkitAudioContext;
  let fresh;
- try{fresh=new Ctx({latencyHint:'playback'})}catch{if(manual)seekTo(pos);return}
+ try{fresh=playbackContext58(true)}catch{if(manual)seekTo(pos);return}
  lastRepair=performance.now();silentChecks=0;
  stopAll(true);
  if(haspBgNode58){haspBgNode58.port.onmessage=null;haspBgNode58.disconnect();haspBgNode58=null}
@@ -2412,7 +2429,7 @@ setInterval(()=>{
 },500);
 
 window.fonicaAudioUIActive=()=>!!(mode&&!paused&&ac?.state==='running');
-window.fonicaAudioUIBusy=()=>!!(away58&&mode==='music'&&!paused)||!!(mode==='music'&&!paused&&haspBgPump58&&ac?.state==='running'&&performance.now()<(window.pc98AudioPriority14342||0));
+window.fonicaAudioUIBusy=()=>!!(mode==='music'&&!paused&&haspBgPump58&&ac?.state==='running'&&performance.now()<(window.pc98AudioPriority14342||0));
 /* Fonica UI-only live monitor. Counts active note events by actual voice route, not MIDI channel name or RMS. */
 window.fonicaLiveDisplay=()=>{
  const playing=!!mode&&!paused&&ac?.state==='running',key=mode==='music'&&session?.notes?queue21:null;
