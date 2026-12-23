@@ -1411,9 +1411,24 @@ function mataraLateMix14328(notes){
  }
  return result;
 }
+// Playback-only trim for the two written guitar parts in Jelly Stone's transition.
+function jellyStoneGuitarMix(notes){
+ if(notes.originalDrumKey83!=='lib_th17_3'||!$('autoBalance184')?.checked)return notes;
+ const levelDb=new Map([[0,-2],[2,-1.25]]);
+ const quarterSecond=.25;
+ const mixed=Object.assign([],notes);
+ for(let i=0;i<notes.length;i++){
+  const note=notes[i],db=levelDb.get(note.ch);
+  if(db===undefined||note.program!==(note.ch===0?30:29)||overrides[note.ch]!=null||patchEdited[note.ch])continue;
+  if(note.time<=34||note.time>=40)continue;
+  const amount=Math.min(1,(note.time-34)/quarterSecond,(40-note.time)/quarterSecond);
+  mixed[i]={...note,v:note.v*10**(db*amount/20)};
+ }
+ return mixed;
+}
 function playLibraryNotes(notes,label){
  const first=notes.reduce((t,n)=>Math.min(t,n.time),Infinity);
- if(!Number.isFinite(first)||first<1)return playNotes(mataraLateMix14328(notes),label);
+ if(!Number.isFinite(first)||first<1)return playNotes(jellyStoneGuitarMix(mataraLateMix14328(notes)),label);
  const shift=first-0.08;
  // Preserve array metadata and shift each shared controller lane once, including
  // pre-roll events. Seeking and looping reuse this same playback timeline.
@@ -1425,7 +1440,7 @@ function playLibraryNotes(notes,label){
   if(!lanes.has(ex.lane))lanes.set(ex.lane,ex.lane.map(e=>({...e,time:e.time-shift})));
   copy.expressionData={...ex,time:ex.time-shift,lane:lanes.get(ex.lane)};
  }
- return playNotes(mataraLateMix14328(shifted),label);
+ return playNotes(jellyStoneGuitarMix(mataraLateMix14328(shifted)),label);
 }
 async function playLibrary(k){const epoch=playEpoch84;const original=!!window.pc98OriginalDark;window.pc98OriginalDark=false;await window.pc98DarkReady;await window.fonicaSFReady;if(epoch!==playEpoch84)return;const explicit=window.pc98ExplicitMidi14384;window.pc98ExplicitMidi14384=null;let x=explicit?.key===k&&midiEntryUsable14338(explicit.entry)?{...libraryData[k],...explicit.entry}:availableEntry1412(k,original);if(!x&&skipFailedNavigation14338('lib_'+k))return;if(!x&&(k==='th07_04'||k==='th19_1s')){missingBeep99('lib_'+k,true);$('status').textContent='개인 채보 비교 패널에서 MIDI를 등록하세요';return}if(!x){missingBeep99('lib_'+k,true);$('libChoice').value=k;$('libStatus').textContent='MIDI 파일과 채보 제작자를 등록하세요';$('touhouLibrary').open=true;$('touhouLibrary').scrollIntoView();$('status').textContent='미등록 곡';return}const sourceIdentity=midiIdentity14384(x);let a,parsed;try{x=await loadSong85(x);if(epoch!==playEpoch84)return;a=b64ToBytes(x.data);libraryValidate(a);const romanticFall=k==='th10_2'||k==='private143_bunhitok';parsed=parsedEditions05.get(x)||midi(a,romanticFall,romanticFall);if(x.fusionUnverified){const probe=parsed;if(!probe.some(n=>isDrum(n.ch))||new Set(probe.filter(n=>!isDrum(n.ch)).map(n=>n.ch)).size<3)throw Error('다중 악기 및 드럼 채보 검증 실패');if(probe.reduce((m,n)=>Math.max(m,n.time+n.d),0)<45)throw Error('45초 미만 채보: 전체 곡 여부 확인 필요');libraryData[k]={...x,fusionUnverified:false};librarySave();}if(!parsed.length)throw Error('재생 가능한 MIDI 노트 없음');}catch(err){if(epoch===playEpoch84&&sourceIdentity){failedMidiSources14384.set(k,sourceIdentity);err.fonicaSourceFailed=true;}throw err;}const canonical144=({private143_bun:'th10_4',private143_bunhitok:'th10_2',private143_bunfall:'fall',private143_palto13:'th13_8',private143_palto16:'th16_15',private143_palto19:'th19_1s',private143_paltoTohno:'th07_04'})[k]||k;let notes=privateVoices138(parsed,canonical144,x.credit);if(notes.length&&(x.credit==='KR.Palto47'||x.credit==='ステンBUN'||k.startsWith('private143_'))){let start=Infinity;for(const n of notes)start=Math.min(start,n.time);if(start>0&&Number.isFinite(start)){for(const n of notes)n.time-=start;}}k=canonical144;showEdition05(k,x);if(k==='th07_04'){const hints=notes.moduleHints27;notes=notes.filter(n=>n.time<270).map(n=>({...n,d:Math.min(n.d,270-n.time)}));notes.moduleHints27=hints;}setNowPlaying({trackKey:'lib_'+k,file:x.file,title:displayTitle14384(k,libraryTitles[k]),composer:x.composer||(k==='megalovania'||k==='deathglamour'?'Toby Fox':k.startsWith('demo_')?'Fredrik Johansson':k.startsWith('hasp_')?'HASP Originals':'ZUN / 上海アリス幻樂団'),arranger:x.credit,memo:'MIDI library / key mode selectable'});if(notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)&&$('engine').value!=='fm'){ $('status').textContent='SCC TAIKO PCM LOADING';await loadTaiko59();if(epoch!==playEpoch84)return;}notes.originalDrumKey83='lib_'+k;playLibraryNotes(x.credit==='KR.Palto47'||x.credit==='ステンBUN'?notes:keyNotes182(notes,'lib_'+k,{...x,factoryMatch14336:!!bundledLibrary[k]&&x.file===bundledLibrary[k].file&&x.credit===bundledLibrary[k].credit&&(!!x.remoteMidi||!!x.path||libraryData[k]===bundledLibrary[k])}),'재생 중 / '+(libraryTitles[k]||(k==='th07_04'?'토노 환상 이야기':'동방수왕원 Th19_1S')));}
 $('demoChoice').addEventListener('change',()=>{$('keyOffset182').value='0';$('keyStatus182').textContent='Key applied at next playback';});
