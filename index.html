@@ -2192,3 +2192,29 @@ window.addEventListener('load',()=>{const log=document.getElementById('fonicaRel
 <script>if(!window.fonicaMobileClean){
 window.addEventListener('load',()=>{const log=document.getElementById('fonicaReleaseLog14339');if(log){const line=document.createElement('div');line.textContent='AUDIO — 동방 원곡 성향별 Gator / Loop / SD-90 / GA3 / GA4 / Acoustic Rock 근사 PCM 키트 / 모바일 사전 캐시';log.append(line)}},{once:true})
 }</script>
+<style>
+#fmdspDock14379 #selector14390Bar #selectorPlay{flex:0 0 38px;display:grid;place-items:center;padding:0;height:100%;cursor:pointer;color:#c6c6ff!important}
+#selectorPlay svg{width:14px;height:14px;fill:currentColor}
+#selectorPlay:is(:hover,:focus-visible){outline:1px solid #aaaaff;outline-offset:-2px}
+</style><script>
+if(!window.fonicaMobileClean)window.addEventListener('load',()=>{
+ const row=document.getElementById('betaSeekRow'),pause=document.getElementById('pauseResume'),play=document.getElementById('play');
+ if(!row||!pause||!play)return;
+ const btn=document.createElement('button');
+ btn.id='selectorPlay';btn.type='button';
+ btn.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg>';
+ const resume=()=>pause.textContent.includes('RESUME');
+ function sync(){
+  const active=!!window.fonicaAudioUIActive?.(),label=active?'일시정지':resume()?'이어 재생':'재생';
+  if(btn.getAttribute('aria-label')===label)return;
+  btn.setAttribute('aria-label',label);btn.title=label+' (Space)';
+  btn.querySelector('path').setAttribute('d',active?'M3 2h4v12H3z M9 2h4v12H9z':'M3 1v14l12-7z');
+ }
+ btn.onclick=()=>{(resume()||window.fonicaAudioUIActive?.()?pause:play).click();sync()};
+ row.after(btn);
+ const observer=new MutationObserver(sync);
+ for(const node of [pause,document.getElementById('status')])if(node)observer.observe(node,{childList:true,subtree:true,characterData:true});
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('focus',sync);sync();
+},{once:true});
+</script>
