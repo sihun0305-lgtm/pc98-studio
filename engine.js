@@ -293,7 +293,7 @@ const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitone
 // Jelly Stone CH03: Jelly Stone Final additive voice and shared stereo impulse.
 var jellyFinal05=(()=>{
 let SR=48000;
-const defaults={fourth:90,third:16,stereo:0,detune:0,vib:22,rate:4.5,attack:4,release:60,slide:0,delay:0,cutoff:5000,glass:0,room:0,air:0,volume:60};
+const defaults={fourth:85.7142857,third:14.2857143,stereo:0,detune:0,vib:5,rate:4.5,attack:4,release:60,slide:0,delay:0,cutoff:5000,glass:0,room:0,air:0,volume:60};
 
 const H=[0,-39.6,-20.4,-1.5,-29.8,-49.5,-37.2,-44.7], ratio=H.map(db=>10**(db/20));
 function glassIR(k,sr){
@@ -306,12 +306,13 @@ function glassIR(k,sr){
 function reflections(p){return [[.014,.56],[.021,-.45],[.029,.39],[.037,.33],[.046,-.29],[.058,.23],[.071,-.19],[.086,.15],[.103,.11],[.125,-.08],[.148,.05]].map(([t,v])=>[t,v*p.room/100]);}
 function dry(events,p,offset=0){
  // Uploaded Spooky Lead Synth: four sine partials, immediate global vibrato,
+ // User revision: partials .7/.01/.1/.6 and 5-cent vibrato.
  // 7.5 kHz -> 5 kHz low-pass (Q .7), 4 ms attack and 60 ms linear release.
  const length=Math.ceil(SR*(Math.max(...events.map(x=>x[0]+x[2]))+.15)),channels=[new Float32Array(length),new Float32Array(length)];
  const tau=2*Math.PI,attack=p.attack/1000,rel=p.release/1000;
  for(const [time,n,d,vel] of events){
   const f=440*2**((n-69)/12),start=Math.round((time+.05)*SR),count=Math.ceil((d+rel)*SR);
-  const amps=[.5,.01,.08,.45].map((v,k)=>f*(k+1)<SR*.46?v:0);
+  const amps=[.7,.01,.1,.6].map((v,k)=>f*(k+1)<SR*.46?v:0);
   const envelope=t=>t<attack?t/attack:Math.pow(5/6,Math.min(1,(t-attack)/.3));
   let phase=0,x1=0,x2=0,y1=0,y2=0;
   for(let j=0;j<count;j++){
