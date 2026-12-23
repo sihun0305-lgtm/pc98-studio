@@ -293,7 +293,7 @@ const jellySpookyProfile143=Object.freeze({name:'Spooky Lead',pitchDepthSemitone
 // Jelly Stone CH03: Jelly Stone Final additive voice and shared stereo impulse.
 var jellyFinal05=(()=>{
 let SR=48000;
-const defaults={fourth:84,third:9.5,stereo:70,detune:3,vib:10,rate:5.3,attack:9,release:95,slide:-18,delay:12,cutoff:8000,glass:45,room:8,air:1,volume:60};
+const defaults={fourth:90,third:16,stereo:0,detune:0,vib:22,rate:4.5,attack:4,release:60,slide:0,delay:0,cutoff:5000,glass:0,room:0,air:0,volume:60};
 
 const H=[0,-39.6,-20.4,-1.5,-29.8,-49.5,-37.2,-44.7], ratio=H.map(db=>10**(db/20));
 function glassIR(k,sr){
@@ -305,25 +305,24 @@ function glassIR(k,sr){
 }
 function reflections(p){return [[.014,.56],[.021,-.45],[.029,.39],[.037,.33],[.046,-.29],[.058,.23],[.071,-.19],[.086,.15],[.103,.11],[.125,-.08],[.148,.05]].map(([t,v])=>[t,v*p.room/100]);}
 function dry(events,p,offset=0){
+ // Uploaded Spooky Lead Synth: four sine partials, immediate global vibrato,
+ // 7.5 kHz -> 5 kHz low-pass (Q .7), 4 ms attack and 60 ms linear release.
  const length=Math.ceil(SR*(Math.max(...events.map(x=>x[0]+x[2]))+.15)),channels=[new Float32Array(length),new Float32Array(length)];
- const amps=ratio.slice();amps[3]=p.fourth/100;amps[2]=p.third/100;
- const width=p.stereo/100*.75, tau=Math.PI*2,attack=p.attack/1000,rel=p.release/1000;
+ const tau=2*Math.PI,attack=p.attack/1000,rel=p.release/1000;
  for(const [time,n,d,vel] of events){
   const f=440*2**((n-69)/12),start=Math.round((time+.05)*SR),count=Math.ceil((d+rel)*SR);
-  const amp=amps.map((a,k)=>f*(k+1)>SR*.46?0:a/Math.sqrt(1+(f*(k+1)/p.cutoff)**4));
-  const env=t=>Math.min(1,t/attack)*(1-.18*Math.min(1,Math.max(0,t-attack)/.09));
-  let phase=0;
+  const amps=[.5,.01,.08,.45].map((v,k)=>f*(k+1)<SR*.46?v:0);
+  const envelope=t=>t<attack?t/attack:Math.pow(5/6,Math.min(1,(t-attack)/.3));
+  let phase=0,x1=0,x2=0,y1=0,y2=0;
   for(let j=0;j<count;j++){
-   const t=j/SR, angle=tau*p.rate*t;
-   const cents=p.slide*Math.max(0,1-t/.05)+p.vib*Math.min(1,t/.42)*Math.sin(angle)+p.detune*Math.sin(3.4*t+(time+offset)*2.1);
-   const spread=width*(1+.17*Math.sin(4.2*(time+offset+t)));
-   let mid=0,side=0;
-   const sn=Math.sin(phase),cs=Math.cos(phase);let sh=sn,ch=cs;for(let h=0;h<8;h++){mid+=amp[h]*sh;side+=amp[h]*ch;const next=sh*cs+ch*sn;ch=ch*cs-sh*sn;sh=next;}
-   const level=.29*vel*(t<=d?env(t):env(d)*Math.exp(-8*(t-d)/rel));
-   mid*=level*Math.cos(spread);side*=level*Math.sin(spread);
-   const i=start+j;
-   channels[0][i]+=mid+side;channels[1][i]+=mid-side;
-   phase+=tau*f*2**(cents/1200)/SR;
+   const t=j/SR,hz=Math.min(SR*.46,p.cutoff*Math.pow(1.5,1-Math.min(1,t/.1)));
+   const w=tau*hz/SR,c=Math.cos(w),alpha=Math.sin(w)/(2*.7),a0=1+alpha,b0=(1-c)/2/a0,b1=(1-c)/a0,b2=b0,a1=-2*c/a0,a2=(1-alpha)/a0;
+   let x=0;for(let h=0;h<4;h++)x+=amps[h]*Math.sin((h+1)*phase);
+   const y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;
+   const env=t<=d?envelope(t):envelope(d)*Math.max(0,1-(t-d)/rel);
+   const value=y*.6*vel*env,i=start+j;channels[0][i]+=value;channels[1][i]+=value;
+   const cents=p.vib*Math.sin(tau*p.rate*(time+offset+t));
+   phase+=tau*f*Math.pow(2,cents/1200)/SR;
   }
  }
  return channels;
@@ -1046,7 +1045,7 @@ function mobileSample282(n){const ch=n.ch,p=overrides[ch]??n.program??0,dr=isDru
 function mobileSetup282(notes,label,offset){setBalance184(notes);refresh23(notes);session={notes,label};applyModule27(notes);guitarStatus1434();total=notes.reduce((m,n)=>Math.max(m,n.time+n.d),0);mode='music';paused=false;started=ac.currentTime+.25-offset;eventIndex=0;late20=0;maxLate20=0;dropped16=0;reduced21=0;$('pauseResume').textContent='Ⅱ PAUSE';$('status').textContent=label;}
 function mobileFinish282(notes,label){const ended=queue21;stopAll();if(looping){window.haspLoop70=(window.haspLoop70||0)+1;playNotes(notes,label)}else advance21(ended);}
 function ultra282(notes,label,offset){mobileSetup282(notes,label,offset);const token=++mobileToken282;let i=notes.findIndex(n=>n.time>=offset);if(i<0)i=notes.length;let pending=[],active=[],cap=12,lateCount=0,lastAdjust=performance.now();const plus=window.pc98Mobile282==='balanced'||window.pc98Mobile282==='render';let cleanWindows=0;const maxCap=plus?24:16;const warmEnd=performance.now()+12;for(let k=i;k<notes.length&&notes[k].time<offset+1&&performance.now()<warmEnd;k++){const n=notes[k];if(jellyFinalActive05(n.ch,overrides[n.ch]??n.program))continue;try{mobileSample282(n)}catch(e){}}started=ac.currentTime+.65-offset;let origin=started,lastPump83=ac.currentTime;
- function add(n,t){if(!audible(n.ch))return;active=active.filter(x=>x.end>t);const priority=mobilePriority282(n);if(active.length>=cap){let victim=active.reduce((a,b)=>a.priority<=b.priority?a:b);if(victim.priority>=priority){dropped16++;return;}try{victim.g.gain.cancelScheduledValues(t);victim.g.gain.setTargetAtTime(.0001,t,.003);victim.o.stop(t+.012);}catch(e){}active=active.filter(x=>x!==victim);dropped16++;}const spooky=jellyFinalActive05(n.ch,overrides[n.ch]??n.program),bus=spooky?jellyFinal05.route(buses[n.ch]):buses[n.ch];const jd=isDrum(n.ch)&&session?.notes?.originalDrumKey83==='lib_th17_3'&&$('drumEngine14').value==='auto'&&!reference26()&&!$('sfEnable16').checked?jellyDrum05[n.n]:null;const x=spooky?{b:jellyFinal05.sample(n.n,n.d,n.expressionData?.time??n.time),rate:1,ls:0,le:0,d:Math.max(.03,n.d),r:.095,amp:n.v*1.4*1.45,p:87,routeFonica:'SYNTH'}:mobileSample282(n),o=ac.createBufferSource(),g=ac.createGain();if(jd){x.amp*=jd[0];x.d=Math.min(x.d,jd[1]);x.r=Math.min(x.r,x.d*.2);}o.buffer=x.b;o.playbackRate.value=x.rate;if(x.le>x.ls){o.loop=true;o.loopStart=x.ls;o.loopEnd=x.le;}let end=t+x.d+x.r;if(spooky){end=t+x.b.duration;g.gain.value=x.amp;}else{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(x.amp,t+Math.min(x.a,x.d/2));if(x.sus!==undefined){g.gain.linearRampToValueAtTime(x.amp*x.sus,t+Math.min(x.d,x.a+x.dec));g.gain.setValueAtTime(x.amp*x.sus,t+x.d);}else g.gain.setValueAtTime(x.amp,t+x.d);g.gain.linearRampToValueAtTime(0,end);}const pan=(spooky||jd)&&ac.createStereoPanner?ac.createStereoPanner():null;o.connect(g);if(pan){pan.pan.value=Math.max(-1,Math.min(1,jd?.[2]??n.pan??0));g.connect(pan).connect(bus);}else g.connect(bus);voices.push(o);o.onended=()=>{forget21(o);try{o.disconnect();g.disconnect();pan?.disconnect()}catch(e){}};o.start(t);o.stop(end);active.push({o,g,end,priority});track(n.ch,n.n,t,t+x.d,n.v,x.p,x.routeFonica);}
+ function add(n,t){if(!audible(n.ch))return;active=active.filter(x=>x.end>t);const priority=mobilePriority282(n);if(active.length>=cap){let victim=active.reduce((a,b)=>a.priority<=b.priority?a:b);if(victim.priority>=priority){dropped16++;return;}try{victim.g.gain.cancelScheduledValues(t);victim.g.gain.setTargetAtTime(.0001,t,.003);victim.o.stop(t+.012);}catch(e){}active=active.filter(x=>x!==victim);dropped16++;}const spooky=jellyFinalActive05(n.ch,overrides[n.ch]??n.program),bus=spooky?jellyFinal05.route(buses[n.ch]):buses[n.ch];const jd=isDrum(n.ch)&&session?.notes?.originalDrumKey83==='lib_th17_3'&&$('drumEngine14').value==='auto'&&!reference26()&&!$('sfEnable16').checked?jellyDrum05[n.n]:null;const x=spooky?{b:jellyFinal05.sample(n.n,n.d,n.expressionData?.time??n.time),rate:1,ls:0,le:0,d:Math.max(.03,n.d),r:.060,amp:n.v*1.4*1.45,p:87,routeFonica:'SYNTH'}:mobileSample282(n),o=ac.createBufferSource(),g=ac.createGain();if(jd){x.amp*=jd[0];x.d=Math.min(x.d,jd[1]);x.r=Math.min(x.r,x.d*.2);}o.buffer=x.b;o.playbackRate.value=x.rate;if(x.le>x.ls){o.loop=true;o.loopStart=x.ls;o.loopEnd=x.le;}let end=t+x.d+x.r;if(spooky){end=t+x.b.duration;g.gain.value=x.amp;}else{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(x.amp,t+Math.min(x.a,x.d/2));if(x.sus!==undefined){g.gain.linearRampToValueAtTime(x.amp*x.sus,t+Math.min(x.d,x.a+x.dec));g.gain.setValueAtTime(x.amp*x.sus,t+x.d);}else g.gain.setValueAtTime(x.amp,t+x.d);g.gain.linearRampToValueAtTime(0,end);}const pan=(spooky||jd)&&ac.createStereoPanner?ac.createStereoPanner():null;o.connect(g);if(pan){pan.pan.value=Math.max(-1,Math.min(1,jd?.[2]??n.pan??0));g.connect(pan).connect(bus);}else g.connect(bus);voices.push(o);o.onended=()=>{forget21(o);try{o.disconnect();g.disconnect();pan?.disconnect()}catch(e){}};o.start(t);o.stop(end);active.push({o,g,end,priority});track(n.ch,n.n,t,t+x.d,n.v,x.p,x.routeFonica);}
  // Mobile AUTO/ULTRA: retain the existing PCM voice/envelope path, but never replay a late queue in a burst.
  if(window.fonicaMobileClean){
   const ordered=notes.slice().sort((a,b)=>a.time-b.time||mobilePriority282(b)-mobilePriority282(a));
