@@ -1747,6 +1747,7 @@ function showEdition05(k=editionKey05(),actual){
  $('editionLink05').href=next.remoteMidi;
 }
 function setupEdition05(){
+ return; // Remove the edition selection/status strip; keep existing MIDI playback logic.
  const bar=document.createElement('div');bar.id='editionBar05';bar.hidden=true;
  bar.style.cssText='margin:5px 0;padding:6px;background:#111523;color:#bdd4fa;font:12px system-ui;overflow-wrap:anywhere';
  bar.innerHTML='<label>악보 <select id="editionSelect05"><option value="new">최신판</option><option value="old">이전판</option></select></label> <span id="editionState05" aria-live="polite"></span> · <a id="editionLink05" target="_blank" rel="noopener noreferrer" style="color:#91ccff">최신 MIDI ↗</a>';
