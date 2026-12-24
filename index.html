@@ -1763,3 +1763,77 @@ html body.haspStudio47 #workspace #rightPane.meter17 :is(#codeBlock,#specBlock>.
 html body.haspStudio47 #workspace #rightPane.meter17 :is(#spec,#rms17){display:block!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;position:static!important;background:#000!important;image-rendering:auto!important;margin:0!important;filter:none!important;border:0!important;padding:0!important}
 html body.haspStudio47 #workspace #channels .channel .meter b{background:#413aff!important}
 </style>
+
+
+<style id="fmdspReference24">
+@media (min-width:850px){
+body.haspStudio47:not(.fonicaMobileClean) #workspace{gap:3px!important;background:#000!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane,
+body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane{border-radius:0!important;border:0!important;background:#000!important;box-shadow:none!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane{gap:2px!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdsp15Title{border-bottom:2px solid #5c65c6!important;padding:0 4px 3px!important;min-height:37px!important;background:#000!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdsp15Title b{font-family:var(--ui13),monospace!important;font-weight:900!important;font-size:clamp(27px,3.5vw,46px)!important;color:#8188ff!important;letter-spacing:-2px!important;text-shadow:2px 1px #333a92}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdsp15Title small{font-size:clamp(8px,.85vw,12px)!important;color:#9fa9ff!important;text-transform:uppercase!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #transportView{display:none!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdspReferenceStatus24{display:grid!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdspReferenceTransport24{display:grid!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #fmdspReferenceFile24{display:grid!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane.meter17 #specBlock{border-top:2px solid #5257c5!important}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane.meter17 #mixBlock{border-top:1px solid #3b3b91!important}
+}
+#fmdspReferenceStatus24,#fmdspReferenceTransport24,#fmdspReferenceFile24{display:none;background:#000;color:#9ba2f8;font-family:var(--ui13),monospace;font-variant-numeric:tabular-nums}
+#fmdspReferenceStatus24{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px;padding:5px 3px 3px;border-bottom:1px solid #535ab1}
+#fmdspReferenceStatus24 .refDriver24{font-size:clamp(10px,1vw,15px);line-height:1.4}
+#fmdspReferenceStatus24 .refDriver24 strong{font-weight:500;font-size:clamp(15px,1.5vw,23px);color:#a7afff}
+#fmdspReferenceStatus24 .refStats24{border-left:5px solid #636cdb;padding-left:8px;display:grid;grid-template-columns:1fr auto;align-content:center;column-gap:4px;font-size:clamp(9px,1vw,15px);line-height:1.35}
+#fmdspReferenceStatus24 .refStats24 output{color:#a9b3ff;text-align:right;letter-spacing:1px}
+#fmdspReferenceTransport24{grid-template-columns:48px 1fr minmax(96px,26%);gap:5px;align-items:center;padding:3px 4px 5px;border-bottom:2px solid #6469c9}
+#fmdspReferenceTransport24 .refDial24{width:38px;height:38px;border-radius:50%;border:5px dotted #737bce;box-sizing:border-box}
+#fmdspReferenceTransport24 .refButtons24{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#fmdspReferenceTransport24 button{min-width:0;padding:2px 0;border:1px solid #484d91;border-radius:0;background:#060612;color:#b1b8ff;font:700 clamp(10px,1.2vw,16px)/1.3 var(--ui13),monospace;cursor:pointer;white-space:nowrap}
+#fmdspReferenceTransport24 button:hover,#fmdspReferenceTransport24 button:focus-visible{background:#33346e;color:#fff;outline:1px solid #a9adff}
+#fmdspReferenceTransport24 .refCounters24{display:grid;grid-template-columns:1fr auto;gap:2px;border-left:4px solid #5e64c7;padding-left:5px;font-size:clamp(9px,1vw,14px)}
+#fmdspReferenceTransport24 .refCounters24 output{color:#b1b7ff;text-align:right}
+#fmdspReferenceFile24{grid-template-columns:1fr;gap:2px;border-top:2px solid #666bcb;margin-top:3px;padding:5px 8px 7px;background:repeating-linear-gradient(0deg,#171733 0 2px,#13132a 2px 4px)}
+#fmdspReferenceFile24 .refFileHead24{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #474d9a;padding-bottom:3px;font-size:11px}
+#fmdspReferenceFile24 .refFileTitle24{font-size:clamp(13px,1.5vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fmdspReferenceFile24 .refFileMeta24{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script id="fmdspReferenceScript24">
+(function(){
+ if(window.fonicaMobileClean||!window.haspStudio47)return;
+ function install(){
+ const right=document.getElementById('rightPane'),title=document.getElementById('fmdsp15Title'),spec=document.getElementById('specBlock');
+ if(!right||!title||!spec||document.getElementById('fmdspReferenceStatus24'))return;
+ const status=document.createElement('div');status.id='fmdspReferenceStatus24';
+ status.innerHTML='<div class="refDriver24">DRIVER ▸ <strong>PMD86 / OPNA</strong><div>FONICA · WEB AUDIO / YM2608</div><div>21 CHANNEL MIDI MONITOR</div></div><div class="refStats24"><span>PASSED TIME ▸</span><output id="refTime24">00:00</output><span>CLOCK COUNT ▸</span><output id="refClock24">00000000</output><span>CPU POWER ▸</span><output id="refCpu24">---</output></div>';
+ const controls=document.createElement('div');controls.id='fmdspReferenceTransport24';
+ controls.innerHTML='<div class="refDial24" aria-hidden="true"></div><div class="refButtons24"><button type="button" data-ref24="play">▶PLAY</button><button type="button" data-ref24="stop">■STOP</button><button type="button" data-ref24="pauseResume">ⅡPAUSE</button><button type="button" data-ref24="next21">▶▶NEXT</button><button type="button" data-ref24="rewind">◀REW</button><button type="button" data-ref24="forward">FF▶</button><button type="button" data-ref24="shuffle29">SHUFFLE</button><button type="button" data-ref24="prev21">◀PREV</button></div><div class="refCounters24"><span>TIMER ▸</span><output id="refTimer24">000</output><span>LOOP ▸</span><output id="refLoop24">AUTO</output><span>VOLUME ▸</span><output id="refVolume24">100</output><span>PGM ▸</span><output id="refPgm24">---</output></div>';
+ controls.addEventListener('click',e=>{const btn=e.target.closest('button[data-ref24]');if(!btn)return;document.getElementById(btn.dataset.ref24)?.click()});
+ const file=document.createElement('div');file.id='fmdspReferenceFile24';
+ file.innerHTML='<div class="refFileHead24"><span>PLAYING... MUSIC FILE</span><span id="refFileName24">READY</span></div><div class="refFileTitle24" id="refTitle24">곡을 선택해 주세요</div><div class="refFileMeta24" id="refComposer24">COMPOSER ▸ —</div><div class="refFileMeta24" id="refArranger24">ARRANGER ▸ —</div>';
+ title.after(status);status.after(controls);right.append(file);
+ const sourceIds=['songFile','songTitle','songComposer','songArranger','cd21','cdTrack21','status','statTime','statClock','statCpu','programLine','autoNext21'];
+ let queued=false;
+ function sync(){
+ queued=false;
+ const read=id=>document.getElementById(id)?.textContent?.trim()||'';
+ const put=(id,val)=>{const el=document.getElementById(id);if(el&&el.textContent!==val)el.textContent=val};
+ put('refFileName24',read('songFile')||'READY');
+ put('refTitle24',read('songTitle')||read('work21song')||'곡을 선택해 주세요');
+ put('refComposer24','COMPOSER ▸ '+(read('songComposer')||'—'));
+ put('refArranger24','ARRANGER ▸ '+(read('songArranger')||'—'));
+ put('refTime24',read('statTime')||read('cd21')||'00:00');
+ put('refClock24',read('statClock')||'00000000');
+ put('refCpu24',read('statCpu')||'---');
+ put('refPgm24',(read('programLine')||'---').slice(0,9));
+ put('refLoop24',document.getElementById('autoNext21')?.checked?'AUTO':'OFF');
+ }
+ const observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(sync)}});
+ for(const id of sourceIds){const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,characterData:true,subtree:true})}
+ document.getElementById('autoNext21')?.addEventListener('change',sync);
+ sync();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+</script>
