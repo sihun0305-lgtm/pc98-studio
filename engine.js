@@ -2120,8 +2120,18 @@ for(const c of libGroups255){const opt=document.createElement('option');opt.valu
 const favKey284='pc98.favorites.v1';let fav284=new Set(),favOnly284=false,favSaved284=true;try{const a=JSON.parse(localStorage.getItem(favKey284)||'[]');if(Array.isArray(a))fav284=new Set(a.filter(x=>typeof x==='string'));}catch(e){favSaved284=false;}
 function favRefresh284(){const f=$('favFilter284');f.textContent=(favOnly284?'★':'☆')+' 즐겨찾기 ('+fav284.size+')';f.setAttribute('aria-pressed',String(favOnly284));f.title=favSaved284?'즐겨찾기만 표시':'브라우저 저장 제한: 현재 세션에만 유지';}
 function favToggle284(k){if(fav284.has(k))fav284.delete(k);else fav284.add(k);try{localStorage.setItem(favKey284,JSON.stringify([...fav284]));favSaved284=true;}catch(e){favSaved284=false;}const root=$('libRows255'),pos=root.scrollTop;libRender255();root.scrollTop=pos;}
-function libSync255(){if(window.fonicaMobileClean)return;const selected=$('demoChoice').value,active=queue21;for(const b of $('libRows255').querySelectorAll('button[data-key]')){b.setAttribute('aria-selected',String(b.dataset.key===selected));b.classList.toggle('playing255',b.dataset.key===active);b.querySelector('.state255').textContent=b.dataset.key===active?'▶':b.dataset.key===selected?'◆':'';}const item=libAll255.find(x=>x.value===active);$('libNow255').textContent=item?'▶ 재생곡 / '+item.ko:'재생 대기 / 외부 파일은 별도 재생';}
-function libRender255(){if(window.fonicaMobileClean)return;const q=libNorm255($('libSearch255').value),code=$('libWork255').value,items=libAll255.filter(x=>(!favOnly284||fav284.has(x.value))&&(!code||x.code===code)&&libNorm255([x.ko,x.jp,x.char,x.work,x.code].join(' ')).includes(q));const root=$('libRows255');root.replaceChildren();$('libCount255').textContent=items.length+' / '+libAll255.length+' TRACKS';for(const c of libGroups255){const group=items.filter(x=>x.code===c);if(!group.length)continue;const h=document.createElement('h4');h.textContent=((Number(c)>=92||c==='C'||c==='?')?'':'TH '+c+' / ')+group[0].work+' · '+group.length+'곡';root.append(h);for(const x of group){const b=document.createElement('button');b.type='button';b.dataset.key=x.value;b.setAttribute('role','option');const num=document.createElement('span');num.className='num255';num.textContent=String(x.index).padStart(2,'0');const label=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small'),state=document.createElement('span');title.textContent=x.ko;sub.textContent=[x.jp,x.char].filter(Boolean).join(' · ');state.className='state255';state.style.color='#6cf6ac';const entry=availableEntry1412(x.value.replace(/^lib_/,''));if(x.value.startsWith('lib_fusion_'))sub.textContent+=' · '+((entry?.data||entry?.path)?'등록 완료':entry?.remoteMidi?'외부 MIDI / 미검증':'MIDI 미등록');label.append(title,sub);b.append(num,label,state);const fresh11=newSongs11.has(x.value);if(fresh11||Object.hasOwn(editions05,x.value.replace(/^lib_/,''))){const badge=document.createElement('span');badge.textContent='[update]';badge.style.cssText='position:absolute;right:22px;top:50%;transform:translateY(-50%);color:#ff4545!important;font-size:11px;font-weight:bold;white-space:nowrap;pointer-events:none';if(fresh11){badge.textContent='[NEW!]';badge.style.setProperty('color','#45f2c1','important')}badge.title=fresh11?'BETA 1.1 신규 등록곡':'새 MIDI 악보가 추가된 곡';b.style.position='relative';b.style.paddingRight='85px';b.append(badge);}b.onclick=e=>{if(e.detail>1)return;const selected=$('demoChoice');if(selected.value!==x.value){selected.value=x.value;selected.dispatchEvent(new Event('change'));}if(selected.value===x.value)$('play').click();libSync255();};const row=document.createElement('div');row.className='favRow284';const star=document.createElement('button');star.type='button';star.className='favStar284';star.textContent=fav284.has(x.value)?'★':'☆';star.setAttribute('aria-pressed',String(fav284.has(x.value)));star.setAttribute('aria-label',x.ko+' 즐겨찾기 '+(fav284.has(x.value)?'해제':'추가'));star.onclick=()=>favToggle284(x.value);row.append(b,star);root.append(row);}}if(!items.length){const msg=document.createElement('p');msg.textContent=favOnly284?'표시할 즐겨찾기 없음 — ☆ 버튼으로 추가하세요.':'검색 결과 없음';msg.style.padding='12px';root.append(msg);}favRefresh284();libSync255();}
+const rows15=new Map();let oldSelect15,oldPlay15;
+function libSync255(){if(window.fonicaMobileClean)return;const selected=$('demoChoice').value,active=queue21;if(selected===oldSelect15&&active===oldPlay15)return;
+ for(const key of new Set([oldSelect15,oldPlay15,selected,active])){
+  const row=rows15.get(key);if(!row)continue;
+  const {b,state}=row;
+  b.setAttribute('aria-selected',String(key===selected));
+  b.classList.toggle('playing255',key===active);
+  state.textContent=key===active?'▶':key===selected?'◆':'';
+ }
+ oldSelect15=selected;oldPlay15=active;
+ const item=libAll255.find(x=>x.value===active);$('libNow255').textContent=item?'▶ 재생곡 / '+item.ko:'재생 대기 / 외부 파일은 별도 재생';}
+function libRender255(){if(window.fonicaMobileClean)return;const q=libNorm255($('libSearch255').value),code=$('libWork255').value,items=libAll255.filter(x=>(!favOnly284||fav284.has(x.value))&&(!code||x.code===code)&&libNorm255([x.ko,x.jp,x.char,x.work,x.code].join(' ')).includes(q));const root=$('libRows255');rows15.clear();oldSelect15=oldPlay15=undefined;const frag15=document.createDocumentFragment();$('libCount255').textContent=items.length+' / '+libAll255.length+' TRACKS';for(const c of libGroups255){const group=items.filter(x=>x.code===c);if(!group.length)continue;const h=document.createElement('h4');h.textContent=((Number(c)>=92||c==='C'||c==='?')?'':'TH '+c+' / ')+group[0].work+' · '+group.length+'곡';frag15.append(h);for(const x of group){const b=document.createElement('button');b.type='button';b.dataset.key=x.value;b.setAttribute('role','option');const num=document.createElement('span');num.className='num255';num.textContent=String(x.index).padStart(2,'0');const label=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small'),state=document.createElement('span');title.textContent=x.ko;sub.textContent=[x.jp,x.char].filter(Boolean).join(' · ');rows15.set(x.value,{b,state});b.setAttribute('aria-selected','false');state.className='state255';state.style.color='#6cf6ac';const entry=availableEntry1412(x.value.replace(/^lib_/,''));if(x.value.startsWith('lib_fusion_'))sub.textContent+=' · '+((entry?.data||entry?.path)?'등록 완료':entry?.remoteMidi?'외부 MIDI / 미검증':'MIDI 미등록');label.append(title,sub);b.append(num,label,state);const fresh11=newSongs11.has(x.value);if(fresh11||Object.hasOwn(editions05,x.value.replace(/^lib_/,''))){const badge=document.createElement('span');badge.textContent='[update]';badge.style.cssText='position:absolute;right:22px;top:50%;transform:translateY(-50%);color:#ff4545!important;font-size:11px;font-weight:bold;white-space:nowrap;pointer-events:none';if(fresh11){badge.textContent='[NEW!]';badge.style.setProperty('color','#45f2c1','important')}badge.title=fresh11?'BETA 1.1 신규 등록곡':'새 MIDI 악보가 추가된 곡';b.style.position='relative';b.style.paddingRight='85px';b.append(badge);}b.onclick=e=>{if(e.detail>1)return;const selected=$('demoChoice');if(selected.value!==x.value){selected.value=x.value;selected.dispatchEvent(new Event('change'));}if(selected.value===x.value)$('play').click();libSync255();};const row=document.createElement('div');row.className='favRow284';const star=document.createElement('button');star.type='button';star.className='favStar284';star.textContent=fav284.has(x.value)?'★':'☆';star.setAttribute('aria-pressed',String(fav284.has(x.value)));star.setAttribute('aria-label',x.ko+' 즐겨찾기 '+(fav284.has(x.value)?'해제':'추가'));star.onclick=()=>favToggle284(x.value);row.append(b,star);frag15.append(row);}}if(!items.length){const msg=document.createElement('p');msg.textContent=favOnly284?'표시할 즐겨찾기 없음 — ☆ 버튼으로 추가하세요.':'검색 결과 없음';msg.style.padding='12px';frag15.append(msg);}root.replaceChildren(frag15);favRefresh284();libSync255();}
 $('libSearch255').addEventListener('input',libRender255);$('libWork255').addEventListener('change',libRender255);$('favFilter284').onclick=()=>{favOnly284=!favOnly284;libRender255();};$('libClear255').onclick=()=>{$('libSearch255').value='';$('libWork255').value='';favOnly284=false;libRender255();};$('libPlay255').onclick=()=>$('play').click();$('demoChoice').addEventListener('change',libSync255);const libShow255=showWork21;showWork21=function(k){libShow255(k);libSync255();};$('stop').addEventListener('click',libSync255);for(const id of ['file','music'])$(id).addEventListener('change',()=>{queue21=null;showWork21(null);},true);
 
 
@@ -2818,7 +2828,16 @@ const places13={
  bonetrousle:['UNDERTALE','스노우딘 · 마을을 떠나는 눈길','파피루스']
 };
 // One static, seeded pixel landscape per selection, with no asset requests.
-let lastField13='';
+let lastField13='',visible15=false,painted15='',frame15=0;
+function scheduleArt15(){
+ if(frame15||!visible15||document.hidden||!lastField13||painted15===lastField13)return;
+ frame15=requestAnimationFrame(()=>{
+  frame15=0;if(!visible15||document.hidden||painted15===lastField13)return;
+  const key=lastField13,song=libAll255.find(x=>x.value===key);
+  if(!song)return;
+  paintField15($('field13'),key,key.replace(/^lib_/,''),song);painted15=key;
+ });
+}
 function field13(key){
  if(window.fonicaMobileClean||!key||lastField13===key||!$('mixBlock'))return;
  const song=libAll255.find(s=>s.value===key);if(!song)return;
@@ -2828,6 +2847,11 @@ function field13(key){
   box=document.createElement('figure');box.id='field13';
   box.innerHTML='<canvas width="384" height="96" aria-hidden="true"></canvas><figcaption><span></span><b></b><small></small></figcaption><div id="pcmInfo13" hidden><progress></progress><small></small></div>';
   $('mixBlock').after(box);
+  if(typeof IntersectionObserver==='function'){
+   const watch=new IntersectionObserver(([e])=>{visible15=e.isIntersecting;scheduleArt15()},{rootMargin:'64px'});
+   watch.observe(box);
+  }else visible15=true;
+  document.addEventListener('visibilitychange',scheduleArt15);
   const status=$('status'),progress=$('pcmInfo13');
   new MutationObserver(()=>{const v=status.textContent;progress.hidden=!/^(PCM ·|SPOOKY LEAD \/)/.test(v);if(!progress.hidden)progress.lastChild.textContent=v}).observe(status,{childList:true});
  }
@@ -2835,6 +2859,9 @@ function field13(key){
  const label=[song.work,info?.[0]].filter(Boolean).join('   /   '),desc=[who,info?.[1]?.split(' · ')[0]].filter(Boolean).join('  ·  ');
  const cap=box.querySelector('figcaption');cap.firstChild.textContent=label;cap.children[1].textContent=song.ko;cap.lastChild.textContent=desc||song.jp||'';
  box.title=[song.ko,info?.[1],who].filter(Boolean).join(' / ');
+ scheduleArt15();
+}
+function paintField15(box,key,id,song){
  const c=box.firstChild,g=c.getContext('2d',{alpha:false});
  let seed=31;for(const ch of key)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
  const rand=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n;
