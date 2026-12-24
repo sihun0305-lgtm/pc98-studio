@@ -1768,14 +1768,7 @@ html body.haspStudio47 #workspace #channels .channel .meter b{background:#413aff
 
 
 
-<style id="fmdspNoDuplicate26">
-@media(min-width:850px){
-html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane{display:flex!important;flex-direction:column!important;gap:2px!important}
-html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #specBlock{flex:0 0 auto!important}
-html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #mixBlock{flex:0 0 auto!important}
-html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #codeBlock{flex:0 0 auto!important}
-}
-</style>
+
 
 <style id="fmdspOrderRepair27">
 @media(min-width:850px){
@@ -1794,3 +1787,32 @@ html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane>#fmdspRefer
 html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane>#fmdspConsole61 .f61buttons button{pointer-events:auto!important}
 }
 </style>
+<style id="fmdspStructuralFix28">
+@media(min-width:850px){
+html body.haspStudio47:not(.fonicaMobileClean) #workspace{align-items:start!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane{display:flex!important;flex-direction:column!important;gap:2px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane #channels .channel{height:clamp(29px,3.5vh,37px)!important;min-height:0!important;max-height:37px!important;overflow:hidden!important;grid-template-rows:12px minmax(0,1fr)!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane #channels .channel .info{min-height:0!important;line-height:11px!important;font-size:9px!important;padding:0!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane #channels .channel .keys{min-height:0!important;height:100%!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #specBlock{flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #mixBlock{flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #work21{flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #spec{max-height:155px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #rms17{max-height:210px!important}
+}
+</style>
+<script id="fmdspStructuralFix28">
+(function(){
+ if(window.fonicaMobileClean)return;
+ function order(){
+  const p=document.getElementById('rightPane');
+  if(!p)return;
+  const ids=['fmdsp15Title','fmdspConsole61','transportView','specBlock','mixBlock','codeBlock','work21'];
+  const nodes=ids.map(id=>document.getElementById(id)).filter(n=>n&&n.parentElement===p);
+  if(nodes.length<5)return;
+  for(const n of nodes)p.appendChild(n);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',order,{once:true});else order();
+ window.addEventListener('load',order,{once:true});
+})();
+</script>
