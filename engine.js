@@ -3016,6 +3016,24 @@ const places13=window.fonicaMobileClean?{}:{
 "vssusie":["CHAPTER 1","카드 성 감옥","수지와 랜서","blue","hall","bars","axe"]};
 const fieldIcons={"anchor":"...xxx.../...x.x.../...xxx.../....x..../..xxxxx../....x..../x...x...x/ox..x..xo/.oxxxxo../...ooo...","apple":"....oo../...oo.../.rr.rr../rrrrrrr/rrrrrrr/rrrrrrr/.rrrrr../..r.r...","arrows":"x...x.../.x...x../..x...x./...x...x/..x...x./.x...x../x...x...","axe":"..x..rr/.oxxrrr/..oxxrr/...ox.r/..o..../.o...../o......","bass":"......xx/.....x../....x.../..ox..../.oxo..../ooox.../oxo..../oo.....","blade":".......x/......xx/.....xx./....xx../.o.xx.../..ox..../..ro..../.r..o...","bones":"xx.....xx/xxxxxxxxx/xx.....xx/........./.xx...xx./.xxxxxxx./.xx...xx.","book":"xxxx.xxxx/xoooxooox/xxxxxooox/xoooxooox/xxxxxooox/xoooxooox/xxxx.xxxx","camera":"..xxx..../xxxxxxxxx/xoooxooox/xoox.xoox/xoooxooox/xxxxxxxxx","candle":"..x../.xrx./..o../.xxx./.xxo./.xxo./.xxo./ooooo","cards":"xxxx..../xoox.xx./xrrx.oxo/xrrx.oxo/xoox.oxo/xxxx.xxx","castle":"....r..../....rr.../....x..../x.x.x.x.x/xxxoxoxxx/xoxxxxxox/xxxx.xxxx/xxx...xxx","clay":"..ooo../.ooooo./.o.o.o./.ooooo./o.ooo.o/ooooo.o/..ooooo/..ooo../.ooooo.","cross":"...x.../...x.../xxxxxxx/...x.../...x.../...x.../...x...","crown":"x...x...x/xx.xxx.xx/.xxxxxxx./.orrooro./.xxxxxxx.","crystal":"....x..../...xox../..xooxx./.xoooxxx/xooooxxx/.xoooxx./..xoox../...xx...","cup":"..x.x.../.x.x..../......../xxxxxx../xooooxxx/xoooox.x/.xxxxxx./oooooooo","eyes":"...xxxx.../.xxorroxx./xoorrrooox/.xxorroxx./...xxxx...","guards":"xx...xx/xxxxxxx/xoxxxox/.xxoxx./..xxx../.xxxxx./.x.x.x./xx.x.xx","heart":".rr..rr./rrrrrrrr/rrrrrrrr/.rrrrrr./..rrrr../...rr...","hole":"..oooooo../.o......o./o........o/.o......o./..oooooo..","lantern":".oooo./rrrrrr/rxxxxr/rxxxxr/rrrrrr/.oooo./..rr..","mallet":".xxxxxx./xxooooxx/xxooooxx/.xxxxxx./...oo.../...oo.../...oo...","notes":"..xxxxxx/..x....x/..x....x/..x..xxx/xxx..xxx/xxx.....","pendulum":"....x.../....x.../...x..../...x..../..x...../.ooo..../oxxxo.../.ooo....","pick":"..xxx.../.....xx./.....oxx/....o..x/...o...x/..o...../.o......","pipe":".....oo./.....oo./....o.../.......x/xxxxxxxx/......oo","plane":"....xx......./.....xx....../xx....xx...../.xxxxxxxxxxxx/..oooooooooo./.....xx....../....xx.......","quiz":".xxxxx./xx...xx/.....xx/...xxx./...x.../......./...x...","rock":"..xxx../.xooox./xxxxxxx/.ooooo./..ooo..","screen":"xxxxxxxxx/xooooooox/xoxxxoxox/xooooxoox/xxxxxxxxx/....x..../..xxxxx..","seals":"xxxxx/xxrxx/xrrrx/xxrxx/xrrrx/xxrxx/xxxxx/xx.xx","spears":"..x...x...x./.xxx.xxx.xxx/xxxxxoxxxxxxx/..x...x...x./..x...x...x./..x...x...x./..x...x...x.","splash":"...x...x./x......../.x..x..x./..x.x.x../...xxx.../xxxxxxxxx","throne":"x...o...x/xx.ooo.xx/xoxxxxxox/xorrrrrox/xorrrrrox/xxxrrrxxx/xooooooox/x.......x","thunder":"....xxx/...xxx./..xxx../.xxxxx./...xx../..xx.../.xx..../.x.....","torch":"...r../..rr.r/.rrrxr/rrxxxr/.rxxr./..oo../..oo../..oo..","trident":"x..x..x/x..x..x/x..x..x/.xxxxx./...x.../...x.../...x.../...x...","ufo":"...xxx.../..xooox../.xxxxxxx./xrorororx/.ooooooo.","umbrella":"....x..../..xxxxx../.xxxxxxx./xxxxxxxxx/....o..../....o..../..o.o..../...o.....","vine":"....oo../.oo.o.../..ooo.../....ooo./...o..oo/ooo...../.oo...../...o....","wings":"x.............x/xx...........xx/xxxx.......xxxx/.xxxx.....xxxx./..xxxx...xxxx../...+.+x.x+.+.../....+.....+...."};
 // One static, seeded pixel landscape per selection, with no asset requests.
+const portraits16={"레티 화이트록": 0, "신키": 1, "앨리스": 2, "루미아": 3, "치르노": 4, "홍 메이링": 5, "파츄리 널리지": 6, "이자요이 사쿠야": 7, "레밀리아 스칼렛": 8, "플랑드르 스칼렛": 9, "첸": 10, "앨리스 마가트로이드": 11, "프리즘리버 세 자매": 12, "콘파쿠 요우무": 13, "사이교우지 유유코": 14, "야쿠모 란": 15, "야쿠모 유카리": 16, "이부키 스이카": 17, "리글 나이트버그": 18, "미스티아 로렐라이": 19, "카미시라사와 케이네": 20, "하쿠레이 레이무": 21, "키리사메 마리사": 22, "레이센 우동게인 이나바": 23, "야고코로 에이린": 24, "호라이산 카구야": 25, "후지와라노 모코우": 26, "샤메이마루 아야": 27, "아키 미노리코": 28, "카기야마 히나": 29, "카와시로 니토리": 30, "코치야 사나에": 31, "야사카 카나코": 32, "모리야 스와코": 33, "히나나위 텐시": 34, "쿠로다니 야마메": 35, "미즈하시 파르시": 36, "호시구마 유기": 37, "코메이지 사토리": 38, "카엔뵤 린": 39, "레이우지 우츠호": 40, "코메이지 코이시": 41, "나즈린": 42, "타타라 코가사": 43, "쿠모이 이치린과 운잔": 44, "무라사 미나미츠": 45, "히지리 뱌쿠렌": 46, "호쥬 누에": 47, "카소다니 쿄코": 48, "미야코 요시카": 49, "곽청아": 50, "모노노베노 후토": 51, "토요사토미미노 미코": 52, "후타츠이와 마미조": 53, "키진 세이자": 54, "스쿠나 신묘마루": 55, "호리카와 라이코": 56, "세이란": 57, "링고": 58, "도레미 스위트": 59, "키신 사가메": 60, "클라운피스": 61, "순호": 62, "헤카티아 라피스라줄리": 63, "요리가미 조온과 시온": 64, "이터니티 라바": 65, "사카타 네무노": 66, "코마노 아운": 67, "테이레이다 마이와 니시다 사토노": 68, "마타라 오키나": 69, "에비스 에이카": 70, "조토구 마유미": 71, "하니야스신 케이키": 72, "쿠로코마 사키": 73, "고토쿠지 미케": 74, "야마시로 타카네": 75, "코마쿠사 산뇨": 76, "타마츠쿠리 미스마루": 77, "이즈나마루 메구무": 78, "텐큐 치마타": 79, "히메무시 모모요": 80, "스파크 맨드릴": 81, "메타톤 EX": 82, "샌즈": 83, "파피루스": 84, "아스리엘 드리무어": 85, "불사의 언다인": 86, "토리엘": 87, "머펫": 88, "메타톤": 89, "아스고어": 90, "포토샵 플라위": 91, "제빌": 92, "스팸톤 NEO": 93, "수지와 랜서": 94};
+function showPortrait16(box,id){
+ const slot=portraits16[places13[id]?.[2]];
+ let art=box.querySelector('.portrait16');
+ if(slot===undefined||window.fonicaMobileClean){art?.remove();return}
+ const sheet=Math.floor(slot/16);
+ if(!art||art.dataset.sheet!==String(sheet)){
+  art?.remove();
+  art=document.createElement('div');
+  art.className='portrait16';
+  art.dataset.sheet=String(sheet);
+  art.setAttribute('aria-hidden','true');
+  art.style.cssText='position:absolute;right:2%;bottom:-1.5%;height:100%;aspect-ratio:1;max-width:38%;pointer-events:none;clip-path:inset(1.6% 1.7% 0);background-size:400% 400%;background-repeat:no-repeat;';
+  art.style.backgroundImage='url("portraits/cast-'+sheet+'.webp")';
+  box.append(art);
+ }
+ art.style.backgroundPosition=(slot%4*100/3)+'% '+(Math.floor(slot/4)%4*100/3)+'%';
+}
 let lastField13='',visible15=false,painted15='',frame15=0;
 function scheduleArt15(){
  if(frame15||!visible15||document.hidden||!lastField13||painted15===lastField13)return;
@@ -3023,7 +3041,7 @@ function scheduleArt15(){
   frame15=0;if(!visible15||document.hidden||painted15===lastField13)return;
   const key=lastField13,song=libAll255.find(x=>x.value===key);
   if(!song)return;
-  paintField15($('field13'),key,key.replace(/^lib_/,''),song);painted15=key;
+  paintField15($('field13'),key,key.replace(/^lib_/,''),song);showPortrait16($('field13'),key.replace(/^lib_/,''));painted15=key;
  });
 }
 function field13(key){
