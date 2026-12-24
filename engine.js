@@ -549,7 +549,7 @@ function mountPanel17(){
   const ctx=el.getContext('2d'),bg=document.createElement('canvas');bg.width=864;bg.height=h;
   const g=bg.getContext('2d'),pitch=width/count,top=base-rows*5;
   segment(g,0,0,864,h,'#000');
-  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26);text(g,'L',left+6,26,paper,16);text(g,'R',left+width/2+6,26,paper,16);segment(g,left+width/2-1,42,2,160,blue)}
+  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26);text(g,'L',left+6,26,paper,16);text(g,'R',left+width/2+6,26,paper,16);segment(g,left+width/2-4,42,8,160,'#000');segment(g,left+width/2-1,42,2,160,blue)}
   else{
    text(g,'LV',68,25);
    for(const [i,s] of [[0,'FM1'],[3,'FM4'],[6,'SSG'],[9,'ADP'],[10,'RHY'],[16,'MIDI']])text(g,s,left+Math.round(i*pitch),25,blue,i===9?15:17);
@@ -630,7 +630,7 @@ function drawSpectrum29(a,b,t){
  const w=spec.width,h=spec.height,rate=ac?.sampleRate||44100,step=rate/4096;
  if(rate!==specRate29||!specBounds29){specRate29=rate;specBounds29=Array.from({length:specBands29+1},(_,i)=>Math.max(1,Math.min(2048,Math.round(20*Math.pow(Math.min(specMaxHz86,rate/2)/20,i/specBands29)/step))));}
  const dt=Math.min(.6,Math.max(.01,(t-(specLast29||t-200))/1000));specLast29=t;
- const left=14,gap=16,panel=(w-2*left-gap)/2,top=25,base=h-25,plot=base-top,cell=panel/specBands29,bw=Math.max(1,Math.floor(cell-1));
+ const left=14,gap=24,panel=(w-2*left-gap)/2,top=25,base=h-25,plot=base-top,cell=panel/specBands29,bw=Math.max(1,Math.floor(cell-1));
  const studio=!!window.haspStudio47,key=[w,h,hoot95,vfd21,studio,...['spectrum','unlit','bg','main','accent'].map(k=>rgb14362(k,''))].join(':');
  if(!specBackground14341||specBackgroundKey14341!==key){const bg=specBackground14341||document.createElement('canvas');bg.width=w;bg.height=h;const g=bg.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,w,h);g.font='bold 11px monospace';g.textBaseline='middle';g.fillStyle=hoot95?'#202039':vfd21?'#143b40':'#28335f';for(let k=0;k<=4;k++)g.fillRect(left,Math.round(top+plot*k/4),w-left*2,1);g.fillStyle=hoot95?'#343454':vfd21?'#24676c':'#42549d';g.fillRect(Math.floor(w/2),top,1,plot);
  for(let j=0;j<2;j++){const x0=left+j*(panel+gap);g.fillStyle=rgb14362('main',hoot95?'#aaaac2':vfd21?'#9eeef0':'#91a5f4');g.textAlign='left';g.fillText(j?'R / RIGHT':'L / LEFT',x0,12);g.fillStyle=hoot95?'#b7b7e8':rgb14362('accent',vfd21?'#6badb0':'#8798d2');for(const [freq,label] of [[20,'20'],[50,'50'],[100,'100'],[250,'250'],[500,'500'],[1000,'1k'],[2000,'2k'],[4000,'4k'],[8000,'8k'],[12000,'12k']]){const px=x0+panel*Math.log(freq/20)/Math.log(specMaxHz86/20);g.textAlign=freq===20?'left':freq===specMaxHz86?'right':'center';const tw=g.measureText(label).width;const start=freq===20?px:freq===specMaxHz86?px-tw:px-tw/2;const end=start+tw;const nextEnd=x0+panel-g.measureText('12k').width; if(freq===specMaxHz86||end+5<=nextEnd)g.fillText(label,px,h-9);g.fillRect(Math.round(px),base+1,1,4);}g.fillStyle=rgb14362('unlit',hoot95?'#202039':vfd21?'#102a2e':'#19213e');for(let i=0;i<specBands29;i++)for(let y=base-2;y>=top;y-=3)g.fillRect(Math.round(x0+i*cell),y,bw,2);}
