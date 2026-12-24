@@ -1378,6 +1378,13 @@ Object.assign(libraryTitles,{"th06_02":"ほおずきみたいに紅い魂 | 꽈�
 Object.assign(bundledLibrary,{"th06_02":{"credit":"ZUN (archive attribution)","file":"2. A Soul that is Red, like a Ground Cherry (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/2.%20A%20Soul%20that%20is%20Red%2C%20like%20a%20Ground%20Cherry%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_03":{"credit":"ZUN (archive attribution)","file":"3. Apparitions Stalk the Night (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/3.%20Apparitions%20Stalk%20the%20Night%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_04":{"credit":"ZUN (archive attribution)","file":"4. Lunate Elf (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/4.%20Lunate%20Elf%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_10":{"credit":"ZUN (archive attribution)","file":"10. The Maid and the Pocket Watch of Blood (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/10.%20The%20Maid%20and%20the%20Pocket%20Watch%20of%20Blood%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_12":{"credit":"ZUN (archive attribution)","file":"12. The Young Descendant of Tepes (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/12.%20The%20Young%20Descendant%20of%20Tepes%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_14":{"credit":"ZUN (archive attribution)","file":"14. The Centennial Festival for Magical Girls (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/14.%20The%20Centennial%20Festival%20for%20Magical%20Girls%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"},"th06_16":{"credit":"ZUN (archive attribution)","file":"16. An Eternity that is More Transient than Scarlet (ZUN).mid","remoteMidi":"https://raw.githubusercontent.com/AyHa1810/touhou-midi-collection/main/1%20-%20Shooter%20Games/6%20-%20The%20Embodiment%20of%20Scarlet%20Devil/16.%20An%20Eternity%20that%20is%20More%20Transient%20than%20Scarlet%20(ZUN).mid","work":"동방홍마향","composer":"ZUN"}});
 // v1.43.31: verified remote source MIDI for TH12, TH16, TH18.
 const additions11={
+"th12_12":{"title":"法界の火 | 법계의 불","entry":{"path":"data/songs/g3/th12_12.json","credit":"terebi","file":"12. Fires of Hokkai (terebi).mid","work":"동방성련선","composer":"ZUN"}},
+"th11_12":{"title":"業火マントル | 업화 맨틀","entry":{"path":"data/songs/g3/th11_12.json","credit":"hisaraito","file":"12. Hellfire Mantle (hisaraito).mid","work":"동방지령전","composer":"ZUN"}},
+"th10_10":{"title":"少女が見た日本の原風景 | 소녀가 본 일본의 원풍경","entry":{"path":"data/songs/g3/th10_10.json","credit":"cross","file":"10. The Primal Scene of Japan the Girl Saw (cross).mid","work":"동방풍신록","composer":"ZUN"}},
+"th07_15":{"title":"妖々跋扈 | 요요발호","entry":{"path":"data/songs/g3/th07_15.json","credit":"ZUN","file":"15. Spiritual Domination (ZUN).mid","work":"동방요요몽","composer":"ZUN"}},
+"th07_03":{"title":"クリスタライズシルバー | 크리스털라이즈 실버","entry":{"path":"data/songs/g3/th07_03.json","credit":"ZUN","file":"3. Crystallized Silver (ZUN).mid","work":"동방요요몽","composer":"ZUN"}},
+"th07_02":{"title":"無何有の郷 ～ Deep Mountain | 무하유의 향","entry":{"path":"data/songs/g3/th07_02.json","credit":"ZUN","file":"2. Paradise ~ Deep Mountain (ZUN).mid","work":"동방요요몽","composer":"ZUN"}},
+"th06_01":{"title":"赤より紅い夢 | 붉음보다 붉은 꿈","entry":{"path":"data/songs/g3/th06_01.json","credit":"ZUN","file":"1. A Dream that is more Scarlet than Red (ZUN).mid","work":"동방홍마향","composer":"ZUN"}},
  "th15_01": {
   "title": "宇宙巫女現る | 우주무녀 나타나다",
   "entry": {
@@ -2579,7 +2586,7 @@ for(const k of ["th06_02","th06_03","th06_04","th06_10","th06_12","th06_14","th0
  }
 }
 for(const [k,entry] of Object.entries({...Object.fromEntries(Object.keys(additions11).map(k=>[k,[k.slice(2,4),'']])),"th12_01" : ["12", ""],"th12_17": ["12", ""],"th12_02": ["12", ""],"th12_05": ["12", "타타라 코가사"],"th12_06": ["12", ""],"th12_03":["12","나즈린"],"th12_04":["12",""],"th12_07":["12","쿠모이 이치린"],"th12_09":["12","무라사 미나미츠"],"th12_10":["12",""],"th16_02":["16",""],"th16_05":["16","사카타 네무노"],"th16_07":["16","코마노 아운"],"th16_08":["16",""],"th16_13":["16","마타라 오키나"],"th18_03":["18","고토쿠지 미케"],"th18_05":["18","야마시로 타카네"],"th18_07":["18","코마쿠사 산뇨"],"th18_09":["18","타마츠쿠리 미스마루"],"th18_11":["18","이즈나마루 메구무"]})){
- trackDB21[k]=entry;
+ trackDB21[k]=k==="th07_03"?["07","레티 화이트록"]:entry;
  for(const [sel,value] of [[$('demoChoice'),'lib_'+k],[$('libChoice'),k]]){
   if(![...sel.options].some(o=>o.value===value))sel.append(new Option(libraryTitles[k]+' [등록]',value));
  }
@@ -2802,7 +2809,14 @@ window.fonicaLiveDisplay=()=>{
  return {key,playing,counts,bars,composer:queue21&&nowMeta.trackKey===queue21?nowMeta.composer:''};
 };
 // Render once at selection, then once when the score is ready. No animation loop.
-const places13=window.fonicaMobileClean?{}:{"apple":["STAGE 03","환상향 · 곡명 모티프","","violet","hills","apple","stars"],
+const places13=window.fonicaMobileClean?{}:{
+"th12_12":["STAGE 06","법계","","gold","void","fire","lights"],
+"th11_12":["STAGE 06","작열지옥터","","red","machine","fire","bridge"],
+"th10_10":["STAGE 05","모리야 신사 참배길","","gold","shrine","stairs","leaves"],
+"th07_15":["EX","봄의 환상향","","violet","garden","tree","seals","petals"],
+"th07_03":["STAGE 01","눈 덮인 산길","레티 화이트록","ice","forest","crystal","snow"],
+"th07_02":["STAGE 01","눈 내리는 산길","","ice","hills","snow","trees"],
+"th06_01":["TITLE","붉은 안개","","red","lake","moon","mist"],"apple":["STAGE 03","환상향 · 곡명 모티프","","violet","hills","apple","stars"],
 "romantic":["STAGE 03","마계","","blue","hills","stars","cross"],
 "infinite":["STAGE 06","마계","신키","red","city","wings","fire"],
 "wonderland":["EX","이상한 나라","앨리스","violet","sky","book","stars"],
