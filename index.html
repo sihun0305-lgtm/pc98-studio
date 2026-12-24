@@ -1000,14 +1000,14 @@ function draw(c,str){
  if(!c||c.dataset.f67===str)return;
  c.dataset.f67=str;c.setAttribute('aria-label',str);
  const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
- let x=c.width-14;for(const ch of [...str].reverse()){
+ let x=c.width-10;for(const ch of [...str].reverse()){
   if(ch===':'||ch==='.'){x-=5;g.fillStyle='#91a5f6';g.fillRect(x+1,17,2,2);if(ch===':')g.fillRect(x+1,6,2,2);continue}
   x-=13;
   for(const [k,p] of Object.entries(coords)){g.fillStyle=(seg[ch]||'').includes(k)?'#91a5f6':'#171c36';g.save();g.transform(1,0,-.24,1,5,0);g.fillRect(x+p[0],p[1],p[2],p[3]);g.restore()}
  }
 }
-const bottom=panel.querySelector('.f61left>div:last-child');if(bottom){bottom.classList.add('f67cpu');bottom.replaceChildren();const l=document.createElement('span');l.textContent='CPU POWER COUNT ▸';l.title='Web Audio voice load estimate, not hardware CPU cycles';const cv=document.createElement('canvas');cv.id='f67cpu';cv.width=156;cv.height=23;bottom.append(l,cv)}
-const canvases=Array.from(stats.querySelectorAll('canvas'));function sync(){if(document.hidden)return;const pad=(x,n)=>String(x).padStart(n,'0').slice(-n),sec=Math.round((Number($('statTime')?.textContent)||0)*100);
+const bottom=panel.querySelector('.f61left>div:last-child');if(bottom){bottom.classList.add('f67cpu');bottom.replaceChildren();const l=document.createElement('span');l.textContent='CPU POWER COUNT ▸';l.title='Web Audio voice load estimate, not hardware CPU cycles';const cv=document.createElement('canvas');cv.id='f67cpu';cv.width=208;cv.height=28;bottom.append(l,cv)}
+const canvases=Array.from(stats.querySelectorAll('canvas'));for(const cv of canvases){if(cv.height<28)cv.height=28;}function sync(){if(document.hidden)return;const pad=(x,n)=>String(x).padStart(n,'0').slice(-n),sec=Math.round((Number($('statTime')?.textContent)||0)*100);
 draw(canvases[0],pad(Math.floor(sec/6000),2)+':'+pad(Math.floor(sec/100)%60,2)+'.'+pad(sec%100,2));
 draw(canvases[1],pad($('statClock')?.textContent.trim()||0,8));
 draw(canvases[2],pad(window.fonicaCycle14||0,3));
@@ -1842,3 +1842,14 @@ html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #mixBlock{o
 <style id="fonicaAllSlantedSegments35">html body #workspace :is(.f61stats canvas,#f67cpu){transform:none!important;transform-origin:center center!important;image-rendering:pixelated!important}html body #workspace .f67cpu{overflow:visible!important}</style>
 
 <style id="fonicaSegmentSafe36">html body #workspace :is(.f61stats canvas,#f67cpu){transform:none!important;max-width:100%!important;box-sizing:content-box!important;image-rendering:pixelated!important}html body #workspace :is(.f61stat,.f67cpu,.f61stats){overflow:visible!important}</style>
+
+<style id="fonicaMeterPanSafe37">
+/* Only animate a tiny pseudo-element; no extra audio sampling or render loop. */
+@media(min-width:850px) and (prefers-reduced-motion:no-preference){
+body.haspStudio47 #workspace #f61codes .f61ring::before{transition:transform 140ms ease-out!important}
+}
+body.haspStudio47 #workspace #f61stats canvas,
+body.haspStudio47 #workspace .f61stats canvas{height:28px!important;min-height:28px!important;overflow:visible!important;transform:none!important}
+body.haspStudio47 #workspace #f67cpu{height:28px!important;min-height:28px!important;max-width:100%!important;transform:none!important}
+body.haspStudio47 #workspace .f61stat{min-height:29px!important;overflow:visible!important}
+</style>
