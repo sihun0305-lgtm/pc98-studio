@@ -1819,3 +1819,40 @@ html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #rms17{heig
  window.addEventListener('load',place,{once:true});
 })();
 </script>
+<style id="fonicaChannelPages30">
+#fonicaChannelPager30{display:none}
+@media(min-width:850px){
+body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane{overflow-y:hidden!important}
+body.haspStudio47:not(.fonicaMobileClean) #fonicaChannelPager30{display:flex!important;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:0;z-index:6;background:#080811;border-bottom:1px solid #5356a2;padding:5px 8px;color:#b3b9ff;font:700 12px var(--ui13),monospace}
+body.haspStudio47:not(.fonicaMobileClean) #fonicaChannelPager30 .pageButtons30{display:flex;gap:4px}
+body.haspStudio47:not(.fonicaMobileClean) #fonicaChannelPager30 button{background:#0b0b1b;border:1px solid #5056a4;border-radius:0;color:#aeb5f9;font:700 11px var(--ui13),monospace;padding:3px 7px;cursor:pointer}
+body.haspStudio47:not(.fonicaMobileClean) #fonicaChannelPager30 button[aria-pressed="true"]{background:#6b70bb;color:#05050e}
+body.haspStudio47:not(.fonicaMobileClean) #workspace #leftPane #channels .channel.fonicaPageHidden30{display:none!important}
+}
+</style>
+<script id="fonicaChannelPages30">
+(function(){
+function setup(){
+ const pane=document.getElementById('leftPane'),channels=document.getElementById('channels');
+ if(!pane||!channels||document.getElementById('fonicaChannelPager30'))return;
+ const pager=document.createElement('div');pager.id='fonicaChannelPager30';
+ pager.innerHTML='<span id="fonicaPageLabel30">CHANNEL 01–10 / 21</span><div class="pageButtons30" role="group" aria-label="피아노 채널 페이지"><button type="button" data-page30="0" aria-pressed="true">01–10</button><button type="button" data-page30="1" aria-pressed="false">11–20</button><button type="button" data-page30="2" aria-pressed="false">21</button></div>';
+ pane.insertBefore(pager,channels);
+ let page=0;
+ function render(){
+ const rows=Array.from(channels.children).filter(el=>el.classList.contains('channel'));
+ if(!rows.length)return;
+ const active=window.matchMedia('(min-width:850px)').matches&&document.body.classList.contains('haspStudio47')&&!document.body.classList.contains('fonicaMobileClean');
+ rows.forEach((row,i)=>row.classList.toggle('fonicaPageHidden30',active&&(i<page*10||i>=page*10+10)));
+ pager.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.page30===page)));
+ const start=page*10+1,end=Math.min(rows.length,start+9);
+ document.getElementById('fonicaPageLabel30').textContent='CHANNEL '+String(start).padStart(2,'0')+'–'+String(end).padStart(2,'0')+' / '+rows.length;
+ }
+ pager.addEventListener('click',e=>{const b=e.target.closest('button[data-page30]');if(!b)return;page=+b.dataset.page30;render()});
+ window.addEventListener('resize',render,{passive:true});
+ const mo=new MutationObserver(render);mo.observe(channels,{childList:true});
+ render();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
