@@ -1,7 +1,7 @@
 // Mobile shell only. Leave other pages and all third-party requests alone.
-const base=self.registration.scope,version='fonica-player-32f32ef7a864-ui2';
+const base=self.registration.scope,version='fonica-player-ed2e9c77ebfe-ui2';
 const url=name=>new URL(name,base).href;
-const scripts=['engine.js?v=32f32ef7a864','instruments.js','songs-lite.js?v=85','ui-04.js','ui-08.js','drum-808.js'].map(url);
+const scripts=['engine.js?v=ed2e9c77ebfe','instruments.js','songs-lite.js?v=85','ui-04.js','ui-08.js','drum-808.js'].map(url);
 const index=url('index.html');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
