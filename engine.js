@@ -3151,6 +3151,7 @@ function scheduleArt15(){
  });
 }
 function field13(key){
+ return; // Artwork panel removed; keep audio and channel visualization untouched.
  if(window.fonicaMobileClean||!key||lastField13===key||!$('mixBlock'))return;
  const song=libAll255.find(s=>s.value===key);if(!song)return;
  const id=key.replace(/^lib_/,''),info=places13[id],who=info?info[2]:trackWork14336(id)?.[1];
