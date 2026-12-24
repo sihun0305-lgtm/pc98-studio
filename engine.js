@@ -547,9 +547,9 @@ function mountPanel17(){
  function make(el,fft,count){
   const h=fft?229:286;el.width=864;el.height=h;
   const ctx=el.getContext('2d'),bg=document.createElement('canvas');bg.width=864;bg.height=h;
-  const g=bg.getContext('2d'),pitch=width/count,top=base-rows*5;
+  const g=bg.getContext('2d'),fftGap=fft?28:0,pitch=(width-fftGap)/count,top=base-rows*5;
   segment(g,0,0,864,h,'#000');
-  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26);text(g,'L',left+6,26,paper,16);text(g,'R',left+width/2+6,26,paper,16);segment(g,left+width/2-4,42,8,160,'#000');segment(g,left+width/2-1,42,2,160,blue)}
+  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26);text(g,'L / LEFT',left+6,26,paper,16);text(g,'R / RIGHT',left+width/2+fftGap/2+6,26,paper,16);segment(g,left+(width-fftGap)/2,42,fftGap,160,'#000');segment(g,left+(width-fftGap)/2+fftGap/2-1,42,2,160,blue)}
   else{
    text(g,'LV',68,25);
    for(const [i,s] of [[0,'FM1'],[3,'FM4'],[6,'SSG'],[9,'ADP'],[10,'RHY'],[16,'MIDI']])text(g,s,left+Math.round(i*pitch),25,blue,i===9?15:17);
@@ -560,15 +560,15 @@ function mountPanel17(){
   for(let j=0;j<rows;j++)segment(g,j%4?99:96,top+j*5,j%4?4:7,2,blue);
   if(!fft)for(let j of [4,8,12])text(g,String(j).padStart(2,' '),72,base-j*10+4);
   const cols=Array.from({length:count},(_,i)=>{
-   const x=left+Math.round(i*pitch),w=left+Math.round((i+1)*pitch)-x-(fft?2:4);
+   const offset=fft&&i>=count/2?fftGap:0,x=left+offset+Math.round(i*pitch),w=left+offset+Math.round((i+1)*pitch)-x-(fft?2:4);
    for(let j=0;j<rows;j++)segment(g,x,top+5*j,w,3,off);
    return [x,w,x+w/2];
   });
   if(fft){
    text(g,'TUNE',41,220,paper,16);
-   for(let x=left;x<858;x+=5)segment(g,x,213,2,2,paper);
+   for(let side=0;side<2;side++){const start=left+side*((width-fftGap)/2+fftGap),end=start+(width-fftGap)/2;for(let x=start;x<end;x+=5)segment(g,x,213,2,2,paper)}
    for(const side of [0,1])for(const [hz,label] of [[250,'250'],[1000,'1K'],[4000,'4K']]){
-    const x=Math.round(left+side*width/2+(width/2)*Math.log(hz/20)/Math.log(600));
+    const x=Math.round(left+side*((width-fftGap)/2+fftGap)+((width-fftGap)/2)*Math.log(hz/20)/Math.log(600));
     segment(g,x-19,204,38,21,'#000');text(g,label,x,220,paper,16,true);
    }
   }else{
