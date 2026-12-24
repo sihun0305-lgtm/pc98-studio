@@ -1801,7 +1801,7 @@ body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane.meter17 #mixBloc
 </style>
 <script id="fmdspReferenceScript24">
 (function(){
- if(window.fonicaMobileClean||!window.haspStudio47)return;
+ if(window.fonicaMobileClean)return;
  function install(){
  const right=document.getElementById('rightPane'),title=document.getElementById('fmdsp15Title'),spec=document.getElementById('specBlock');
  if(!right||!title||!spec||document.getElementById('fmdspReferenceStatus24'))return;
@@ -1812,17 +1812,17 @@ body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane.meter17 #mixBloc
  controls.addEventListener('click',e=>{const btn=e.target.closest('button[data-ref24]');if(!btn)return;document.getElementById(btn.dataset.ref24)?.click()});
  const file=document.createElement('div');file.id='fmdspReferenceFile24';
  file.innerHTML='<div class="refFileHead24"><span>PLAYING... MUSIC FILE</span><span id="refFileName24">READY</span></div><div class="refFileTitle24" id="refTitle24">곡을 선택해 주세요</div><div class="refFileMeta24" id="refComposer24">COMPOSER ▸ —</div><div class="refFileMeta24" id="refArranger24">ARRANGER ▸ —</div>';
- title.after(status);status.after(controls);right.append(file);
- const sourceIds=['songFile','songTitle','songComposer','songArranger','cd21','cdTrack21','status','statTime','statClock','statCpu','programLine','autoNext21'];
+ title.after(status);status.after(controls);const code=document.getElementById('codeBlock');if(code)code.after(file);else right.append(file);
+ const sourceIds=['songFile','songTitle','songComposer','songArranger','work21song','work21credit86','cd21','cdTrack21','status','statTime','statClock','statCpu','programLine','autoNext21'];
  let queued=false;
  function sync(){
  queued=false;
  const read=id=>document.getElementById(id)?.textContent?.trim()||'';
  const put=(id,val)=>{const el=document.getElementById(id);if(el&&el.textContent!==val)el.textContent=val};
  put('refFileName24',read('songFile')||'READY');
- put('refTitle24',read('songTitle')||read('work21song')||'곡을 선택해 주세요');
+ put('refTitle24',read('work21song')||read('songTitle')||'곡을 선택해 주세요');
  put('refComposer24','COMPOSER ▸ '+(read('songComposer')||'—'));
- put('refArranger24','ARRANGER ▸ '+(read('songArranger')||'—'));
+ put('refArranger24','ARRANGER ▸ '+(read('work21credit86')||read('songArranger')||'—'));
  put('refTime24',read('statTime')||read('cd21')||'00:00');
  put('refClock24',read('statClock')||'00000000');
  put('refCpu24',read('statCpu')||'---');
@@ -1837,3 +1837,22 @@ body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane.meter17 #mixBloc
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
 </script>
+
+<style id="fmdspReferenceRepair25">
+@media(min-width:850px){
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane{display:flex!important;flex-direction:column!important;gap:2px!important;min-height:0!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdsp15Title{order:0!important;display:flex!important;align-items:center!important;min-height:32px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdspReferenceStatus24{order:1!important;display:grid!important;min-height:60px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdspReferenceTransport24{order:2!important;display:grid!important;min-height:52px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #transportView{display:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #specBlock{order:3!important;flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #mixBlock{order:4!important;flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #codeBlock{order:5!important;flex:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdspReferenceFile24{order:6!important;display:grid!important;flex:none!important;margin-top:1px!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #work21{order:7!important;flex:none!important;min-height:0!important;margin:2px 0!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #spec{height:clamp(100px,10vw,150px)!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #mixboard .strip .bar{height:clamp(80px,9vw,135px)!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdspReferenceFile24{background:repeating-linear-gradient(0deg,#171733 0 2px,#13132a 2px 4px)!important}
+html body.haspStudio47:not(.fonicaMobileClean) #workspace #rightPane #fmdspReferenceTransport24 button{pointer-events:auto!important;position:relative!important;z-index:2!important}
+}
+</style>
