@@ -536,7 +536,7 @@ function mountPanel17(){
  const mix=$('mixBlock'),spec=$('spec'),canvas=document.createElement('canvas');
  if(!mix||!spec)return;
  canvas.id='rms17';canvas.setAttribute('aria-label','21 channel RMS, peak hold, pan, program and MIDI key');
- spec.setAttribute('aria-label','Spectrum analyzer, stereo combined, 20 Hz to 12 kHz');
+ spec.setAttribute('aria-label','Stereo spectrum analyzer, left and right channels separated, 20 Hz to 12 kHz each');
  mix.append(canvas);
  const blue='#8584ec',paper='#d3d3c6',lit='#829eff',off='#3b3963',peak='#4942ff';
  const left=108,width=750,rows=32,base=202;
@@ -549,7 +549,7 @@ function mountPanel17(){
   const ctx=el.getContext('2d'),bg=document.createElement('canvas');bg.width=864;bg.height=h;
   const g=bg.getContext('2d'),pitch=width/count,top=base-rows*5;
   segment(g,0,0,864,h,'#000');
-  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26)}
+  if(fft){segment(g,0,1,864,2,'#4940ce');text(g,'SPECTRUM ANALYZER',676,26);text(g,'dB',66,26);text(g,'L',left+6,26,paper,16);text(g,'R',left+width/2+6,26,paper,16);segment(g,left+width/2-1,42,2,160,blue)}
   else{
    text(g,'LV',68,25);
    for(const [i,s] of [[0,'FM1'],[3,'FM4'],[6,'SSG'],[9,'ADP'],[10,'RHY'],[16,'MIDI']])text(g,s,left+Math.round(i*pitch),25,blue,i===9?15:17);
@@ -560,15 +560,15 @@ function mountPanel17(){
   for(let j=0;j<rows;j++)segment(g,j%4?99:96,top+j*5,j%4?4:7,2,blue);
   if(!fft)for(let j of [4,8,12])text(g,String(j).padStart(2,' '),72,base-j*10+4);
   const cols=Array.from({length:count},(_,i)=>{
-   const x=left+Math.round(i*pitch),w=left+Math.round((i+1)*pitch)-x-(fft?3:4);
+   const x=left+Math.round(i*pitch),w=left+Math.round((i+1)*pitch)-x-(fft?2:4);
    for(let j=0;j<rows;j++)segment(g,x,top+5*j,w,3,off);
    return [x,w,x+w/2];
   });
   if(fft){
    text(g,'TUNE',41,220,paper,16);
    for(let x=left;x<858;x+=5)segment(g,x,213,2,2,paper);
-   for(const [hz,label] of [[250,'250'],[500,'500'],[1000,'1K'],[2000,'2K'],[4000,'4K'],[8000,'8K']]){
-    const x=Math.round(left+width*(hz<=250?.15:.15+.85*Math.log(hz/250)/Math.log(12000/250)));
+   for(const side of [0,1])for(const [hz,label] of [[250,'250'],[1000,'1K'],[4000,'4K']]){
+    const x=Math.round(left+side*width/2+(width/2)*Math.log(hz/20)/Math.log(600));
     segment(g,x-19,204,38,21,'#000');text(g,label,x,220,paper,16,true);
    }
   }else{
@@ -587,7 +587,7 @@ function mountPanel17(){
  const top=make(spec,true,70),bottom=make(canvas,false,21);
  let last=0,cold=false,quiet=false;
  const vals=new Float32Array(70),peaks=new Float32Array(70),hold=new Float64Array(70);
- const hz=Array.from({length:71},(_,i)=>i<=10.5?20*Math.pow(12.5,i/10.5):250*Math.pow(48,(i-10.5)/59.5));
+ const hz=Array.from({length:36},(_,i)=>20*Math.pow(600,i/35));
  panel17={
   spectrum(a,b,t){
    const running=an&&(mode&&!paused||auditioning)&&ac?.state==='running';
@@ -595,8 +595,8 @@ function mountPanel17(){
    const dt=Math.min(.5,(t-last)/1000);last=t;top.reset();cold=!running;
    const bin=(ac?.sampleRate||44100)/(an?.fftSize||4096);
    for(let i=0;i<70;i++){
-    const l=Math.floor(hz[i]/bin),r=Math.min(a.length,Math.max(l+1,Math.floor(hz[i+1]/bin)));
-    let raw=0;if(running)for(let k=l;k<r;k++)raw=Math.max(raw,a[k],b[k]);
+    const band=i%35,arr=i<35?a:b,l=Math.floor(hz[band]/bin),r=Math.min(arr.length,Math.max(l+1,Math.floor(hz[band+1]/bin)));
+    let raw=0;if(running)for(let k=l;k<r;k++)raw=Math.max(raw,arr[k]);
     raw/=255;vals[i]+=(raw-vals[i])*(1-Math.exp(-dt/(raw>vals[i] ? .032 : .19)));
     if(vals[i]>=peaks[i]&&vals[i]>.01){peaks[i]=vals[i];hold[i]=t+400}
     else if(t>=hold[i])peaks[i]=Math.max(vals[i],peaks[i]-dt*.62);
