@@ -2802,31 +2802,205 @@ window.fonicaLiveDisplay=()=>{
  return {key,playing,counts,bars,composer:queue21&&nowMeta.trackKey===queue21?nowMeta.composer:''};
 };
 // Render once at selection, then once when the score is ready. No animation loop.
-const places13={
- native:['EXTRA','모리야 신사 · 산 정상의 신사에서 벌어지는 엑스트라 보스전'],
- th17_3:['STAGE 01','사이노카와라 · 강가에 작은 돌탑이 늘어선 곳'],
- th17_02:['STAGE 01','사이노카와라 · 돌탑이 늘어선 강가'],
- th10_7:['STAGE 03','요괴의 산 · 계곡을 따라 물길을 거슬러 오르는 구간'],
- th10_9:['STAGE 04','요괴의 산 · 폭포 위 텐구의 영역'],
- th10_11:['STAGE 05','모리야 신사 · 산 위의 신사로 이어지는 참배길'],
- th10_13:['STAGE 06','요괴의 산 · 호수 위에 서 있는 온바시라'],
- th15_7:['STAGE 03','꿈의 세계 · 지상과 달을 잇는 통로'],
- th15_08:['STAGE 04','달의 도시 · 고요하게 멈춘 수도'],
- th16_07:['STAGE 03','한겨울의 하쿠레이 신사 · 눈 속에서 피어난 벚꽃','코마노 아운'],
- th16_15:['EXTRA','후호의 나라 · 수많은 문이 이어지는 이공간'],
- tea:['STAGE 03','홍마관 · 저택 입구의 정원'],
- th06_03:['STAGE 01','밤의 숲 · 어둠에 가려진 길','루미아'],
- th06_04:['STAGE 02','안개의 호수 · 붉은 안개로 뒤덮인 수면'],
- th06_10:['STAGE 05','홍마관 · 메이드들이 지키는 복도'],
- th11_9:['STAGE 04','지령전 · 마음을 읽는 요괴의 저택'],
- th11_13:['STAGE 06','작열지옥터 · 지하의 뜨거운 화염 지대'],
- th11_15:['EXTRA','모리야 신사 · 지상에서 다시 만나는 지령전의 인연'],
- hopesdreams:['UNDERTALE','결계 앞 · 모두의 영혼이 모이는 마지막 전투','아스리엘 드리무어'],
- truehero:['UNDERTALE','워터폴 · 다리 위에서 벌어지는 결전','불사의 언다인'],
- ut44:['UNDERTALE','핫랜드 · 거미줄이 가득한 길','머펫'],
- ut1:['UNDERTALE','뉴 홈 · 왕좌 뒤의 결계','아스고어'],
- bonetrousle:['UNDERTALE','스노우딘 · 마을을 떠나는 눈길','파피루스']
-};
+const places13=window.fonicaMobileClean?{}:{"apple":["STAGE 03","환상향 · 곡명 모티프","","violet","hills","apple","stars"],
+"romantic":["STAGE 03","마계","","blue","hills","stars","cross"],
+"infinite":["STAGE 06","마계","신키","red","city","wings","fire"],
+"wonderland":["EX","이상한 나라","앨리스","violet","sky","book","stars"],
+"th06_02":["STAGE 01","밤길","","red","forest","moon","mist"],
+"th06_03":["STAGE 01","밤길","루미아","night","forest","eclipse","mist"],
+"th06_04":["STAGE 02","안개의 호수","","red","lake","mist","moon"],
+"cirno":["STAGE 02","안개의 호수","치르노","ice","lake","crystal","mist"],
+"tea":["STAGE 03","홍마관 정원","","red","mansion","gate","flowers"],
+"meiji":["STAGE 03","홍마관 정문","홍 메이링","red","mansion","rainbow","gate"],
+"voile":["STAGE 04","홍마관 대도서관","","violet","hall","books","candle"],
+"locked":["STAGE 04","홍마관 대도서관","파츄리 널리지","violet","hall","books","book"],
+"th06_10":["STAGE 05","홍마관 복도","","red","hall","clock","candle"],
+"lunar":["STAGE 05","홍마관","이자요이 사쿠야","blue","hall","clock","moon"],
+"th06_12":["STAGE 06","홍마관 최상층","","red","mansion","moon","bats"],
+"septette":["STAGE 06","홍마관","레밀리아 스칼렛","red","sky","moon","bats"],
+"th06_14":["EX","홍마관 대도서관","","red","hall","books","stars"],
+"owen":["EX","홍마관","플랑드르 스칼렛","red","hall","wings","crystal"],
+"th06_16":["ENDING","붉은 안개","","rose","lake","mist","stars"],
+"scarletdream":["STAFF","홍마관의 밤","","night","mansion","moon","mist"],
+"th07_04":["STAGE 02","마요이가","첸","rose","hills","house","petals"],
+"th7_6":["STAGE 03","눈 덮인 숲","","ice","forest","snow","strings"],
+"doll":["STAGE 03","인형사의 숲","앨리스 마가트로이드","violet","forest","strings","book"],
+"phantom":["STAGE 04","명계의 결계","프리즘리버 세 자매","blue","sky","gate","notes"],
+"ancient":["STAGE 05","백옥루로 가는 계단","","rose","hills","stairs","petals"],
+"hiroari":["STAGE 05","백옥루 석단","콘파쿠 요우무","night","hills","stairs","blade"],
+"border":["STAGE 06","백옥루 사이교우아야카시","사이교우지 유유코","rose","garden","tree","petals"],
+"th7_16":["EX","명계의 경계","야쿠모 란","violet","garden","moon","seals"],
+"necro":["PH","명계의 경계","야쿠모 유카리","violet","sky","eyes","moon"],
+"suimusou":["테마","연회","","gold","shrine","moon","lantern"],
+"broken75":["테마","달과 연회","이부키 스이카","night","shrine","mist","moon"],
+"broken75alt":["테마","달과 연회","이부키 스이카","violet","shrine","moon","lantern"],
+"th08_01":["TITLE","영원한 밤","","night","sky","moon","stars"],
+"th08_02":["STAGE 01","반딧불이의 밤길","","night","forest","lights","moon"],
+"th08_03":["STAGE 01","반딧불이의 밤길","리글 나이트버그","green","forest","lights","stars"],
+"th08_04":["STAGE 02","밤의 숲","","blue","forest","mist","birds"],
+"deaf":["STAGE 02","밤의 숲","미스티아 로렐라이","night","forest","birds","notes"],
+"th08_06":["STAGE 03","인간 마을","","night","hills","house","lights"],
+"asia":["STAGE 03","인간 마을","카미시라사와 케이네","blue","hills","house","moon"],
+"th08_08":["STAGE 04","미혹의 죽림으로 가는 길","","violet","forest","moon","bamboo"],
+"dream":["STAGE 4A","밤길","하쿠레이 레이무","red","forest","moon","seals"],
+"spark":["STAGE 4B","밤길","키리사메 마리사","blue","forest","stars","beam"],
+"cage":["STAGE 05","영원정 복도","","night","hall","bamboo","moon"],
+"eyes":["STAGE 05","영원정","레이센 우동게인 이나바","red","hall","eyes","moon"],
+"voyage":["STAGE 06","달로 가는 길","","violet","sky","moon","beam"],
+"history":["STAGE 6A","가짜 달","야고코로 에이린","blue","sky","moon","stars"],
+"princess":["STAGE 6B","진짜 달","호라이산 카구야","gold","sky","moon","bamboo"],
+"th08_16":["LAST","최후의 스펠","","red","sky","stars","beam"],
+"extend":["EX","미혹의 죽림","","night","forest","bamboo","lights"],
+"moon":["EX","미혹의 죽림","후지와라노 모코우","red","forest","bamboo","fire"],
+"th08_19":["ENDING","새벽의 꽃","","rose","garden","flowers","moon"],
+"th08_20":["STAFF","단풍과 달","","gold","forest","leaves","moon"],
+"th08_21":["LAST WORD","스펠 카드","","night","sky","seals","stars"],
+"flower":["테마","꽃과 시계","이자요이 사쿠야","blue","garden","flowers","clock"],
+"windgod":["테마","텐구와 바람","샤메이마루 아야","gold","hills","birds","leaves"],
+"sleepless":["취재","야간 촬영","","night","hills","moon","camera"],
+"th10_2":["STAGE 01","요괴의 산 기슭","","gold","forest","leaves","field"],
+"th10_3":["STAGE 01","가을의 산기슭","아키 미노리코","gold","hills","field","leaves"],
+"th10_4":["STAGE 02","요괴의 수해","","green","forest","river","leaves"],
+"th10_5":["STAGE 02","요괴의 수해","카기야마 히나","green","forest","river","spiral"],
+"gods":["STAGE 03","미답의 계곡","","gold","hills","river","mist"],
+"th10_7":["STAGE 03","미답의 계곡","카와시로 니토리","green","hills","river","splash"],
+"fall":["STAGE 04","구천의 폭포","","gold","hills","falls","leaves"],
+"th10_9":["STAGE 04","구천의 폭포","샤메이마루 아야","red","hills","falls","birds"],
+"th10_11":["STAGE 05","모리야 신사 참배길","코치야 사나에","green","shrine","stairs","leaves"],
+"th10_12":["STAGE 06","신령의 호수","","gold","lake","posts","mist"],
+"th10_13":["STAGE 06","신령의 호수","야사카 카나코","red","lake","posts","sun"],
+"th10_14":["EX","모리야 신사","","gold","shrine","leaves","gate"],
+"native":["EX","모리야 신사","모리야 스와코","green","shrine","rings","leaves"],
+"flawless":["테마","천계","히나나위 텐시","blue","sky","rock","clouds"],
+"broken105":["테마","달과 안개","이부키 스이카","rose","hills","moon","mist"],
+"th11_3":["STAGE 01","환상풍혈","쿠로다니 야마메","gold","cave","web","lights"],
+"th11_5":["STAGE 02","지상의 다리","미즈하시 파르시","green","cave","bridge","river"],
+"th11_7":["STAGE 03","옛 도시","호시구마 유기","gold","city","lantern","house"],
+"th11_8":["STAGE 04","지령전","","violet","hall","glass","lights"],
+"th11_9":["STAGE 04","지령전","코메이지 사토리","rose","hall","glass","eyes"],
+"th11_10":["STAGE 05","작열지옥터","","red","cave","fire","mist"],
+"th11_11":["STAGE 05","작열지옥터","카엔뵤 린","red","cave","fire","wheels"],
+"th11_13":["STAGE 06","핵융합로","레이우지 우츠호","red","machine","sun","fire"],
+"th11_14":["EX","모리야 신사로 가는 길","","blue","hills","stairs","clouds"],
+"th11_15":["EX","모리야 신사","코메이지 코이시","violet","shrine","eyes","flowers"],
+"th12_01":["TITLE","하늘의 그림자","","blue","sky","ship","clouds"],
+"th12_02":["STAGE 01","봄의 들판","","green","hills","flowers","ship"],
+"th12_03":["STAGE 01","봄의 들판","나즈린","gold","hills","field","rings"],
+"th12_04":["STAGE 02","구름길","","blue","sky","clouds","rain"],
+"th12_05":["STAGE 02","구름길","타타라 코가사","violet","sky","rain","umbrella"],
+"th12_06":["STAGE 03","성련선 상공","","blue","sky","clouds","ship"],
+"th12_07":["STAGE 03","성련선","쿠모이 이치린과 운잔","rose","sky","clouds","rings"],
+"th12_09":["STAGE 04","성련선 내부","무라사 미나미츠","blue","hall","anchor","wheels"],
+"th12_10":["STAGE 05","마계 에소테리아","","violet","city","stars","crystal"],
+"th12_13":["STAGE 06","법계","히지리 뱌쿠렌","gold","sky","book","rainbow"],
+"alien":["EX","밤하늘","호쥬 누에","night","sky","ufo","stars"],
+"th12_17":["STAFF","돌아오는 하늘길","","rose","sky","clouds","ship"],
+"th13_2":["STAGE 01","밤의 백옥루","","night","garden","tree","petals"],
+"th13_3":["STAGE 01","백옥루","사이교우지 유유코","rose","garden","lights","petals"],
+"th13_5":["STAGE 02","명련사 참배길","카소다니 쿄코","green","hills","gate","stairs"],
+"th13_7":["STAGE 03","명련사 묘지","미야코 요시카","violet","garden","graves","seals"],
+"th13_8":["STAGE 04","몽전대사묘로 가는 동굴","","blue","cave","lights","crystal"],
+"th13_9":["STAGE 04","대사묘의 동굴","곽청아","green","cave","lights","spiral"],
+"th13_11":["STAGE 05","몽전대사묘","모노노베노 후토","blue","hall","ship","lights"],
+"th13_13":["STAGE 06","신령묘","토요사토미미노 미코","gold","hall","lights","blade"],
+"th13_15":["EX","명련사","후타츠이와 마미조","night","garden","house","leaves"],
+"th14_11":["STAGE 05","휘침성 내부","키진 세이자","violet","hall","inverted","arrows"],
+"th14_13":["STAGE 06","휘침성","스쿠나 신묘마루","red","sky","inverted","mallet"],
+"pristine":["EX","뇌운","호리카와 라이코","violet","sky","thunder","drums"],
+"th15_01":["TITLE","달과 우주","","night","sky","planet","stars"],
+"th15_2":["STAGE 01","요괴의 산기슭","","green","hills","moon","mist"],
+"th15_3":["STAGE 01","요괴의 산기슭","세이란","blue","hills","moon","mallet"],
+"th15_5":["STAGE 02","산의 호수","링고","gold","lake","moon","rings"],
+"th15_06":["STAGE 03","꿈의 세계","","violet","sky","spiral","stars"],
+"th15_7":["STAGE 03","꿈의 세계","도레미 스위트","rose","sky","spiral","clouds"],
+"th15_08":["STAGE 04","달의 도시","","ice","city","moon","mist"],
+"th15_9":["STAGE 04","달의 도시","키신 사가메","ice","city","wings","stars"],
+"th15_10":["STAGE 05","고요의 바다","","night","lunar","planet","stars"],
+"th15_11":["STAGE 05","고요의 바다","클라운피스","red","lunar","stars","torch"],
+"th15_12":["STAGE 06","지구가 비치는 바다","","blue","lake","planet","stars"],
+"th15_13":["STAGE 06","지구가 비치는 바다","순호","violet","lake","planet","rings"],
+"th15_14":["EX","꿈의 세계","","night","sky","spiral","eyes"],
+"th15_15":["EX","꿈의 세계","헤카티아 라피스라줄리","red","sky","planet","trio"],
+"th15_16":["ENDING","신사에서 보는 달","","blue","shrine","moon","stars"],
+"egoist":["결전","태양의 라이브 스테이지","요리가미 조온과 시온","gold","city","notes","beam"],
+"th16_02":["STAGE 01","한여름의 안개의 호수","","blue","lake","sun","clouds"],
+"th16_03":["STAGE 01","한여름의 안개의 호수","이터니티 라바","green","lake","sun","wings"],
+"th16_05":["STAGE 02","가을의 요괴의 산","사카타 네무노","gold","forest","leaves","blade"],
+"th16_06":["STAGE 03","봄의 하쿠레이 신사","","rose","shrine","tree","petals"],
+"th16_07":["STAGE 03","봄의 하쿠레이 신사","코마노 아운","rose","shrine","tree","guards","petals"],
+"th16_08":["STAGE 04","한겨울의 마법의 숲","","ice","forest","snow","mist"],
+"th16_11":["STAGE 05","후호의 나라","테이레이다 마이와 니시다 사토노","green","void","doors","bamboo"],
+"th16_12":["STAGE 06","후호의 나라","","violet","void","doors","stars"],
+"th16_13":["STAGE 06","후호의 나라","마타라 오키나","gold","void","doors","seasons"],
+"th16_14":["EX","후호의 나라","","red","void","doors","spiral"],
+"th16_15":["EX","후호의 나라","마타라 오키나","night","void","doors","throne"],
+"th17_3":["STAGE 01","사이노카와라","에비스 에이카","violet","lake","stones","lights"],
+"th17_10":["STAGE 05","축생계","","blue","city","towers","mist"],
+"th17_11":["STAGE 05","축생계","조토구 마유미","gold","city","towers","clay"],
+"th17_12":["STAGE 06","영장원","","green","city","towers","circuit"],
+"idol":["STAGE 06","영장원","하니야스신 케이키","blue","city","circuit","clay"],
+"th17_15":["EX","축생계 인접 폭풍 지대","쿠로코마 사키","red","sky","wings","thunder"],
+"th18_03":["STAGE 01","비 내리는 산기슭","고토쿠지 미케","green","forest","rain","coins"],
+"th18_05":["STAGE 02","요괴의 산","야마시로 타카네","green","hills","cards","leaves"],
+"th18_07":["STAGE 03","무지갯빛 용의 동굴 입구","코마쿠사 산뇨","violet","hills","mist","pipe"],
+"th18_09":["STAGE 04","무지갯빛 용의 동굴","타마츠쿠리 미스마루","blue","cave","crystal","rings"],
+"th18_11":["STAGE 05","요괴의 산 정상","이즈나마루 메구무","night","hills","stars","birds"],
+"th18_12":["STAGE 06","달무지개가 뜬 하늘","","night","sky","moon","rainbow"],
+"th18_13":["STAGE 06","산 정상의 시장","텐큐 치마타","violet","sky","rainbow","cards"],
+"th18_14":["EX","무지갯빛 용의 동굴","","gold","cave","crystal","rails"],
+"th18_15":["EX","무지갯빛 용의 동굴","히메무시 모모요","red","cave","crystal","pick"],
+"innocent":["앨범","꿈과 축제","","rose","shrine","lantern","petals"],
+"hiroshige":["앨범","히로시게 초특급","","blue","hills","train","clouds"],
+"greenwich":["곡명 모티프","천구와 자오선","","night","sky","rings","stars"],
+"wheelchair":["곡명 모티프","미래의 우주","","violet","sky","planet","wheels"],
+"demystify":["곡명 모티프","연회","","gold","garden","lantern","moon"],
+"satcafe":["곡명 모티프","위성 카페","","night","sky","planet","cup"],
+"farside":["곡명 모티프","달의 뒷면","","ice","lunar","eclipse","stars"],
+"torifune":["앨범","위성 토리후네","","green","forest","planet","circuit"],
+"ancients":["테마","두 빛깔의 나비","하쿠레이 레이무","rose","shrine","wings","flowers"],
+"hifuu_darkness":["앨범","박물지와 어둠","","night","hall","books","eyes"],
+"yokai2":["STAGE","명계 입구","","red","shrine","fire","lantern"],
+"bigblue":["COURSE","빅 블루 해상 코스","","blue","lake","road","towers"],
+"sparkmandrill":["STAGE","발전소","스파크 맨드릴","gold","machine","thunder","circuit"],
+"chronotrigger":["TITLE","시간의 추","","gold","void","clock","pendulum"],
+"fusion_92_dean_town":["곡명 모티프","베이스와 도시","","gold","city","bass","lights"],
+"fusion_93_big_blue":["COURSE","빅 블루 수로","","blue","lake","falls","road"],
+"fusion_93_mute_city":["COURSE","뮤트 시티","","violet","city","road","arrows"],
+"fusion_93_super_bell_subway":["COURSE","슈퍼 벨 지하철","","gold","hall","train","rails"],
+"fusion_93_sunshine_airport":["COURSE","선샤인 공항","","blue","lake","plane","towers"],
+"fusion_93_cloudtop_cruise":["COURSE","구름 위 덩굴길","","blue","sky","clouds","vine"],
+"fusion_93_mario_circuit":["COURSE","마리오 서킷","","green","hills","castle","road"],
+"fusion_93_electrodrome":["COURSE","일렉트로드롬","","violet","city","notes","road"],
+"fusion_93_snes_rainbow_road":["COURSE","무지개 로드","","night","void","stars","spectrum"],
+"fusion_95_asayake":["곡명 모티프","아침놀","","red","lake","sun","cityline"],
+"fusion_95_looking_up":["곡명 모티프","올려다본 하늘","","blue","city","sun","clouds"],
+"fusion_95_misty_lady":["곡명 모티프","안개 속 거리","","violet","city","mist","lantern"],
+"fusion_95_down_up_beat":["곡명 모티프","리듬의 오르내림","","red","void","arrows","notes"],
+"fusion_95_eyes_of_the_mind":["곡명 모티프","마음의 눈","","violet","void","eyes","rings"],
+"fusion_95_the_sky":["곡명 모티프","하늘","","blue","sky","sun","birds"],
+"deathglamour":["CORE","스포트라이트 무대","메타톤 EX","rose","machine","beam","heart"],
+"megalovania":["NEW HOME","마지막 복도","샌즈","gold","hall","glass","bones"],
+"bonetrousle":["SNOWDIN","마을 밖 눈길","파피루스","ice","forest","snow","bones"],
+"hopesdreams":["BARRIER","결계","아스리엘 드리무어","violet","void","rainbow","heart"],
+"truehero":["WATERFALL","다리 위의 결투","불사의 언다인","blue","cave","bridge","spears"],
+"corefox":["CORE","코어 내부","","blue","machine","circuit","bridge"],
+"ut34":["INTRO","에봇산","","gold","hills","sun","hole"],
+"ut18":["RUINS","폐허의 꽃밭","토리엘","gold","cave","flowers","beam"],
+"ut38":["RUINS","보랏빛 폐허","","violet","hall","leaves","flowers"],
+"ut21":["RUINS","폐허의 출구","토리엘","violet","hall","gate","fire"],
+"ut58":["테마","눈길의 초소","샌즈","ice","forest","house","snow"],
+"ut3":["HOTLAND","용암과 증기","","red","machine","fire","pipe"],
+"ut44":["HOTLAND","거미줄 통로","머펫","violet","hall","web","cup"],
+"ut28":["HOTLAND","퀴즈 쇼","메타톤","gold","machine","quiz","lights"],
+"ut1":["BARRIER","결계 앞","아스고어","red","void","trident","fire"],
+"ut56":["결전","여섯 영혼","포토샵 플라위","green","void","screen","souls"],
+"rudebuster":["전투","다크 월드","","violet","void","grid","blade"],
+"fieldhopes":["CHAPTER 1","희망과 꿈의 들판","","violet","hills","stars","trees"],
+"worldrevolving":["CHAPTER 1","지하 감옥","제빌","violet","hall","bars","spiral"],
+"bigshot":["CHAPTER 2","여왕의 저택 지하실","스팸톤 NEO","rose","machine","strings","rails"],
+"checkerdance":["CHAPTER 1","대체커판","","red","garden","checker","crown"],
+"vssusie":["CHAPTER 1","카드 성 감옥","수지와 랜서","blue","hall","bars","axe"]};
+const fieldIcons={"anchor":"...xxx.../...x.x.../...xxx.../....x..../..xxxxx../....x..../x...x...x/ox..x..xo/.oxxxxo../...ooo...","apple":"....oo../...oo.../.rr.rr../rrrrrrr/rrrrrrr/rrrrrrr/.rrrrr../..r.r...","arrows":"x...x.../.x...x../..x...x./...x...x/..x...x./.x...x../x...x...","axe":"..x..rr/.oxxrrr/..oxxrr/...ox.r/..o..../.o...../o......","bass":"......xx/.....x../....x.../..ox..../.oxo..../ooox.../oxo..../oo.....","blade":".......x/......xx/.....xx./....xx../.o.xx.../..ox..../..ro..../.r..o...","bones":"xx.....xx/xxxxxxxxx/xx.....xx/........./.xx...xx./.xxxxxxx./.xx...xx.","book":"xxxx.xxxx/xoooxooox/xxxxxooox/xoooxooox/xxxxxooox/xoooxooox/xxxx.xxxx","camera":"..xxx..../xxxxxxxxx/xoooxooox/xoox.xoox/xoooxooox/xxxxxxxxx","candle":"..x../.xrx./..o../.xxx./.xxo./.xxo./.xxo./ooooo","cards":"xxxx..../xoox.xx./xrrx.oxo/xrrx.oxo/xoox.oxo/xxxx.xxx","castle":"....r..../....rr.../....x..../x.x.x.x.x/xxxoxoxxx/xoxxxxxox/xxxx.xxxx/xxx...xxx","clay":"..ooo../.ooooo./.o.o.o./.ooooo./o.ooo.o/ooooo.o/..ooooo/..ooo../.ooooo.","cross":"...x.../...x.../xxxxxxx/...x.../...x.../...x.../...x...","crown":"x...x...x/xx.xxx.xx/.xxxxxxx./.orrooro./.xxxxxxx.","crystal":"....x..../...xox../..xooxx./.xoooxxx/xooooxxx/.xoooxx./..xoox../...xx...","cup":"..x.x.../.x.x..../......../xxxxxx../xooooxxx/xoooox.x/.xxxxxx./oooooooo","eyes":"...xxxx.../.xxorroxx./xoorrrooox/.xxorroxx./...xxxx...","guards":"xx...xx/xxxxxxx/xoxxxox/.xxoxx./..xxx../.xxxxx./.x.x.x./xx.x.xx","heart":".rr..rr./rrrrrrrr/rrrrrrrr/.rrrrrr./..rrrr../...rr...","hole":"..oooooo../.o......o./o........o/.o......o./..oooooo..","lantern":".oooo./rrrrrr/rxxxxr/rxxxxr/rrrrrr/.oooo./..rr..","mallet":".xxxxxx./xxooooxx/xxooooxx/.xxxxxx./...oo.../...oo.../...oo...","notes":"..xxxxxx/..x....x/..x....x/..x..xxx/xxx..xxx/xxx.....","pendulum":"....x.../....x.../...x..../...x..../..x...../.ooo..../oxxxo.../.ooo....","pick":"..xxx.../.....xx./.....oxx/....o..x/...o...x/..o...../.o......","pipe":".....oo./.....oo./....o.../.......x/xxxxxxxx/......oo","plane":"....xx......./.....xx....../xx....xx...../.xxxxxxxxxxxx/..oooooooooo./.....xx....../....xx.......","quiz":".xxxxx./xx...xx/.....xx/...xxx./...x.../......./...x...","rock":"..xxx../.xooox./xxxxxxx/.ooooo./..ooo..","screen":"xxxxxxxxx/xooooooox/xoxxxoxox/xooooxoox/xxxxxxxxx/....x..../..xxxxx..","seals":"xxxxx/xxrxx/xrrrx/xxrxx/xrrrx/xxrxx/xxxxx/xx.xx","spears":"..x...x...x./.xxx.xxx.xxx/xxxxxoxxxxxxx/..x...x...x./..x...x...x./..x...x...x./..x...x...x.","splash":"...x...x./x......../.x..x..x./..x.x.x../...xxx.../xxxxxxxxx","throne":"x...o...x/xx.ooo.xx/xoxxxxxox/xorrrrrox/xorrrrrox/xxxrrrxxx/xooooooox/x.......x","thunder":"....xxx/...xxx./..xxx../.xxxxx./...xx../..xx.../.xx..../.x.....","torch":"...r../..rr.r/.rrrxr/rrxxxr/.rxxr./..oo../..oo../..oo..","trident":"x..x..x/x..x..x/x..x..x/.xxxxx./...x.../...x.../...x.../...x...","ufo":"...xxx.../..xooox../.xxxxxxx./xrorororx/.ooooooo.","umbrella":"....x..../..xxxxx../.xxxxxxx./xxxxxxxxx/....o..../....o..../..o.o..../...o.....","vine":"....oo../.oo.o.../..ooo.../....ooo./...o..oo/ooo...../.oo...../...o....","wings":"x.............x/xx...........xx/xxxx.......xxxx/.xxxx.....xxxx./..xxxx...xxxx../...+.+x.x+.+.../....+.....+...."};
 // One static, seeded pixel landscape per selection, with no asset requests.
 let lastField13='',visible15=false,painted15='',frame15=0;
 function scheduleArt15(){
@@ -2841,7 +3015,7 @@ function scheduleArt15(){
 function field13(key){
  if(window.fonicaMobileClean||!key||lastField13===key||!$('mixBlock'))return;
  const song=libAll255.find(s=>s.value===key);if(!song)return;
- const id=key.replace(/^lib_/,''),info=places13[id],who=info?.[2]||trackWork14336(id)?.[1];
+ const id=key.replace(/^lib_/,''),info=places13[id],who=info?info[2]:trackWork14336(id)?.[1];
  let box=$('field13');
  if(!box){
   box=document.createElement('figure');box.id='field13';
@@ -2862,53 +3036,88 @@ function field13(key){
  scheduleArt15();
 }
 function paintField15(box,key,id,song){
- const c=box.firstChild,g=c.getContext('2d',{alpha:false});
+ const g=box.firstChild.getContext('2d',{alpha:false});
+ const [,,,tone,land,...motifs]=places13[id]||['','','','night','sky','stars'];
  let seed=31;for(const ch of key)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
- const rand=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n;
- const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))};
- const mountain=song.code==='10'||id==='th11_15',city=Number(song.code)>=90||id==='th15_08',river=song.code==='17',winter=id==='th16_07';
- const palette=mountain?['#242551','#914e81','#f89671','#ffe7ac']:river?['#111535','#385884','#c592a1','#ffdfb7']:winter?['#4e529a','#9aa4df','#ffd4e3','#fff8ed']:[
- ['#101336','#574884','#c98bb4','#ffedd3'],['#101939','#245681','#76b8c0','#deffe8'],['#241841','#844879','#ec8262','#ffcea2']][rand(3)];
- const grad=g.createLinearGradient(0,0,0,69);palette.slice(0,3).forEach((v,i)=>grad.addColorStop(i/2,v));rect(0,0,384,96,grad);
- for(let i=0;i<86;i++)rect(rand(384),rand(38),1,1,'#ebebff99');
- const sun=207+rand(49),sy=24+rand(10);
- for(let y=-14;y<=14;y++){const r=Math.floor(Math.sqrt(196-y*y));rect(sun-r,sy+y,2*r+1,1,palette[3])}
- for(let i=0;i<29;i++)rect(rand(390),17+rand(33),9+rand(52),1,'#ffe6dc45');
- for(let z=0;z<3;z++){
-  let phase=rand(50),v=0;
-  for(let x=0;x<384;x++){
-   v=Math.max(-3,Math.min(3,v+rand(3)-1));
-   const y=47+z*8+v+Math.sin(x*.042+phase)*6+Math.sin(x*.104+phase)*3;
-   rect(x,y,1,76-y,['#765485','#473c6b','#242644'][z]);
-  }
+ const n=k=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%k;
+ const [a,b,c,d]=({
+ night:'080e2b 26376c 657cb2 fff2ca',blue:'172b68 2478ac 73cde1 f3ffed',green:'0b2440 24706a 8bc78d fff6ad',rose:'46275e b35a91 f9abc0 fff1dc',red:'270e35 973054 f96a48 ffe296',violet:'180f42 503589 a979de ffc9f2',ice:'29376d 647fba accfea f4ffff',gold:'381839 a74846 f99849 fff1ab'
+ }[tone]).split(' ').map(x=>'#'+x),k='#080e20',hot='#ff5368',colors=[hot,'#ff9651','#ffdf65','#67e6b7','#55afff','#a384ff'];
+ function r(x,y,w,h,f=k){g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
+ function line(x,y,X,Y,f=k,w=1){let m=Math.max(1,Math.ceil(Math.max(Math.abs(X-x),Math.abs(Y-y))));for(let j=0;j<=m;j++)r(x+(X-x)*j/m,y+(Y-y)*j/m,w,w,f)}
+ function oval(x,y,u,v,f=k){for(let j=-v;j<=v;j++){let t=Math.round(u*Math.sqrt(1-(j/v)**2));r(x-t,y+j,2*t+1,1,f)}}
+ const dot=(x,y,u,f)=>oval(x,y,u,u,f),ring=(x,y,u,f=d,h=a)=>{dot(x,y,u,f);dot(x,y,u-2,h)};
+ function roof(x,y,w,f=k){for(let i=0;i<11;i++){let t=w-17+i*1.65;r(x-t,y+i,2*t,1,f)}r(x-w-3,y+9,2*w+7,2,f)}
+ function home(x,y,w){r(x-w,y,2*w,21);for(let i=-w+3;i<w-3;i+=6)r(x+i,y+4,3,8,c);roof(x,y-10,w+5);r(x-w-6,y,2*w+12,1,d)}
+ function gate(x,y){for(let i of [-17,17]){r(x+i-3,y,6,44);r(x+i-2,y,2,40,hot)}r(x-27,y,54,5,hot);r(x-31,y-3,62,4);r(x-23,y+9,46,3,hot);r(x-3,y+3,6,8)}
+ function pine(x,y,h,f){r(x-1,y-h,3,h,f);for(let j=0;j<3;j++)for(let i=0;i<h*.33;i++)r(x-i*.54,y-h+h*j*.22+i,1+i*1.08,1,f)}
+ const grad=g.createLinearGradient(0,0,0,96);grad.addColorStop(0,a);grad.addColorStop(.6,b);grad.addColorStop(1,c);r(0,0,384,96,grad);
+ if(!['void','sky','hall','machine'].includes(land)){
+ for(let j=0;j<2;j++)for(let x=0;x<384;x++){let y=52+j*13+7*Math.sin(x*.057+j)+6*Math.cos(x*.1)+n(3);r(x,y,1,96-y,j?a:b)}
  }
- if(city)for(let x=8;x<383;x+=10){let y=30+rand(34);rect(x,y,9,70-y,'#171c3b');for(let j=y+2;j<65;j+=4)for(let k=1;k<8;k+=3)if(rand(4)===1)rect(x+k,j,1,2,palette[3])}
- rect(0,69,384,27,'#30335a');
- for(let i=0;i<160;i++)rect(rand(384),69+rand(27),rand(22)+2,1,'#9086bd55');
- for(let i=0;i<40;i++)rect(sun-13+rand(24),69+rand(26),rand(13)+2,1,i%3?palette[2]:palette[3]);
- const dark='#10152e',red='#bb4950';
- if(mountain||winter){
-  for(const [x,y] of [[169,47],[191,56],[346,39],[369,51]]){
-   rect(x,y,5,75-y,dark);rect(x,y,1,74-y,palette[2]);rect(x-1,y+6,7,2,'#ad817d');
-  }
-  for(const x of [275,316]){rect(x,28,6,48,dark);rect(x,30,4,41,red);rect(x-2,68,10,9,dark);rect(x,78,5,9,'#15193188')}
-  rect(266,38,65,4,dark);rect(266,38,65,2,red);rect(262,26,73,6,dark);rect(262,27,73,3,red);
-  rect(255,22,87,5,dark);rect(250,20,13,4,dark);rect(334,20,13,4,dark);
-  rect(294,29,9,12,dark);rect(296,31,5,7,'#b78a59');
-  for(let x=281;x<316;x++){const y=42+Math.sin((x-281)*Math.PI/35)*4;rect(x,y,1,1,'#f5c28f');if(x%7===0)rect(x,y,2,4,'#fff4df')}
- }else if(river){
-  for(let x=268;x<366;x+=29){let y=84;for(let w=24;w>4;w-=3){rect(x-w/2,y,w,5,dark);rect(x-w/2+2,y,w-4,1,'#b1839b');y-=5}}
- }else if(!city){
-  for(const [x,y] of [[284,43],[317,30],[340,51]]){
-   rect(x-10,y,21,20,dark);for(let j=0;j<13;j++)rect(x-j,y-12+j,2*j+1,1,dark);
-   for(let j=-6;j<8;j+=6)rect(x+j,y+5,2,5,palette[3]);
-  }
+ r(0,80,384,16,k);
+ switch(land){
+ case 'forest':case 'garden':case 'hills':
+ for(let x=130;x<395;x+=6+n(9))pine(x,83,10+n(land==='forest'?56:land==='garden'?24:12),n(3)?a:k);break;
+ case 'shrine':home(225,61,32);if(!motifs.includes('gate'))gate(349,39);break;
+ case 'mansion':home(272,54,67);for(let x of [209,243,329]){r(x-10,33,21,49);roof(x,23,16);for(let j=0;j<3;j++)r(x-3,38+j*12,6,6,c)}break;
+ case 'lake':r(0,63,384,33,b);for(let j=0;j<190;j++)r(130+n(256),64+n(32),2+n(21),1,[a,c,d][n(3)]);break;
+ case 'city':for(let x=130;x<384;x+=14){let y=19+n(50);r(x,y,13,80-y,a);for(let i=y+3;i<77;i+=5)for(let j=2;j<12;j+=4)if(n(3))r(x+j,i,2,2,n(4)?b:d)}break;
+ case 'hall':for(let x=144;x<392;x+=42){oval(x,38,14,29,a);r(x-14,36,29,37,a);r(x+17,0,9,80);r(x+18,0,2,80,b);r(x+13,72,17,7)}r(0,79,384,2,c);break;
+ case 'cave':for(let x=128;x<390;x+=6){let h=n(24);r(x,0,7,h+4);r(x+2,h,3,9);r(x,78-n(11),7,25,a)}break;
+ case 'machine':for(let x=150;x<395;x+=30){r(x,0,23,80,a);r(x+2,0,2,80,c);for(let j=9;j<80;j+=21){r(x-3,j,29,6);r(x+5,j+2,7,1,d)}}break;
+ case 'lunar':for(let i=0;i<24;i++)oval(160+n(225),81+n(16),4+n(19),2,b);break;
+ case 'sky':case 'void':r(0,80,384,16,grad);break;
  }
- for(let x=0;x<384;x++){
-  const h=Math.max(0,17-Math.abs(x-371)*.23,22-x*.13)+rand(3);rect(x,96-h,1,h,dark);
-  if((x>350||x<141)&&rand(6)===1){const ht=10+rand(30);for(let j=0;j<ht;j++)rect(x-j*.19,94-h-ht+j,1+j*.4,1,dark)}
+ for(let index=0;index<motifs.length;index++){
+ const type=motifs[index],x=index?321:242,y=48;
+ switch(type){
+ case 'moon':case 'sun':case 'eclipse':case 'planet':
+ dot(x,31,21,d);if(type==='eclipse')dot(x,31,19,k);
+ if(type==='planet'){dot(x,31,20,'#3987d4');for(let i=0;i<13;i++)oval(x+n(23)-11,20+n(23),3+n(5),2,i%3?'#6bd7b2':d)}break;
+ case 'stars':case 'snow':case 'rain':case 'lights':case 'petals':case 'leaves':case 'mist':
+ for(let j=0;j<75;j++){let u=148+n(236),v=n(91);if(type==='mist'){g.globalAlpha=.2;r(u,45+n(33),n(66)+7,3,d);g.globalAlpha=1}
+ else if(type==='rain')line(u,v,u-3,v+7,c);
+ else if(type==='lights'){dot(u,v,2,b);dot(u,v,1,d)}
+ else if(type==='leaves'||type==='petals')line(u,v,u+2,v-1,type==='petals'?j%2?d:'#ff95c2':j%2?hot:c,2);
+ else {r(u,v,1,1,d);if(j%9===0){r(u-2,v,5,1,d);r(u,v-2,1,5,d)}}}break;
+ case 'clouds':for(let i=0;i<14;i++)oval(166+n(220),12+n(63),10+n(23),2+n(4),i%3?c:d);break;
+ case 'gate':gate(x,36);break;
+ case 'house':home(x,58,34);break;
+ case 'posts':for(let u of [188,221,350,371]){let h=u===221||u===350?28:14;r(u,h,10,76-h);r(u,h,3,73-h,c);r(u-1,h+7,12,3,d);r(u-2,h,14,2,d)}break;
+ case 'stones':for(let u=180;u<390;u+=26){let h=2+n(6);for(let j=0;j<h;j++){oval(u,86-7*j,12-j,4,a);oval(u-1,84-7*j,10-j,2,j%2?c:b)}}break;
+ case 'bamboo':for(let u=x-44;u<x+48;u+=11+n(8)){line(u,0,u+6,90,k,4);for(let j=0;j<5;j++){r(u+j,16*j,6,2,b);line(u+j,16*j,u+j+(j%2?13:-9),16*j-8,a,2)}}break;
+ case 'tree':case 'trees':for(let u of type==='tree'?[x]:[x-28,x+20]){r(u,33,7,53);for(let j=-2;j<=2;j++){line(u,57,u+j*16,32,k,4);for(let i=0;i<9;i++)dot(u+j*16+n(15)-7,17+n(22),7+n(6),[c,b,d][n(3)])}}break;
+ case 'stairs':case 'road':case 'rails':case 'spectrum':case 'river':
+ for(let j=0;j<48;j++){let t=5+j*.95,u=x+(type==='river'||type==='road'?Math.sin(j*.14)*19:0);r(u-t,48+j,2*t,1,type==='river'?j%4?b:c:type==='stairs'?j%5?a:c:k);for(let i of [-1,1])r(u+i*t,48+j,3,1,d);if(type==='rails'&&j%6===0)r(u-t,48+j,t*2,2,b);if(type==='spectrum')colors.forEach((f,i)=>r(u-t+i*t/3,48+j,t/3,1,f))}break;
+ case 'falls':for(let j=-29;j<30;j++)r(x+j,34+n(8),1,61,[b,c,d][n(3)]);for(let j=0;j<30;j++)oval(x+n(80)-40,86+n(10),6,3,c);break;
+ case 'bridge':r(161,61,224,7);r(161,50,224,2,d);for(let j=162;j<384;j+=17)r(j,49,3,13);break;
+ case 'fire':for(let j=150;j<384;j+=3){let h=n(26);r(j,85-h,4,20+h,hot);r(j,92-h*.6,4,h+7,c);r(j,94-h*.3,4,h+3,d)}break;
+ case 'rainbow':for(let j=0;j<6;j++)for(let i=-65;i<=65;i++)r(x+i,72-Math.sqrt(65**2-i*i)+j*3,3,3,colors[j]);break;
+ case 'books':for(let i=-46;i<46;i+=6)for(let j=0;j<4;j++){r(x+i,7+j*18,5,16,[b,c,a][n(3)]);r(x+i,10+j*18,4,1,d);r(x+i,23+j*18,6,2)}break;
+ case 'doors':for(let i=0;i<5;i++){let u=172+i*45,v=10+Math.abs(i-2)*11;r(u,v,32,56);r(u+3,v+3,26,50,c);r(u+5,v+5,21,48,a);r(u+21,v+27,3,3,d)}break;
+ case 'clock':case 'wheels':case 'rings':case 'coins':case 'drums':
+ for(let j of type==='clock'?[0]:[-1,0,1]){let u=x+j*27,v=41+Math.abs(j)*17;ring(u,v,j?12:19,d,type==='coins'?c:type==='drums'?hot:a);if(type==='clock'){line(u,v,u+9,v-8,d,2);line(u,v,u-7,v-12,d,2)}if(type==='wheels')for(let i=0;i<8;i++)line(u,v,u+11*Math.cos(i*.785),v+11*Math.sin(i*.785),c)}break;
+ case 'circuit':case 'grid':case 'bars':case 'glass':case 'checker':case 'field':
+ for(let j=0;j<8;j++)for(let i=0;i<8;i++){let u=x-40+i*10,v=8+j*9;if(type==='field')line(u,v+45,u+4,v+37,d,2);else if(type==='bars')r(u,v,5,9);else if(type==='circuit'){r(u,v,11,1,c);if(n(3)){r(u,v,1,10,d);dot(u,v,2,c)}}else r(u,v,9,8,type==='glass'?colors[n(6)]:type==='grid'?a:(i+j)%2?k:c)}break;
+ case 'tower':case 'towers':case 'cityline':for(let i=-3;i<=3;i++){let h=16+n(42);r(x+i*13,80-h,11,h);r(x+i*13+1,80-h,2,h,c);r(x+i*13+5,70-h,1,11,d)}break;
+ case 'train':r(x-63,51,119,23,d);r(x-63,66,119,4,hot);for(let j=0;j<12;j++)r(x-60+j*10,54,7,9,a);for(let i=0;i<20;i++)r(x+55+i,51+i,1,23-i,d);break;
+ case 'spiral':case 'web':for(let j=0;j<380;j++){let t=j*.09,u=x+Math.cos(t)*j*.1,v=y+Math.sin(t)*j*.1;r(u,v,2,2,d);if(type==='web'&&j%43===0)line(x,y,u*2-x,v*2-y,c)}break;
+ case 'beam':for(let j=0;j<90;j++){g.globalAlpha=.32;r(x-j*.46,j,j*.92+1,1,d)}g.globalAlpha=1;break;
+ case 'inverted':for(let i=0;i<4;i++){let w=42-i*9;r(x-w,5+i*16,2*w,12);r(x-w-5,4+i*16,2*w+10,2,c);r(x-4,8+i*16,8,5,d)}break;
+ case 'ship':for(let i=0;i<14;i++)r(x-36+i,52+i,72-2*i,1);r(x,18,3,36);for(let i=0;i<27;i++)r(x+3,21+i,i,1,d);r(x-31,53,63,2,c);break;
+ case 'seasons':case 'souls':case 'trio':colors.slice(0,type==='trio'?3:type==='seasons'?4:6).forEach((f,i)=>dot(x+29*Math.cos(i*1.25),48+27*Math.sin(i*1.25),type==='trio'?10:5,f));break;
+ case 'birds':case 'bats':for(let i=0;i<10;i++){let u=x-42+n(86),v=10+n(48);line(u-5,v-3,u,v,k,2);line(u,v,u+5,v-3,k,2);if(type==='bats')r(u-3,v,7,3)}break;
+ case 'flowers':case 'graves':for(let i=0;i<25;i++){let u=160+n(219),v=67+n(29);if(type==='flowers'){dot(u,v,3,i%3?c:d);dot(u,v,1,hot)}else{r(u,v-12,8,16,a);r(u,v-12,8,2,c)}}break;
+ case 'strings':for(let i=-2;i<=2;i++){let u=x+i*19,v=33+n(23);line(u,0,u,v,d);dot(u,v,4,d);line(u-6,v+7,u+6,v+7,c,2);r(u-3,v+4,7,13,hot)}break;
+ default:{
+ const pattern=fieldIcons[type];if(!pattern)throw Error(type);
+ const rows=pattern.split('/'),scale=type==='wings'||type==='plane'?4:3;
+ for(let offset of type==='guards'?[-21,21]:[0])rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v!=='.'){let u=x+offset+(i-rows[0].length/2)*scale,z=(type==='guards'?64:y)+(j-rows.length/2)*scale;r(u+1,z+1,scale,scale);r(u,z,scale,scale,v==='x'?d:v==='o'?c:v==='r'?hot:colors[i%6])}}))
  }
- const shade=g.createLinearGradient(0,0,201,0);shade.addColorStop(0,'#090e22');shade.addColorStop(.55,'#090e22ee');shade.addColorStop(1,'#090e2200');rect(0,0,202,96,shade);
+ }
+ }
+ const shade=g.createLinearGradient(0,0,218,0);shade.addColorStop(0,'#090e22');shade.addColorStop(.6,'#090e22ef');shade.addColorStop(1,'#090e2200');r(0,0,219,96,shade);
 }
 if(!window.fonicaMobileClean){
  window.addEventListener('load',()=>setTimeout(()=>{
