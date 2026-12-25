@@ -1861,3 +1861,23 @@ body.haspStudio47 #workspace #f67cpu{height:28px!important;min-height:28px!impor
 body.haspStudio47 #workspace .f61stat{min-height:29px!important;overflow:visible!important}
 </style>
 
+<style id="fonicaProcessorStyle2026">
+#fonicaProcessors2026{display:grid;gap:5px;margin:6px 0;color:#bfc0c6;font:12px monospace}
+#fonicaProcessors2026 details{background:#101014;border:1px solid #494963;border-radius:2px;padding:6px}
+#fonicaProcessors2026 summary{cursor:pointer;color:#b5b5e8;font-weight:bold;letter-spacing:.5px;padding:5px}
+#fonicaProcessors2026 .processorControls{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-top:1px solid #494963}
+#fonicaProcessors2026 label{display:flex;flex-direction:column;gap:4px;min-width:100px;flex:1}
+#fonicaProcessors2026 input,#fonicaProcessors2026 select{max-width:100%;accent-color:#8584ec;background:#181820;color:#bfc0c6}
+#fonicaProcessors2026 small{display:block;color:#9292aa;padding:4px}
+</style><script id="fonicaProcessor2026">
+window.addEventListener('load',()=>{
+if(window.fonicaMobileClean||document.getElementById('fonicaProcessors2026'))return;
+const get=id=>document.getElementById(id),anchor=get('pitchRack28');if(!anchor)return;
+const rack=document.createElement('section');rack.id='fonicaProcessors2026';rack.innerHTML='<details><summary>⊕ FONICA MCP-01 / MIDI CONTROL PROCESSOR</summary><div class="processorControls" id="mcpControls2026"></div><small>KEY / PART PITCH · APPLY AT NEXT PLAYBACK</small></details><details><summary>⊕ FONICA DEP-01 / DIGITAL EFFECT PROCESSOR</summary><div class="processorControls" id="depControls2026"></div><small>EXISTING DSP / NO DUPLICATE AUDIO GRAPH</small></details>';anchor.after(rack);
+const m=get('mcpControls2026'),d=get('depControls2026'),bindings=[];
+function proxy(parent,title,id){const label=document.createElement('label'),caption=document.createElement('span');caption.textContent=title;label.append(caption);parent.append(label);let control=null,source=null;function sync(){const next=get(typeof id==='function'?id():id);if(!next)return;if(next!==source||!control){source=next;control?.remove();control=source.cloneNode(true);control.removeAttribute('id');for(const a of [...control.attributes])if(a.name.startsWith('on'))control.removeAttribute(a.name);label.append(control);for(const ev of ['input','change'])control.addEventListener(ev,()=>{if(source.type==='checkbox')source.checked=control.checked;else source.value=control.value;source.dispatchEvent(new Event(ev,{bubbles:true}));});}if(control.tagName==='SELECT'&&control.innerHTML!==source.innerHTML)control.innerHTML=source.innerHTML;control.disabled=source.disabled;if(control.type==='checkbox')control.checked=source.checked;else if(document.activeElement!==control)control.value=source.value;}bindings.push(sync);sync();}
+const sync=()=>bindings.forEach(f=>f());proxy(m,'KEY MODE','keyMode182');proxy(m,'TRANSPOSE','keyOffset182');proxy(m,'PART','pitchTarget28');proxy(m,'PART PITCH','pitchSlider28');proxy(m,'VELOCITY COLOR','velocityColor');
+const ch=document.createElement('select');for(let i=0;i<21;i++)ch.add(new Option('CH '+String(i).padStart(2,'0'),i));const label=document.createElement('label');label.textContent='CHANNEL';label.append(ch);m.append(label);ch.onchange=sync;proxy(m,'LEVEL',()=> 'mix18_'+ch.value+'_gain');proxy(m,'PANPOT',()=> 'mix18_'+ch.value+'_pan');proxy(d,'REVERB','room');proxy(d,'SPACE / DELAY','space');proxy(d,'BRIGHTNESS','bright');proxy(d,'CHORUS / SELECTED CH',()=> 'chor16_'+ch.value);proxy(d,'LOW EQ / SELECTED CH',()=> 'mix18_'+ch.value+'_low');proxy(d,'HIGH EQ / SELECTED CH',()=> 'mix18_'+ch.value+'_high');
+const apply=document.createElement('button');apply.textContent='APPLY / REPLAY';apply.onclick=()=>get('play')?.click();m.append(apply);rack.addEventListener('toggle',sync,true);document.addEventListener('change',e=>{if(!rack.contains(e.target))sync()});document.addEventListener('input',e=>{if(!rack.contains(e.target))sync()});const target=get('pitchTarget28');if(target)new MutationObserver(sync).observe(target,{childList:true,subtree:true});sync();
+},{once:true});
+</script>
