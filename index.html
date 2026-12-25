@@ -1897,11 +1897,11 @@ html.fonicaBlackScreenActive,html.fonicaBlackScreenActive body{scrollbar-width:n
 </style>
 <script id="fonicaBlackScreen20261225Script">
 (()=>{function mount(){if(document.getElementById('fonicaBlackScreenButton20261225'))return;
-const host=document.getElementById('transportControls');if(!host)return;
+const host=document.querySelector('header .brandrow');if(!host)return;
 const button=document.createElement('button');button.type='button';button.id='fonicaBlackScreenButton20261225';button.textContent='BLACK SCREEN';button.title='Black screen / Esc or click to restore';button.setAttribute('aria-pressed','false');
 const overlay=document.createElement('div');overlay.id='fonicaBlackScreen20261225';overlay.hidden=true;overlay.setAttribute('aria-hidden','true');document.body.append(overlay);
 let previous=null;function set(on){if(on){previous=document.activeElement;if(previous===button)button.blur()}overlay.hidden=!on;document.documentElement.classList.toggle('fonicaBlackScreenActive',on);button.setAttribute('aria-pressed',String(on));if(!on&&previous&&previous!==button&&previous.isConnected)previous.focus({preventScroll:true})}
-button.addEventListener('click',()=>set(overlay.hidden));overlay.addEventListener('click',()=>set(false));window.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();set(false)}},true);host.append(button)}
+button.addEventListener('click',()=>set(overlay.hidden));overlay.addEventListener('click',()=>set(false));window.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();set(false)}},true);host.insertBefore(button,host.querySelector('.driverline'))}
 if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true})})();
 </script>
 
@@ -1913,3 +1913,5 @@ html body.haspStudio47:not(.fonicaMobileClean) header .brandrow{display:flex!imp
 html body.haspStudio47:not(.fonicaMobileClean) header .brandrow>.driverline{position:static!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;margin:0 0 0 auto!important;padding:0!important;text-align:right!important;white-space:nowrap!important;transform:none!important}
 }
 </style>
+
+<style id="blackScreenVisibleHeader20261225">html body #fonicaBlackScreenButton20261225{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;background:#080810!important;color:#aaaaf0!important;border:1px solid #555580!important;border-radius:0!important;font:10px monospace!important;padding:4px 8px!important;white-space:nowrap!important;margin-left:auto!important;cursor:pointer!important}html body header .brandrow>.driverline{margin-left:8px!important}</style>
