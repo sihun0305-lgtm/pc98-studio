@@ -1854,6 +1854,10 @@ body.haspStudio47 #workspace #f67cpu{height:28px!important;min-height:28px!impor
 body.haspStudio47 #workspace .f61stat{min-height:29px!important;overflow:visible!important}
 </style>
 <style id="fonicaFmdPanHalf100">
+/* Separate ON/OFF and PANPOT into distinct grid rows; the old ring spanned both. */
+html body.haspStudio47 #workspace #f61codes{grid-auto-rows:minmax(16px,auto)!important;row-gap:2px!important}
+html body.haspStudio47 #workspace #f61codes .f61ring{grid-row:1!important;grid-row-end:2!important}
+html body.haspStudio47 #workspace #f61codes .f61label:nth-child(23){grid-row:2!important;grid-column:1!important}
 /* PANPOT belongs to its own row, not the ON/OFF indicator row. */
 html body.haspStudio47 #workspace #f61codes .f61pan{
   display:block!important;position:relative!important;box-sizing:border-box!important;
@@ -1863,7 +1867,7 @@ html body.haspStudio47 #workspace #f61codes .f61pan{
   overflow:hidden!important;border-radius:50%!important;
   border:1px solid #aaaab8!important;background:#000!important;
   color:transparent!important;font-size:0!important;line-height:0!important;
-  visibility:visible!important;grid-row:auto!important;
+  visibility:visible!important;grid-row:2!important;grid-row-end:3!important;
 }
 html body.haspStudio47 #workspace #f61codes .f61pan::before{
   content:""!important;display:block!important;position:absolute!important;
