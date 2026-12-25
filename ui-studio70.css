@@ -114,8 +114,8 @@ body.haspStudio47 #codeBlock>.blockTitle{display:none!important}
 body.haspStudio47 #f61codes{grid-template-columns:43px repeat(21,minmax(0,1fr))!important;gap:1px 0!important;font-size:clamp(5px,.62vw,9px)!important;letter-spacing:-.65px!important;color:#c9cbd0!important;line-height:1.05!important}
 body.haspStudio47 #f61codes .f61label{color:#c1c3c9!important}
 body.haspStudio47 #f61codes .f61ring{width:92%!important;max-width:23px!important;border-color:#aeb1ba!important;background:#000!important;box-shadow:none!important;position:relative;grid-row:1 / span 2}
-body.haspStudio47 #f61codes .f61ring::before{content:"";position:absolute;width:38%;height:1px;top:12%;left:31%;background:#aeb1ba}
-body.haspStudio47 #f61codes .f61ring.active::before{background:#b6ff45;height:2px}
+
+
 body.haspStudio47 #f61codes .f61pan{visibility:hidden!important;grid-row:2}
 body.haspStudio47 #f61codes .f61label:nth-child(23){grid-column:1;grid-row:2}
 body.haspStudio47 #f61codes .f61ring.active{border-color:#d6deee!important}
@@ -187,10 +187,10 @@ body.haspStudio47 #appNav148 button[aria-current=true]{background:#171d35!import
 body.haspStudio47 #transportControls,body.haspStudio47 #library255,body.haspStudio47 #workspace,body.haspStudio47 #lowerSettings26,body.haspStudio47 #candidate136{scroll-margin-top:6px!important}
 
 /* haspMeter70 */
-body.haspStudio47 #f61codes .f61ring::before{width:2px!important;height:30%!important;top:8%!important;left:calc(50% - 1px)!important;transform-origin:50% 140%;transform:rotate(var(--pan70,0deg));background:#b6c1e8!important}body.haspStudio47 #f61codes .f61ring.active::before{background:#b6ff45!important}body.haspStudio47 #mixboard .bar::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:var(--haspPeak70,0%);height:1px;background:#b4c5ff;pointer-events:none}body.haspStudio47 #mixboard .bar b{transform-origin:bottom}
+body.haspStudio47 #mixboard .bar::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:var(--haspPeak70,0%);height:1px;background:#b4c5ff;pointer-events:none}body.haspStudio47 #mixboard .bar b{transform-origin:bottom}
 /* Studio 71: geometrically circular pan indicators and independent meter refresh. */
 body.haspStudio47 #f61codes .f61ring{display:block!important;box-sizing:border-box!important;width:min(90%,23px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1 / 1!important;align-self:center!important;justify-self:center!important;margin:0!important;padding:0!important;border-radius:50%!important;line-height:0!important;overflow:hidden!important}
-body.haspStudio47 #f61codes .f61ring::before{width:2px!important;height:37%!important;left:calc(50% - 1px)!important;top:13%!important;transform-origin:50% 100%!important;transition:transform 90ms linear}
+
 body.haspStudio47 #mixboard .bar b{transition:none!important;will-change:transform;transform-origin:bottom!important}
 body.haspStudio47 #mixboard .bar::before{transition:none!important;bottom:0;height:100%;clip-path:inset(calc(100% - 1px) 0 0);transform:translateY(clamp(calc(1px - 100%),calc(0% - var(--haspPeak70,0%)),0px))}
 
