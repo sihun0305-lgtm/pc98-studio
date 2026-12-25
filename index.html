@@ -1024,7 +1024,7 @@ sync();window.fonicaUIPoll(sync,250,panel);
 
 
 <script id="haspPanLogic70">if(!window.fonicaMobileClean){
-window.addEventListener('load',()=>{if(!window.haspStudio47)return;const rings=[...document.querySelectorAll('#f61codes .f61pan')];function sync(){if(document.hidden)return;const p=window.haspPan70||[];rings.forEach((r,i)=>{const v=p[i];const angle=((v??0)*135).toFixed(1)+'deg';if(r.dataset.pan78!==angle){r.dataset.pan78=angle;r.style.setProperty('--pan70',angle)}const title=v==null?'No active MIDI note':'MIDI PAN '+Math.round(v*64);if(r.title!==title)r.title=title})}sync();window.fonicaUIPoll(sync,200,document.getElementById('f61codes'))});
+window.addEventListener('load',()=>{if(!window.haspStudio47)return;const rings=[...document.querySelectorAll('#f61codes .f61ring')];function sync(){if(document.hidden)return;const p=window.haspPan70||[];rings.forEach((r,i)=>{const v=p[i];const angle=((v??0)*135).toFixed(1)+'deg';if(r.dataset.pan78!==angle){r.dataset.pan78=angle;r.style.setProperty('--pan70',angle)}const title=v==null?'No active MIDI note':'MIDI PAN '+Math.round(v*64);if(r.title!==title)r.title=title})}sync();window.fonicaUIPoll(sync,200,document.getElementById('f61codes'))});
 }</script>
 <style id="haspAligned85">
 body.haspStudio47 #mixBlock{grid-template-columns:clamp(48px,6vw,76px) minmax(0,1fr)!important;gap:0!important;box-sizing:border-box!important}
@@ -1854,29 +1854,18 @@ body.haspStudio47 #workspace #f67cpu{height:28px!important;min-height:28px!impor
 body.haspStudio47 #workspace .f61stat{min-height:29px!important;overflow:visible!important}
 </style>
 <style id="fonicaFmdPanHalf100">
-/* Separate ON/OFF and PANPOT into distinct grid rows; the old ring spanned both. */
-html body.haspStudio47 #workspace #f61codes{grid-auto-rows:minmax(16px,auto)!important;row-gap:2px!important}
-html body.haspStudio47 #workspace #f61codes .f61ring{grid-row:1!important;grid-row-end:2!important}
-html body.haspStudio47 #workspace #f61codes .f61label:nth-child(23){grid-row:2!important;grid-column:1!important}
-/* PANPOT belongs to its own row, not the ON/OFF indicator row. */
-html body.haspStudio47 #workspace #f61codes .f61pan{
-  display:block!important;position:relative!important;box-sizing:border-box!important;
-  width:clamp(9px,1.2vw,15px)!important;height:clamp(9px,1.2vw,15px)!important;
-  min-width:0!important;min-height:0!important;aspect-ratio:1!important;
-  justify-self:center!important;align-self:center!important;
-  overflow:hidden!important;border-radius:50%!important;
-  border:1px solid #aaaab8!important;background:#000!important;
-  color:transparent!important;font-size:0!important;line-height:0!important;
-  visibility:visible!important;grid-row:2!important;grid-row-end:3!important;
-}
-html body.haspStudio47 #workspace #f61codes .f61pan::before{
+/* Replace the original blue bar inside the existing round indicators. No extra row. */
+html body.haspStudio47 #workspace #f61codes .f61ring::before,
+html body.haspStudio47.fonicaHoot91 #workspace #f61codes .f61ring::before,
+html body.haspStudio47.fonicaGold14359 #workspace #f61codes .f61ring::before{
   content:""!important;display:block!important;position:absolute!important;
-  inset:12%!important;width:76%!important;height:76%!important;
+  inset:12%!important;top:12%!important;left:12%!important;
+  width:76%!important;height:76%!important;
   border:0!important;border-radius:50%!important;
   background:linear-gradient(to right,#fff 0 50%,transparent 50% 100%)!important;
   transform:rotate(var(--pan70,0deg))!important;
-  transform-origin:center center!important;
-  box-shadow:none!important;transition:transform 90ms linear!important;
+  transform-origin:center center!important;box-shadow:none!important;
+  transition:transform 90ms linear!important;
 }
-html body.haspStudio47 #workspace #f61codes .f61pan::after{content:none!important;display:none!important}
+html body.haspStudio47 #workspace #f61codes .f61ring::after{content:none!important;display:none!important}
 </style>
