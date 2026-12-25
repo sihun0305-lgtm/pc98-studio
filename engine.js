@@ -504,12 +504,12 @@ function prunePlaybackMonitor(now){
  monitorSweepAt=now;
  for(const lane of live){
   let write=0;
-  for(const note of lane)if(note.end>now)lane[write++]=note;
+  for(const note of lane)if((note.visualUntil??note.end)>now)lane[write++]=note;
   lane.length=write;
  }
 }
 function track(ch,n,start,end,v,program,routeFonica='UNKNOWN'){if(window.fonicaMobileClean)return;
- if(ac)prunePlaybackMonitor(ac.currentTime);if(fallback1221&&mode==='music'){const key=ch+':'+(program??-1)+':'+fallback1221;const row=toneAudit14325.get(key);if(row)row.count++;else if(toneAudit14325.size<256)toneAudit14325.set(key,{ch,program,reason:fallback1221,count:1});}live[ch].push({n,start,end,v,program,routeFonica,pan:panCapture70?.pan??0,expression:panCapture70?.expression??null,fallback:fallback1221||(recordedPlan14315?.get(ch+':'+program)===false?'Recorded PCM unavailable at start / fixed internal voice':'')})}function audible(i){return !mute[i]&&(!solo.some(Boolean)||solo[i])}function rms(a){if(!a)return 0;const cached=meterRead75.get(a);if(cached?.epoch===rmsEpoch75)return cached.value;let x=rmsScratch.get(a);if(!x||x.length!==a.fftSize){x=new Float32Array(a.fftSize);rmsScratch.set(a,x)}a.getFloatTimeDomainData(x);let sum=0;for(let i=0;i<x.length;i++)sum+=x[i]*x[i];const value=Math.min(1,Math.sqrt(sum/x.length)*5);if(cached){cached.epoch=rmsEpoch75;cached.value=value}else meterRead75.set(a,{epoch:rmsEpoch75,value});return value}const keyBlack28=new Set([1,3,6,8,10]);
+ if(ac)prunePlaybackMonitor(ac.currentTime);if(fallback1221&&mode==='music'){const key=ch+':'+(program??-1)+':'+fallback1221;const row=toneAudit14325.get(key);if(row)row.count++;else if(toneAudit14325.size<256)toneAudit14325.set(key,{ch,program,reason:fallback1221,count:1});}live[ch].push({n,start,end,visualUntil:end+0.13,v,program,routeFonica,pan:panCapture70?.pan??0,expression:panCapture70?.expression??null,fallback:fallback1221||(recordedPlan14315?.get(ch+':'+program)===false?'Recorded PCM unavailable at start / fixed internal voice':'')})}function audible(i){return !mute[i]&&(!solo.some(Boolean)||solo[i])}function rms(a){if(!a)return 0;const cached=meterRead75.get(a);if(cached?.epoch===rmsEpoch75)return cached.value;let x=rmsScratch.get(a);if(!x||x.length!==a.fftSize){x=new Float32Array(a.fftSize);rmsScratch.set(a,x)}a.getFloatTimeDomainData(x);let sum=0;for(let i=0;i<x.length;i++)sum+=x[i]*x[i];const value=Math.min(1,Math.sqrt(sum/x.length)*5);if(cached){cached.epoch=rmsEpoch75;cached.value=value}else meterRead75.set(a,{epoch:rmsEpoch75,value});return value}const keyBlack28=new Set([1,3,6,8,10]);
 const keyWhite28=Array.from({length:128},(_,k)=>k).filter(k=>!keyBlack28.has(k%12));
 // v1.25.30: exact MIDI key geometry, integer pixel boundaries and responsive backing store.
 const pianoCache14345=new Map();
@@ -734,7 +734,7 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
  if(audioUrgent14343||nowT-lastFrameT<1000/10-2)return;const idle1421=!mode&&!voices.length;if(idle1421&&nowT-idlePaint1421<500)return;if(idle1421)idlePaint1421=nowT;if(document.hidden||nowT-lastFrameT<1000/(!mode&&!voices.length?4:Math.min(mobileVisual?8:12,displayFps46))-2)return;fpsVal+=(1000/Math.max(1,nowT-lastFrameT)-fpsVal)*.08;lastFrameT=nowT;let now=ac?.currentTime||0;let count=0;const uiState=mode+':'+paused,paintChannels=!window.fonicaMobileClean||!mode||paused||uiState!==mobileChannelState||nowT-mobileChannelUIAt>=1000;if(paintChannels){mobileChannelUIAt=nowT;mobileChannelState=uiState;}rows.forEach((r,i)=>{const lane=live[i],current=currentNotes46[i];
  current.length=0;
  let w=0;
- for(const note of lane)if(note.end>now){
+ for(const note of lane)if((note.visualUntil??note.end)>now){
   lane[w++]=note;
   if(note.start<=now)current.push(note);
  }
