@@ -1258,6 +1258,7 @@ function resumeDisplay58(){
  visualGeometry14341At=-Infinity;resumeSpectrumAt58=now+180;nextSpectrum46=resumeSpectrumAt58;nextMeterTime=now+85;
  visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);
 }
+window.addEventListener('fonica-black-screen-change',()=>{if(document.hidden||window.fonicaMobileClean)return;clearTimeout(visualFrame14341);visualFrame14341=0;if(document.documentElement.classList.contains('fonicaBlackScreenActive')){queueVisual14341();return;}const now=performance.now();visualGeometry14341At=-Infinity;nextMeterTime=now;nextSpectrum46=now+80;resumeSpectrumAt58=now+80;lastFrameT=now-110;window.pc98VisualResumeAt=now+500;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);});
 let resume14=0,lastResume14=-Infinity;
 function return14(){
  if(document.hidden)return;
