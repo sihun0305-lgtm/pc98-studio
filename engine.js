@@ -1654,7 +1654,7 @@ const additions11={"th09_03":{"title":"오리엔탈 다크 플라이트 | Orient
   }
  }
 };
-const newSongs11=new Set(Object.keys(additions11).map(k=>'lib_'+k));
+const newSongs11=new Set(["lib_th09_03","lib_th09_12","lib_th09_14","lib_th09_15","lib_th11_02","lib_th11_04","lib_th11_06","lib_th13_04","lib_th13_10","lib_th13_12","lib_th13_14","lib_th14_03","lib_th14_06","lib_th14_07","lib_th14_08","lib_th14_09","lib_th14_10","lib_th16_09","lib_th17_04","lib_th17_05","lib_th17_07","lib_th17_09"]);
 window.fonicaNew11=value=>newSongs11.has(value);
 for(const [key,record] of Object.entries(additions11)){
  libraryTitles[key]=record.title;
