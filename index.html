@@ -1889,3 +1889,18 @@ html body.haspStudio47:not(.fonicaMobileClean) header .driverline{margin-inline-
 html body.haspStudio47:not(.fonicaMobileClean) #fmdsp15Title small{text-align:right!important;justify-self:stretch!important}
 html body.haspStudio47:not(.fonicaMobileClean) :is(#workspace,#transportControls,#leftPane,#rightPane,#fmdspReference66,#fmdspConsole61,#specBlock,#mixBlock,#codeBlock){box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
 </style>
+
+<style id="fonicaBlackScreen20261225Style">
+#fonicaBlackScreen20261225{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;background:#000!important;z-index:2147483647!important;pointer-events:auto!important;margin:0!important;padding:0!important;border:0!important}
+#fonicaBlackScreen20261225[hidden]{display:none!important}
+html.fonicaBlackScreenActive,html.fonicaBlackScreenActive body{scrollbar-width:none!important}
+</style>
+<script id="fonicaBlackScreen20261225Script">
+(()=>{function mount(){if(document.getElementById('fonicaBlackScreenButton20261225'))return;
+const host=document.getElementById('transportControls');if(!host)return;
+const button=document.createElement('button');button.type='button';button.id='fonicaBlackScreenButton20261225';button.textContent='BLACK SCREEN';button.title='Black screen / Esc or click to restore';button.setAttribute('aria-pressed','false');
+const overlay=document.createElement('div');overlay.id='fonicaBlackScreen20261225';overlay.hidden=true;overlay.setAttribute('aria-hidden','true');document.body.append(overlay);
+let previous=null;function set(on){if(on){previous=document.activeElement;if(previous===button)button.blur()}overlay.hidden=!on;document.documentElement.classList.toggle('fonicaBlackScreenActive',on);button.setAttribute('aria-pressed',String(on));if(!on&&previous&&previous!==button&&previous.isConnected)previous.focus({preventScroll:true})}
+button.addEventListener('click',()=>set(overlay.hidden));overlay.addEventListener('click',()=>set(false));window.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();set(false)}},true);host.append(button)}
+if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true})})();
+</script>
