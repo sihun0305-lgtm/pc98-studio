@@ -554,7 +554,7 @@ function mountPanel17(){
    text(g,'LV',68,25);
    for(const [i,s] of [[0,'FM1'],[3,'FM4'],[6,'SSG'],[9,'ADP'],[10,'RHY'],[16,'MIDI']])text(g,s,left+Math.round(i*pitch),25,blue,i===9?15:17);
   }
-  text(g,fft?'MAX 63':'MAX 15',12,54);text(g,'SENS',12,201);text(g,'0',83,201);
+  text(g,fft?'MAX 63':'MAX 15',42.5,54,blue,17,true);text(g,'SENS',42.5,201,blue,17,true);text(g,'0',83,201);
   for(let j=0;j<10;j++)segment(g,24,61+j*13,37,8,j===4?peak:'#494675');
   segment(g,103,top,2,160,blue);
   for(let j=0;j<rows;j++)segment(g,j%4?99:96,top+j*5,j%4?4:7,2,blue);
