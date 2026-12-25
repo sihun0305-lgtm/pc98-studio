@@ -724,7 +724,7 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
    if(nextMeterTime<=nowT)nextMeterTime=nowT+period;
    rmsEpoch75++;studioMeters71(nowT);if(pcMixVisible)panel17?.levels();
   }
-  if(nowT>=nextSpectrum46-2){nextSpectrum46+=specPeriod;if(nextSpectrum46<=nowT)nextSpectrum46=nowT+specPeriod;
+  if(nowT>=resumeSpectrumAt58&&nowT>=nextSpectrum46-2){nextSpectrum46+=specPeriod;if(nextSpectrum46<=nowT)nextSpectrum46=nowT+specPeriod;
   if(specVisible46&&pcSpecVisible&&(active46||tail46||nowT-spectrumTick2717>=500)){
    spectrumTick2717=nowT;
    if(an&&anR&&active46){an.getByteFrequencyData(fftScratchL);anR.getByteFrequencyData(fftScratchR);}else{fftScratchL.fill(0);fftScratchR.fill(0);}
@@ -1233,22 +1233,23 @@ function switchWindow58(away){
  handoff58=!away&&!window.fonicaMobileClean&&!!haspBgEnabled87;
  handoffAt58=performance.now()+300;
  haspBgSync58();
- if(!away)window.pc98VisualResumeAt=performance.now()+350; // defer speculative PCM warming only
+ if(!away)window.pc98VisualResumeAt=performance.now()+650; // defer speculative PCM warming only
  if(away&&!paused&&mode==='music'&&$('haspBg58')?.checked)recoverAudio101();
 }
 window.addEventListener('blur',()=>switchWindow58(true));
+let resumeSpectrumAt58=0;
 function resumeDisplay58(){
  if(document.hidden||window.fonicaMobileClean)return;
  clearTimeout(visualFrame14341);visualFrame14341=0;
  const now=performance.now();
- visualGeometry14341At=-Infinity;nextSpectrum46=now+50;nextMeterTime=now;
+ visualGeometry14341At=-Infinity;resumeSpectrumAt58=now+180;nextSpectrum46=resumeSpectrumAt58;nextMeterTime=now+85;
  visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);
 }
 let resume14=0,lastResume14=-Infinity;
 function return14(){
  if(document.hidden)return;
  const away=away58;switchWindow58(false);
- if(resume14||(!away&&performance.now()-lastResume14<400))return;
+ if(resume14||performance.now()-lastResume14<250)return;
  resume14=setTimeout(()=>{
   resume14=0;if(document.hidden)return;
   lastResume14=performance.now();
