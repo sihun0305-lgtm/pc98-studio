@@ -1879,3 +1879,5 @@ const ch=document.createElement('select');for(let i=0;i<21;i++)ch.add(new Option
 const apply=document.createElement('button');apply.textContent='APPLY / REPLAY';apply.onclick=()=>get('play')?.click();m.append(apply);rack.addEventListener('toggle',sync,true);document.addEventListener('change',e=>{if(!rack.contains(e.target))sync()});document.addEventListener('input',e=>{if(!rack.contains(e.target))sync()});const target=get('pitchTarget28');if(target)new MutationObserver(sync).observe(target,{childList:true,subtree:true});sync();
 },{once:true});
 </script>
+<style id="classicOnlySwitch2026">#haspSwitch47,a[href*="ui=modern"],a[href*="ui=classic"]{display:none!important}</style>
+<script>window.addEventListener("load",()=>{document.querySelectorAll("#haspSwitch47,a[href*=\"ui=modern\"],a[href*=\"ui=classic\"]").forEach(e=>e.remove())},{once:true});</script>
