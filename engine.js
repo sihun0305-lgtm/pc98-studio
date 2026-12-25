@@ -523,16 +523,18 @@ function track(ch,n,start,end,v,program,routeFonica='UNKNOWN'){if(window.fonicaM
  if(ac)prunePlaybackMonitor(ac.currentTime);if(fallback1221&&mode==='music'){const key=ch+':'+(program??-1)+':'+fallback1221;const row=toneAudit14325.get(key);if(row)row.count++;else if(toneAudit14325.size<256)toneAudit14325.set(key,{ch,program,reason:fallback1221,count:1});}live[ch].push({n,start,end,visualUntil:end+0.13,v,program,routeFonica,pan:panCapture70?.pan??0,expression:panCapture70?.expression??null,fallback:fallback1221||(recordedPlan14315?.get(ch+':'+program)===false?'Recorded PCM unavailable at start / fixed internal voice':'')})}function audible(i){return !mute[i]&&(!solo.some(Boolean)||solo[i])}function rms(a){if(!a)return 0;const cached=meterRead75.get(a);if(cached?.epoch===rmsEpoch75)return cached.value;let x=rmsScratch.get(a);if(!x||x.length!==a.fftSize){x=new Float32Array(a.fftSize);rmsScratch.set(a,x)}a.getFloatTimeDomainData(x);let sum=0;for(let i=0;i<x.length;i++)sum+=x[i]*x[i];const value=Math.min(1,Math.sqrt(sum/x.length)*5);if(cached){cached.epoch=rmsEpoch75;cached.value=value}else meterRead75.set(a,{epoch:rmsEpoch75,value});return value}const keyBlack28=new Set([1,3,6,8,10]);
 const keyWhite28=Array.from({length:128},(_,k)=>k).filter(k=>!keyBlack28.has(k%12));
 // v1.25.30: exact MIDI key geometry, integer pixel boundaries and responsive backing store.
-const pianoCache14345=new Map();
+const pianoCache14345=new Map(),pianoPaint2026=new WeakMap();
 function rgb14362(k,f){return document.body.classList.contains('fonicaGold14359')?(document.body.style.getPropertyValue('--custom-'+k)||f):f}
 function keyboard(c,notes,size){
  const w=Math.max(150,Math.round((size?.w??c.clientWidth)||600)),h=Math.max(12,Math.round((size?.h??c.clientHeight)||17));
- if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;pianoPaint2026.delete(c);}
  const x=c.getContext('2d');if(!x)return;const n=keyWhite28.length,studio=!!window.haspStudio47,activeColor=rgb14362('note',document.body.classList.contains('fonicaHoot91')?'#a8d85b':studio?'#b6ff45':'#ffb000'),key=w+':'+h+':'+studio+':'+rgb14362('keys','#bfc0c6')+':'+rgb14362('bg','#0a0909');
  let p=pianoCache14345.get(key);
  const shape=(g,q,color)=>{g.fillStyle=color;if(q.w<=0||q.h<=0)return;if(typeof g.roundRect==='function'){g.beginPath();g.roundRect(q.x,1,q.w,q.h,[0,0,q.rad,q.rad]);g.fill()}else g.fillRect(q.x,1,q.w,q.h)};
  if(!p){const bg=document.createElement('canvas'),overlay=document.createElement('canvas');bg.width=overlay.width=w;bg.height=overlay.height=h;const g=bg.getContext('2d'),o=overlay.getContext('2d'),keys=[],black=[];g.fillStyle=rgb14362('bg','#0a0909');g.fillRect(0,0,w,h);let white=0;const edge=i=>Math.round(i*w/n);for(let k=0;k<128;k++){if(keyBlack28.has(k%12)){black.push([white,k]);continue}const l=edge(white),r=edge(white+1),kw=Math.max(1,r-l-(white<n-1?1:0)),kh=h-2,q={x:l,w:kw,h:kh,rad:Math.min(studio?3.5:1.5,kw/2,kh/2),black:false};keys[k]=q;shape(g,q,rgb14362('keys','#bfc0c6'));white++}for(const [i,k] of black){const center=edge(i),bw=Math.max(1,Math.floor(w/n*.62)),l=Math.max(0,center-Math.floor(bw/2)),r=Math.min(w,center+Math.ceil(bw/2)),kh=Math.round((h-2)*.60),q={x:l,w:r-l,h:kh,rad:0,black:true};keys[k]=q;shape(g,q,'#121010');shape(o,q,'#121010')}p={bg,overlay,keys};if(pianoCache14345.size>=4){const oldest=pianoCache14345.keys().next().value,old=pianoCache14345.get(oldest);pianoCache14345.delete(oldest);old.bg.width=old.bg.height=old.overlay.width=old.overlay.height=1;}pianoCache14345.set(key,p)}
- x.drawImage(p.bg,0,0);let whites=false;for(const k of notes){const q=p.keys[k];if(q&&!q.black){shape(x,q,activeColor);whites=true}}if(whites)x.drawImage(p.overlay,0,0);for(const k of notes){const q=p.keys[k];if(q?.black)shape(x,q,activeColor)}
+ const previous=pianoPaint2026.get(c),same=previous?.key===key&&previous.color===activeColor;let left=0,right=w;
+ if(same){left=w;right=0;const dirty=k=>{const q=p.keys[k];if(q){left=Math.min(left,q.x);right=Math.max(right,q.x+q.w)}};for(const k of previous.notes)if(!notes.has(k))dirty(k);for(const k of notes)if(!previous.notes.has(k))dirty(k);if(right<=left)return;left=Math.max(0,left-1);right=Math.min(w,right+1);}
+ x.save();x.beginPath();x.rect(left,0,right-left,h);x.clip();x.drawImage(p.bg,0,0);let whites=false;for(const k of notes){const q=p.keys[k];if(q&&!q.black&&q.x<right&&q.x+q.w>left){shape(x,q,activeColor);whites=true}}if(whites)x.drawImage(p.overlay,0,0);for(const k of notes){const q=p.keys[k];if(q?.black&&q.x<right&&q.x+q.w>left)shape(x,q,activeColor)}x.restore();pianoPaint2026.set(c,{key,color:activeColor,notes:new Set(notes)});
 }
 // Paint static piano keys immediately, independent of playback and viewport gating.
 if(!window.fonicaMobileClean)for(const row of rows){const c=row.querySelector('canvas.keys');if(c){c.style.setProperty('display','block','important');c.style.setProperty('visibility','visible','important');c.style.setProperty('opacity','1','important');c.style.setProperty('min-height','16px','important');try{keyboard(c,new Set())}catch(e){console.warn('Piano init',e)}}}
@@ -679,7 +681,7 @@ let frame=0,lastFrameT=performance.now(),fpsVal=60;let spectrumTick2717=0,idlePa
   const level=j?right:left,prev=smoothMeters28[i][j],ph=peakHold[i][j];
   const next=prev+(level-prev)*(level>prev?stereoAttack:decay);
   smoothMeters28[i][j]=next;
-  if(rowVisible)paint75(bars[j],'transform','scaleX('+next.toFixed(4)+')');
+  if(rowVisible)paint75(bars[j],'transform','scaleX('+next.toFixed(3)+')');
   if(level>=ph.p){ph.p=level;ph.t=now}
   else if(now-ph.t>.45)ph.p=Math.max(level,ph.p-dt*.65);
   const peak=bars[j].nextElementSibling;
@@ -716,14 +718,14 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
  const tail46=!window.fonicaMobileClean&&!active46&&(specState29.some(a=>a.some(v=>v>.003))||specPeak29.some(a=>a.some(v=>v>.015)));
  const mobileVisual=window.fonicaMobileClean||window.pc98Lite128||['ultra','balanced','render'].includes(window.pc98Mobile282);const ecoPressure=ecoPlaybackPressure()||!!(mode&&!paused&&voices.length>=queueBudget58());
  const displayFps46=Math.min(ecoPressure?5:60,Math.max(1,Number($('displayRate').value)||12));
- const specPeriod=active46||tail46?1000/Math.min(10,displayFps46):350;
+ const specPeriod=active46||tail46?1000/Math.min(ecoPressure?4:10,displayFps46):350;
  if(specPeriod!==specPeriod46){specPeriod46=specPeriod;nextSpectrum46=nowT;}
  if(!window.pc98Mini128&&!audioUrgent14343&&nowT-lastFrameT>=1000/Math.min(12,displayFps46)-2){
   if(nowT-visualGeometry14341At>=350){visualGeometry14341=rows.map(r=>{const k=rowElements1418(r).keys;const v=r.getBoundingClientRect();return {top:v.top,bottom:v.bottom,w:k.clientWidth,h:k.clientHeight}});visualGeometry14341At=nowT;}
  }
  if(!window.fonicaMobileClean&&!window.pc98Mini128&&!audioUrgent14343){
   // Preserve fractional timing across display ticks. Never catch up in bursts.
-  const period=active46?1000/Math.min(20,displayFps46):350;
+  const period=active46?1000/Math.min(ecoPressure?5:16,displayFps46):350;
   if(document.documentElement.classList.contains('audioBusy')!==!!ecoPressure)
    document.documentElement.classList.toggle('audioBusy',!!ecoPressure);
   if(period!==meterPeriod){
