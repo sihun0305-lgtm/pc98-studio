@@ -614,7 +614,7 @@ function mountPanel17(){
     let n=null;
     if(running&&audible(i))for(const e of live[i]){if(e.start<=now&&now<e.end)n=e}
     const pan=Math.min(1,Math.max(-1,window.haspPan70?.[i]??n?.pan??0)),angle=pan*1.45;
-    if(n){g.fillStyle='#ffffff';g.beginPath();g.arc(x,223,12,angle-Math.PI,angle);g.closePath();g.fill();g.save();g.translate(x,223);g.rotate(angle);g.fillStyle='#000000';g.beginPath();g.moveTo(0,-10);g.lineTo(-2.5,-6);g.lineTo(2.5,-6);g.closePath();g.fill();g.restore()}
+    if(n){g.fillStyle=rgb14362('keys','#bfc0c6');g.beginPath();g.arc(x,223,12,angle-Math.PI,angle);g.closePath();g.fill()}
     const program=isDrum(i)?['BD','SD','TOP','HH','TOM','RIM'][i-10]:String(n?.program??0).padStart(3,'0');
     text(g,program,x,259,paper,16,true);text(g,n?String(n.n).padStart(3,'0'):'---',x,279,paper,16,true);
    }
