@@ -1904,3 +1904,12 @@ let previous=null;function set(on){if(on){previous=document.activeElement;if(pre
 button.addEventListener('click',()=>set(overlay.hidden));overlay.addEventListener('click',()=>set(false));window.addEventListener('keydown',e=>{if(!overlay.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();set(false)}},true);host.append(button)}
 if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true})})();
 </script>
+
+<style id="classicHeaderRight20261225">
+@media(min-width:701px){
+html body.haspStudio47:not(.fonicaMobileClean) header{padding-right:12px!important}
+html body.haspStudio47:not(.fonicaMobileClean) header .titleblock{flex:1 1 0%!important;width:100%!important;max-width:none!important}
+html body.haspStudio47:not(.fonicaMobileClean) header .brandrow{display:flex!important;width:100%!important;max-width:none!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important}
+html body.haspStudio47:not(.fonicaMobileClean) header .brandrow>.driverline{position:static!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;margin:0 0 0 auto!important;padding:0!important;text-align:right!important;white-space:nowrap!important;transform:none!important}
+}
+</style>
