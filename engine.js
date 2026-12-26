@@ -1223,8 +1223,12 @@ async function prerender282(notes,label,offset){mobileSetup282(notes,label,offse
 
 
 let haspBgNode58=null,haspBgLoading58=false,haspBgPump58=null,haspBgEnabled87=null;let fonicaRecover83At=0;
-let handoff58=false,handoffAt58=0;
+let handoff58=false,handoffAt58=0,lastRegularTick58=-Infinity;
+function needsBackupTick58(){
+ return window.fonicaMobileClean||document.hidden||performance.now()-lastRegularTick58>=32;
+}
 function foregroundTick58(pump){
+ lastRegularTick58=performance.now();
  if(handoff58&&!away58&&performance.now()>=handoffAt58){
   pump();handoff58=false;haspBgSync58();return;
  }
@@ -1239,7 +1243,7 @@ async function haspBgInit58(){
  try{
  const ctx=ac;u=URL.createObjectURL(new Blob(["class HaspClock58 extends AudioWorkletProcessor {constructor(){super();this.enabled=false;this.pending=false;this.next=0;this.port.onmessage=e=>{if(e.data.ack){this.pending=false;return;}this.enabled=!!e.data.enabled;if(!this.enabled)this.pending=false;};}process(i,o){if(this.enabled&&!this.pending&&currentFrame>=this.next){this.next=currentFrame+Math.round(sampleRate*.045);this.pending=true;this.port.postMessage(1);}return true;}} registerProcessor('hasp-clock-58',HaspClock58);"],{type:'text/javascript'}));
  await ctx.audioWorklet.addModule(u);if(ctx!==ac)return;
- const node=new AudioWorkletNode(ctx,'hasp-clock-58',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});node.port.onmessage=()=>{try{if((away58||handoff58)&&!paused&&mode==='music'&&$('haspBg58')?.checked)haspBgPump58?.();}finally{node.port.postMessage({ack:true});}};node.connect(ctx.destination);haspBgNode58=node;haspBgEnabled87=null;haspBgSync58();
+ const node=new AudioWorkletNode(ctx,'hasp-clock-58',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});node.port.onmessage=()=>{try{if((away58||handoff58)&&!paused&&mode==='music'&&$('haspBg58')?.checked&&needsBackupTick58())haspBgPump58?.();}finally{node.port.postMessage({ack:true});}};node.connect(ctx.destination);haspBgNode58=node;haspBgEnabled87=null;haspBgSync58();
  }catch(e){console.warn('HASP background clock fallback',e);}finally{if(u)URL.revokeObjectURL(u);haspBgLoading58=false;}
 }
 let recoverAudio101Pending=false,mobileRecoveryAt=0;
@@ -1252,7 +1256,12 @@ function switchWindow58(away){
  handoffAt58=performance.now()+300;
  haspBgSync58();
  if(!away)window.pc98VisualResumeAt=performance.now()+650; // defer speculative PCM warming only
- if(away&&!paused&&mode==='music'&&$('haspBg58')?.checked)recoverAudio101();
+ if(away&&!paused&&mode==='music'&&$('haspBg58')?.checked){
+  if(!window.fonicaMobileClean&&!document.hidden&&ac?.state==='running'){
+   window.pc98AudioPriority14342=Math.max(window.pc98AudioPriority14342||0,performance.now()+300);
+   if(needsBackupTick58())recoverAudio101();
+  }else recoverAudio101();
+ }
 }
 window.addEventListener('blur',()=>switchWindow58(true));
 let resumeSpectrumAt58=0;
