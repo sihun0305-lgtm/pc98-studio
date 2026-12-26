@@ -1,7 +1,7 @@
 // Mobile shell only. Leave other pages and all third-party requests alone.
-const base=self.registration.scope,version='fonica-player-yuanxian-f522e52e-drum130';
+const base=self.registration.scope,version='fonica-player-stability-131-20261226';
 const url=name=>new URL(name,base).href;
-const scripts=['engine.js?v=yuanxian-f522e52e','instruments.js','songs-lite.js?v=85','ui-04.js','ui-08.js','drum-808.js'].map(url);
+const scripts=['engine.js?v=stability-131-20261226','instruments.js','songs-lite.js?v=85','ui-04.js','ui-08.js','drum-808.js'].map(url);
 const index=url('index.html');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
