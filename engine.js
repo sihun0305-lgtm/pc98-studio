@@ -127,7 +127,8 @@ window.fonicaFade94={get enabled(){return fade94On},toggle(){fade94On=!fade94On;
 const drumEQ=[];const drumBase=[850,2600,3000,2750,1250,1500];const drumLift=[1.04,1.04,1.04,1.04,1.04,1.04];const drumCeiling=[1050,2900,3350,3100,1600,1800];function updateDrumBrightness(){let v=+$('drumBright').value;$('drumBrightRead').textContent=v+'%';drumEQ.forEach((pair,i)=>pair.forEach(f=>f.frequency.setTargetAtTime(enabled23('pcm23')?Math.min(14500,[5500,8500,10500,9500,6500,8000][i]*v/100):Math.min(drumCeiling[i],drumBase[i]*Math.pow(drumLift[i],(v-100)/10)),ac.currentTime,.035)));}
 // Leave the audio graph intact when the page changes visibility.
 function connectMeterTap(source,destination){source.connect(destination)}
-let away58=document.hidden||!document.hasFocus(),reserve58=2.1;
+let away58=document.hidden||!document.hasFocus(),hidden58=document.hidden,reserve58=2.1;
+let visibilityGrace58=0,lastReturnPump58=-Infinity;
 // Limit future nodes without discarding notes or changing the song clock.
 // Under sustained load the minimum audio lead takes priority over the budget.
 function queueBudget58(){
@@ -1281,7 +1282,7 @@ function needsBackupTick58(){
 }
 function foregroundTick58(pump){
  lastRegularTick58=performance.now();
- if(handoff58&&!away58&&performance.now()>=handoffAt58){
+ if(handoff58&&!away58&&ac?.state==='running'&&performance.now()>=handoffAt58){
   pump();handoff58=false;haspBgSync58();return;
  }
  pump();
@@ -1299,20 +1300,23 @@ async function haspBgInit58(){
  }catch(e){console.warn('HASP background clock fallback',e);}finally{if(u)URL.revokeObjectURL(u);haspBgLoading58=false;}
 }
 let recoverAudio101Pending=false,mobileRecoveryAt=0;
-function recoverAudio101(){if(!ac||paused||mode!=='music'||!haspBgPump58||resumePending83)return;if(ac.state==='running'){haspBgPump58();return}if(ac.state==='closed'||recoverAudio101Pending)return;if(window.fonicaMobileClean&&performance.now()<mobileRecoveryAt)return;if(window.fonicaMobileClean)mobileRecoveryAt=performance.now()+1500;recoverAudio101Pending=true;const ctx=ac;const resume=ctx.resume();Promise.race([resume,new Promise((_,reject)=>setTimeout(()=>reject(Error('resume timeout')),2000))]).then(()=>{if(ac===ctx&&!paused&&mode==='music'){fade94Key='';fade94Sync();haspBgSync58();haspBgPump58?.()}}).catch(()=>{}).finally(()=>{recoverAudio101Pending=false});}
+function recoverAudio101(){if(!ac||paused||mode!=='music'||!haspBgPump58)return;if(ac.state==='running'){haspBgPump58();return}if(ac.state==='closed'||recoverAudio101Pending||resumePending83)return;if(window.fonicaMobileClean&&performance.now()<mobileRecoveryAt)return;if(window.fonicaMobileClean)mobileRecoveryAt=performance.now()+1500;recoverAudio101Pending=true;const ctx=ac,pump=haspBgPump58;let resume;try{resume=ctx.resume()}catch{recoverAudio101Pending=false;return}Promise.race([resume,new Promise((_,reject)=>setTimeout(()=>reject(Error('resume timeout')),2000))]).then(()=>{if(ac===ctx&&!paused&&mode==='music'&&haspBgPump58===pump){fade94Key='';fade94Sync();haspBgSync58();pump()}}).catch(()=>{}).finally(()=>{recoverAudio101Pending=false});}
 function switchWindow58(away){
- if(away===away58)return;
- away58=away;reserve58=2.1;
- // Keep the audio clock until a foreground interval actually fires.
+ const hidden=document.hidden,changed=hidden!==hidden58;
+ if(away===away58&&!changed)return;
+ away58=away;hidden58=hidden;reserve58=2.1;if(hidden)lastReturnPump58=-Infinity;
+ const now=performance.now();
+ // Keep background scheduling through the actual foreground handoff.
  handoff58=!away&&!window.fonicaMobileClean&&!!haspBgEnabled87;
- handoffAt58=performance.now()+300;
+ handoffAt58=now+300;
+ visibilityGrace58=now+3000;
  haspBgSync58();
- if(!away)window.pc98VisualResumeAt=performance.now()+650; // defer speculative PCM warming only
+ if(!hidden)window.pc98VisualResumeAt=now+650; // defer speculative PCM warming only
  if(away&&!paused&&mode==='music'&&$('haspBg58')?.checked){
-  if(!window.fonicaMobileClean&&!document.hidden&&ac?.state==='running'){
-   window.pc98AudioPriority14342=Math.max(window.pc98AudioPriority14342||0,performance.now()+300);
+  if(!window.fonicaMobileClean&&!hidden&&ac?.state==='running'){
+   window.pc98AudioPriority14342=Math.max(window.pc98AudioPriority14342||0,now+300);
    if(needsBackupTick58())recoverAudio101();
-  }else recoverAudio101();
+  }else recoverAudio101(); // visibilitychange must prime even after blur
  }
 }
 window.addEventListener('blur',()=>switchWindow58(true));
@@ -1321,19 +1325,23 @@ function resumeDisplay58(){
  if(document.hidden||window.fonicaMobileClean)return;
  clearTimeout(visualFrame14341);visualFrame14341=0;
  const now=performance.now();
- visualGeometry14341At=-Infinity;resumeSpectrumAt58=now+220;nextSpectrum46=resumeSpectrumAt58;nextMeterTime=now+120;
- lastFrameT=now;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},90);
+ const ready=mode!=='music'||paused||ac?.state==='running'&&visualHeadroom14361()>=.35;
+ visualGeometry14341At=-Infinity;resumeSpectrumAt58=now+(ready?50:220);nextSpectrum46=resumeSpectrumAt58;nextMeterTime=now+(ready?20:120);
+ lastFrameT=now;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},ready?20:90);
 }
 window.addEventListener('fonica-black-screen-change',()=>{if(document.hidden||window.fonicaMobileClean)return;clearTimeout(visualFrame14341);visualFrame14341=0;if(document.documentElement.classList.contains('fonicaBlackScreenActive')){queueVisual14341();return;}const now=performance.now();visualGeometry14341At=-Infinity;nextMeterTime=now;nextSpectrum46=now+80;resumeSpectrumAt58=now+80;lastFrameT=now-110;window.pc98VisualResumeAt=now+500;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);});
 let resume14=0,lastResume14=-Infinity;
 function return14(){
  if(document.hidden)return;
- const away=away58;switchWindow58(false);
- if(resume14||performance.now()-lastResume14<250)return;
+ switchWindow58(!document.hasFocus());
+ const now=performance.now();
+ if(mode==='music'&&!paused&&haspBgPump58&&now-lastReturnPump58>=80){
+  lastReturnPump58=now;recoverAudio101();
+ }
+ if(resume14||now-lastResume14<250)return;
  resume14=setTimeout(()=>{
   resume14=0;if(document.hidden)return;
   lastResume14=performance.now();
-  if(ac&&ac.state!=='running'&&mode==='music'&&!paused)recoverAudio101();
   resumeDisplay58();
  },0);
 }
@@ -2499,7 +2507,7 @@ $('demoChoice').addEventListener('change',()=>mataraQuickSync2712());
 $('mataraApply2712').onclick=()=>{if($('demoChoice').value==='lib_th16_15')$('play').click();};
 mataraQuickSync2712();
 
-if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.4";
+if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.5";
 
 
 // Independent, cached procedural 909-inspired percussion. No extra parallel voices.
@@ -2956,7 +2964,7 @@ showWork21($('demoChoice').value);
 const reproductionLink14326=document.createElement('a');reproductionLink14326.href='tone-reproduction.html';reproductionLink14326.target='_blank';reproductionLink14326.rel='noopener';reproductionLink14326.textContent='TONE REPRODUCTION LAB / 음색 재현 실험실';reproductionLink14326.style.cssText='display:block;margin:8px;color:#ffad55';$('transportControls').after(reproductionLink14326);
 /* Read-only UI priority signals. The audio scheduler itself is not modified. */
 // Watch both master channels only during active MIDI passages.
-let guardSession=null,silentChecks=0,lastRepair=-Infinity,guardClock=-1;
+let guardSession=null,silentChecks=0,lastRepair=-Infinity,guardClock=-1,guardPollAt=-Infinity;
 const guardSamples=new Float32Array(512);
 function restoreOutput(manual=false){
  if(!session||mode!=='music'||paused||!ac||(!manual&&performance.now()-lastRepair<30000))return;
@@ -3003,6 +3011,10 @@ if(!window.fonicaMobileClean)window.addEventListener('load',()=>setTimeout(()=>{
 },0),{once:true});
 if(!window.fonicaMobileClean)setInterval(()=>{
  if(!ac||!session||mode!=='music'||paused||ac.state!=='running'||!an||!anR||+vol.value===0){silentChecks=0;sinkOwner=null;if(!session){guardSession=null;guardClock=-1;}return}
+ const tick=performance.now(),gap=tick-guardPollAt;guardPollAt=tick;
+ if(document.hidden||away58||handoff58||tick<visibilityGrace58||gap>1500||visualHeadroom14361()<.06){
+  silentChecks=0;sinkOwner=null;guardClock=-1;return;
+ }
  if(outputStalled(ac)){restoreOutput();return}
  const time=ac.currentTime,pos=time-started;
  if(guardSession!==session){guardSession=session;silentChecks=0;guardClock=-1}
@@ -3017,7 +3029,7 @@ if(!window.fonicaMobileClean)setInterval(()=>{
  while(lo<hi){const m=(lo+hi)>>1;if(notes[m].time<pos-.55)lo=m+1;else hi=m}
  let hits=0;
  for(let j=lo;j<notes.length&&notes[j].time<pos-.08;j++){
-  const n=notes[j];if(n.v>.006&&audible(n.ch)&&buses[n.ch]?.gain.value>.001)hits++;
+  const n=notes[j];if(!isDrum(n.ch)&&n.time+n.d>pos+.04&&n.v>.006&&audible(n.ch)&&buses[n.ch]?.gain.value>.001)hits++;
  }
  silentChecks=hits?silentChecks+1:0;
  if(silentChecks>=5)restoreOutput();
@@ -3398,7 +3410,7 @@ function mountMidiPlayer(){
  $('autoNext21').checked=true;looping=false;
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica BETA 1.3.4 · MIDI Player';
+ document.title='Fonica BETA 1.3.5 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#e5e7ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 var(--ui13,system-ui);max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
