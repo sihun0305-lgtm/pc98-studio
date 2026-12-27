@@ -606,7 +606,7 @@ function mountPanel17(){
  const top=make(spec,true,70),bottom=make(canvas,false,21);
  let last=0,cold=false,quiet=false;
  const vals=new Float32Array(70),peaks=new Float32Array(70),hold=new Float64Array(70);
- const hz=Array.from({length:36},(_,i)=>20*Math.pow(600,i/35));
+ const hz=Array.from({length:36},(_,i)=>20*Math.pow(600,i/35));let lastBin=0;const bandBins=new Int32Array(36);
  panel17={
   hasTail(){return !cold&&(vals.some(v=>v>.01)||peaks.some(v=>v>.01));},
   spectrum(a,b,t){
@@ -614,10 +614,12 @@ function mountPanel17(){
    if(!running&&cold)return;
    const dt=Math.min(.5,(t-last)/1000);last=t;top.reset();cold=!running;
    const bin=(ac?.sampleRate||44100)/(an?.fftSize||4096);
+   if(bin!==lastBin){lastBin=bin;for(let i=0;i<36;i++)bandBins[i]=Math.floor(hz[i]/bin);}
+   const attack=1-Math.exp(-dt/.018),decay=1-Math.exp(-dt/.145);
    for(let i=0;i<70;i++){
-    const band=i%35,arr=i<35?a:b,l=Math.floor(hz[band]/bin),r=Math.min(arr.length,Math.max(l+1,Math.floor(hz[band+1]/bin)));
+    const band=i%35,arr=i<35?a:b,l=bandBins[band],r=Math.min(arr.length,Math.max(l+1,bandBins[band+1]));
     let raw=0;if(running)for(let k=l;k<r;k++)raw=Math.max(raw,arr[k]);
-    raw/=255;vals[i]+=(raw-vals[i])*(1-Math.exp(-dt/(raw>vals[i] ? .018 : .145)));
+    raw/=255;vals[i]+=(raw-vals[i])*(raw>vals[i]?attack:decay);
     if(vals[i]>=peaks[i]&&vals[i]>.01){peaks[i]=vals[i];hold[i]=t+400}
     else if(t>=hold[i])peaks[i]=Math.max(vals[i],peaks[i]-dt*.62);
     if(peaks[i]>.01||vals[i]>.01)cold=false;
@@ -632,7 +634,7 @@ function mountPanel17(){
     const g=bottom.ctx,x=bottom.cols[i][2],v=meterLevel71[i],p=meterPeak71[i];
     bottom.bar(i,v,p);if(v>.01||p>.01)quiet=false;
     let n=null;
-    if(running&&audible(i))for(const e of live[i]){if(e.start<=now&&now<e.end)n=e}
+    if(running&&audible(i)){const lane=live[i];for(let j=lane.length-1;j>=0;j--){const e=lane[j];if(e.start<=now&&now<e.end){n=e;break;}}}
     const pan=Math.min(1,Math.max(-1,window.haspPan70?.[i]??n?.pan??0)),angle=pan*1.45;
     if(n){g.fillStyle=rgb14362('keys','#bfc0c6');g.beginPath();g.arc(x,223,12,angle-Math.PI,angle);g.closePath();g.fill()}
     const program=isDrum(i)?['BD','SD','TOP','HH','TOM','RIM'][i-10]:String(n?.program??0).padStart(3,'0');
@@ -764,7 +766,7 @@ function draw(){if(window.fonicaMobileClean)return;queueVisual14341();if(documen
   if(nowT>=nextMeterTime-2){
    nextMeterTime+=period;
    if(nextMeterTime<=nowT)nextMeterTime=nowT+period;
-   rmsEpoch75++;meterSample1227=nowT;studioMeters71(nowT);if(pcMixVisible)panel17?.levels();measured14361=true;
+   if(pcMixVisible||!mobileRowObserver||rows.some(r=>mobileVisibleRows.has(r))){rmsEpoch75++;meterSample1227=nowT;studioMeters71(nowT);if(pcMixVisible)panel17?.levels();measured14361=true;}
   }
   if(nowT>=resumeSpectrumAt58&&nowT>=nextSpectrum46-2){nextSpectrum46+=specPeriod;if(nextSpectrum46<=nowT)nextSpectrum46=nowT+specPeriod;
   if(specVisible46&&pcSpecVisible&&(active46||tail46||nowT-spectrumTick2717>=500)){
@@ -2497,7 +2499,7 @@ $('demoChoice').addEventListener('change',()=>mataraQuickSync2712());
 $('mataraApply2712').onclick=()=>{if($('demoChoice').value==='lib_th16_15')$('play').click();};
 mataraQuickSync2712();
 
-if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.3";
+if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.4";
 
 
 // Independent, cached procedural 909-inspired percussion. No extra parallel voices.
@@ -3396,7 +3398,7 @@ function mountMidiPlayer(){
  $('autoNext21').checked=true;looping=false;
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica BETA 1.3.3 · MIDI Player';
+ document.title='Fonica BETA 1.3.4 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#e5e7ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 var(--ui13,system-ui);max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
