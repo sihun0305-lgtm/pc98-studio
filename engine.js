@@ -122,7 +122,7 @@ function b64ToBytes(b64){const bin=atob(b64),a=new Uint8Array(bin.length);for(le
 const isDrum=ch=>ch>=10&&ch<16;const names=[...Array.from({length:6},(_,i)=>'FM#'+i),...Array.from({length:3},(_,i)=>'SSG/FM#'+i),'ADPCM/FM','RHY-BD','RHY-SD','RHY-TOP','RHY-HH','RHY-TOM','RHY-RIM','MIDI#12','MIDI#13','MIDI#14','MIDI#15','MIDI#16'];const rows=names.map((n,i)=>{let d=document.createElement('div');d.className='channel';d.innerHTML=`<div class="info"><span>${String(i).padStart(2,'0')} <span class="engine23">PC-98</span> ${n}</span><div class="meter"><i></i><b></b></div><span class="pan">L · R</span><div class="meter"><i></i><b></b></div><span class="note">---</span></div><div class="instrumentName idle" aria-label="Current instrument">—</div><div class="signal"><canvas class="keys" width="600" height="30"></canvas><canvas class="scope" width="128" height="32"></canvas></div>`;channels.append(d);return d});let ac,master,roomInput,an,split,anR,source,audio,url,timer,step=0,mode='',voices=[],state=Array.from({length:21},()=>({n:0,t:0,v:0}));const $=id=>document.getElementById(id);let fade94Node=null,fade94Key='',fade94On=false;try{fade94On=localStorage.getItem('fonica.fade94')==='1'}catch(e){}
 function fade94Reset(){fade94Key='';if(fade94Node&&ac){const g=fade94Node.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(1,t)}}
 let fade94Incoming=false,fade94AutoDispatch=false;
-function fade94Sync(){if(!fade94Node||!ac)return;const enabled=fade94On&&mode==='music'&&Number.isFinite(total)&&total>0&&started<ac.currentTime+10;const incoming=enabled&&fade94Incoming&&!looping;const list=$('demoChoice')?.options;const out=enabled&&!!queue21&&!!$('autoNext21')?.checked&&!looping&&!!list&&!!nextPlayable1419(list,Array.prototype.findIndex.call(list,o=>o.value===queue21),1);const key=enabled?[started,total,incoming,out].join(':'):'off';if(key===fade94Key)return;fade94Key=key;const g=fade94Node.gain,t=ac.currentTime;g.cancelScheduledValues(t);if(!enabled){g.setTargetAtTime(1,t,.025);return}const elapsed=t-started,fi=Math.min(2.4,total/3),fo=Math.min(5,total/3),end=started+total,fadeStart=end-fo;let level=incoming?Math.max(0,Math.min(1,elapsed/fi)):1;if(out)level=Math.min(level,Math.max(0,Math.min(1,(end-t)/fo)));g.setValueAtTime(level,t);if(incoming&&t<started+fi){if(t<started)g.setValueAtTime(0,started);g.linearRampToValueAtTime(1,started+fi)}if(out&&t<end){if(t<fadeStart)g.setValueAtTime(1,fadeStart);g.linearRampToValueAtTime(0,end)}}
+function fade94Sync(){if(!fade94Node||!ac)return;const enabled=fade94On&&mode==='music'&&Number.isFinite(total)&&total>0&&started<ac.currentTime+10;const incoming=enabled&&fade94Incoming&&!looping;let out=false;if(enabled&&queue21&&$('autoNext21')?.checked&&!looping){const list=$('demoChoice')?.options;if(list){let idx=0;while(idx<list.length&&list[idx].value!==queue21)idx++;out=idx<list.length&&!!nextPlayable1419(list,idx,1);}}const key=enabled?started+':'+total+':'+incoming+':'+out:'off';if(key===fade94Key)return;fade94Key=key;const g=fade94Node.gain,t=ac.currentTime;g.cancelScheduledValues(t);if(!enabled){g.setTargetAtTime(1,t,.025);return}const elapsed=t-started,fi=Math.min(2.4,total/3),fo=Math.min(5,total/3),end=started+total,fadeStart=end-fo;let level=incoming?Math.max(0,Math.min(1,elapsed/fi)):1;if(out)level=Math.min(level,Math.max(0,Math.min(1,(end-t)/fo)));g.setValueAtTime(level,t);if(incoming&&t<started+fi){if(t<started)g.setValueAtTime(0,started);g.linearRampToValueAtTime(1,started+fi)}if(out&&t<end){if(t<fadeStart)g.setValueAtTime(1,fadeStart);g.linearRampToValueAtTime(0,end)}}
 window.fonicaFade94={get enabled(){return fade94On},toggle(){fade94On=!fade94On;try{localStorage.setItem('fonica.fade94',fade94On?'1':'0')}catch(e){}fade94Key='';fade94Sync();return fade94On}};
 const drumEQ=[];const drumBase=[850,2600,3000,2750,1250,1500];const drumLift=[1.04,1.04,1.04,1.04,1.04,1.04];const drumCeiling=[1050,2900,3350,3100,1600,1800];function updateDrumBrightness(){let v=+$('drumBright').value;$('drumBrightRead').textContent=v+'%';drumEQ.forEach((pair,i)=>pair.forEach(f=>f.frequency.setTargetAtTime(enabled23('pcm23')?Math.min(14500,[5500,8500,10500,9500,6500,8000][i]*v/100):Math.min(drumCeiling[i],drumBase[i]*Math.pow(drumLift[i],(v-100)/10)),ac.currentTime,.035)));}
 // Leave the audio graph intact when the page changes visibility.
@@ -954,7 +954,7 @@ function leanFM21(ch,n,d,v,t,program,mpan,detuneOffset=0,uGain=1){
  pan.pan.value=mpan??0;o.connect(g).connect(pan).connect(buses[ch]);for(const x of [m,o]){registerVoices14360(x);x.start(t);x.stop(end);x.onended=()=>{forget21(x);x.disconnect();if(x===o){mg.disconnect();g.disconnect();pan.disconnect();}};}track(ch,n,t,t+d,v,program,"FM");
 }
 const voiceIndex14360=new WeakMap();
-function registerVoices14360(...nodes){for(const node of nodes){voiceIndex14360.set(node,voices.length);voices.push(node);}}
+function registerVoices14360(node){if(arguments.length===1){voiceIndex14360.set(node,voices.length);voices.push(node);return;}for(let i=0;i<arguments.length;i++){const n=arguments[i];voiceIndex14360.set(n,voices.length);voices.push(n);}}
 function forget21(o){o.onended=null;const i=voiceIndex14360.get(o);if(i===undefined)return;voiceIndex14360.delete(o);const last=voices.pop();if(last!==o){voices[i]=last;voiceIndex14360.set(last,i);}}
 // v1.42: bounded six-/four-string fingering model; sample-based articulation, not a physical string solver.
 const stringState1420=Array.from({length:21},()=>({p:-1,strings:[],last:null,seq:0}));
@@ -2507,7 +2507,7 @@ $('demoChoice').addEventListener('change',()=>mataraQuickSync2712());
 $('mataraApply2712').onclick=()=>{if($('demoChoice').value==='lib_th16_15')$('play').click();};
 mataraQuickSync2712();
 
-if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.5";
+if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.6";
 
 
 // Independent, cached procedural 909-inspired percussion. No extra parallel voices.
@@ -3410,7 +3410,7 @@ function mountMidiPlayer(){
  $('autoNext21').checked=true;looping=false;
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica BETA 1.3.5 · MIDI Player';
+ document.title='Fonica BETA 1.3.6 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#e5e7ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 var(--ui13,system-ui);max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
