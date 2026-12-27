@@ -3344,35 +3344,36 @@ function mountMidiPlayer(){
  $('autoNext21').checked=true;looping=false;
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica BETA 1.3 · MIDI Player';
+ document.title='Fonica BETA 1.3.1 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#e5e7ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 var(--ui13,system-ui);max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
- header,nav,.time{display:flex;align-items:center;justify-content:space-between}header{padding:14px 18px 10px}strong{font-size:23px;letter-spacing:-1px}small,.time{font:11px var(--ui13,system-ui);font-variant-numeric:tabular-nums;color:#a2a9cf;letter-spacing:1px}
+ header,nav,.time{display:flex;align-items:center;justify-content:space-between}header{order:0;padding:14px 18px 10px}strong{font-size:23px;letter-spacing:-1px}small,.time{font:11px var(--ui13,system-ui);font-variant-numeric:tabular-nums;color:#a2a9cf;letter-spacing:1px}
  button,input{color:inherit;background:none;border:0;font:inherit;touch-action:manipulation}button{min-height:46px}button:active{background:#31324a}#open{color:#b9b5ff;font-size:14px}
- .tools12{display:flex;gap:8px;margin:0 16px 10px;grid-area:auto}
+ .tools12{order:2;display:flex;gap:8px;margin:0 16px 10px;grid-area:auto}
  #saved{border:1px solid #474660;border-radius:12px;padding:0 12px;color:#cbc9ef;font-size:13px}
  #saved[aria-pressed=true]{background:#b9b5ff;color:#151526}
  .saved>small:first-child{color:#66e6bf}.saved>small:first-child:after{content:' ✓';letter-spacing:0}
  #find{flex:1;min-width:0;background:#1c1d2d;padding:11px 14px;border-radius:12px;font-size:16px}
- section{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
+ section{order:3;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
  section button{display:grid;width:100%;text-align:left;grid-template-columns:40px minmax(0,1fr);padding:12px 18px;border-bottom:1px solid #202132;align-items:center;content-visibility:auto;contain-intrinsic-size:auto 63px}
  section button[hidden]{display:none}b,span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}b{font-weight:550}span{font-size:12px;color:#a2a4bc;margin-top:2px}
- [aria-current]{color:#c0baff;background:#22213c}footer{background:#191a2b;border-top:1px solid #373750;padding:14px 20px calc(12px + env(safe-area-inset-bottom))}
- #seek{width:100%;margin:0;accent-color:#b7b1ff;height:30px}nav{justify-content:space-evenly;margin-top:4px}nav button{width:54px;border-radius:50%;height:54px;display:grid;place-items:center}#toggle{background:#b9b5ff;color:#151526}svg{width:23px;fill:currentColor}
+ [aria-current]{color:#c0baff;background:#22213c}footer{order:1;margin:0 12px 12px;border:1px solid #373750;background:#191a2b;border-top:1px solid #373750;padding:14px 20px calc(12px + env(safe-area-inset-bottom))}
+ .volumeRow{display:flex;align-items:center;gap:12px;margin-top:8px;color:#a2a9cf;font-size:12px}.volumeRow input{flex:1;min-width:0;accent-color:#b7b1ff}.volumeRow output{min-width:38px;text-align:right} #seek{width:100%;margin:0;accent-color:#b7b1ff;height:30px}nav{justify-content:space-evenly;margin-top:4px}nav button{width:54px;border-radius:50%;height:54px;display:grid;place-items:center}#toggle{background:#b9b5ff;color:#151526}svg{width:23px;fill:currentColor}
  @media(max-height:480px){main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}header,.tools12,section{grid-column:1}footer{grid-column:2;grid-row:1/4;min-width:0;align-content:center}header{padding-block:0}}
- </style><main><header><div><strong>Fonica</strong>　<small>MOBILE · 1.3</small></div><button id="open">＋ 파일 열기</button></header>
+ </style><main><header><div><strong>Fonica</strong>　<small>MOBILE · 1.3.1</small></div><button id="open">＋ 파일 열기</button></header>
  <div class="tools12"><input id="find" type="search" placeholder="곡명 또는 작품 검색" aria-label="곡 검색"><button id="saved" aria-pressed="false">저장됨</button></div>
  <section aria-label="곡 목록"><p id="empty" hidden>검색 결과가 없어요.</p></section>
  <footer><b id="title"></b><span id="state" role="status"></span><progress id="pcm13" style="width:100%;height:5px;accent-color:#b9b5ff" hidden></progress>
  <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="재생 위치">
  <div class="time"><time id="pos"></time><time id="end"></time></div>
- <nav><button id="prev" aria-label="이전 곡"></button><button id="toggle"></button><button id="stop" aria-label="정지"></button><button id="next" aria-label="다음 곡"></button></nav></footer></main>`;
+ <nav><button id="prev" aria-label="이전 곡"></button><button id="toggle"></button><button id="stop" aria-label="정지"></button><button id="next" aria-label="다음 곡"></button></nav><label class="volumeRow">음량<input id="mobileVol" type="range" min="0" max="100" step="1" aria-label="음량"><output id="mobileVolText"></output></label></footer></main>`;
  const el=id=>root.getElementById(id),list=root.querySelector('section'),seek=el('seek'),choice=$('demoChoice');
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
  el('prev').innerHTML=icon('M5 5h3v14H5z M19 5v14L8 12z');
  el('next').innerHTML=icon('M16 5h3v14h-3z M5 5v14l11-7z');
  el('stop').innerHTML=icon('M5 5h14v14H5z');
+ const mobileVol=el('mobileVol');mobileVol.value=vol.value;el('mobileVolText').textContent=vol.value+'%';mobileVol.oninput=()=>{vol.value=mobileVol.value;vol.dispatchEvent(new Event('input'));el('mobileVolText').textContent=vol.value+'%'};
  const rowsByKey=new Map();
  let current,local=null,drag=false,tick=0,playing=null,stopped=true;
  function select(key){
