@@ -153,11 +153,10 @@ function playbackContext58(recovering=false){
  }
  return new Ctx({latencyHint:'playback'});
 }
-function init(replacement){if(!ac||replacement?.createGain){ac=replacement?.createGain?replacement:playbackContext58();if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0;
-function retireAux84(end,nodes){auxAudio84.add({end,nodes});}
-function sweepAux84(force=false){const now=ac?.currentTime??0;for(const item of auxAudio84){if(force||now>=item.end){for(const node of item.nodes)try{node.disconnect()}catch{}auxAudio84.delete(item);}}}
-setInterval(()=>{if(auxAudio84.size)sweepAux84();},250);
-function stopAll(keepSuspended=false){window.fonicaCycle14=0;jellyFinal05?.clear();clearVoyage14319();clearPureTone14324();lockedPCM14315.clear();recordedPlan14315=null;adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=0;fade94Reset();++playEpoch84;cancelRecorded138();++mobileToken282;reserve58=2.1;clearInterval(timer);timer=null;haspBgPump58=null;haspBgSync58();session=null;clearModule27();paused=false;legatoHistory.fill(null);resetStrings1420();rr143.fill(0);if(keepSuspended!==true&&ac&&ac.state==='suspended')ac.resume().catch(()=>{});if($('pauseResume'))$('pauseResume').textContent='Ⅱ PAUSE';lastHat=null;if(audio){audio.onended=null;audio.pause();audio.removeAttribute("src");audio.load();audio=null}if(url){URL.revokeObjectURL(url);url=null}if(source){source.disconnect();source=null}retireVoices138();sweepAux84(true);live.forEach(a=>a.length=0);currentNotes46.forEach(a=>a.length=0);mode='';updateBass1435(null);guitarStatus1434();scheduleCache70();autoGain184.fill(1);refresh23(null);mix();state.forEach(s=>s.v=0);$('status').textContent='정지됨';if($('driverSub'))$('driverSub').textContent='WEB AUDIO / YM2608 OPNA APPROX.';refreshDiagnostics138();window.fonicaFlushUI138?.();}$('stop').onclick=()=>{stopAll();if(ac&&ac.state==='running')ac.suspend().catch(()=>{});};const drumSamples=new Map();function sampleDrum(n,ch){
+function init(replacement){if(!ac||replacement?.createGain){ac=replacement?.createGain?replacement:playbackContext58();if(!ac.createStereoPanner){ac.createStereoPanner=()=>{const g=ac.createGain();g.pan=ac.createGain().gain;g.pan.value=0;return g;};}master=ac.createGain();master.gain.value=vol.value/100;if(!window.fonicaMobileClean){an=ac.createAnalyser();anR=ac.createAnalyser();an.fftSize=4096;anR.fftSize=4096;for(const analyser of [an,anR]){analyser.smoothingTimeConstant=.18;analyser.minDecibels=-85;analyser.maxDecibels=-25;}split=ac.createChannelSplitter(2);}let comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=6;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.16;let eq=ac.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=150;eq.gain.value=2;let makeup=ac.createGain();makeup.gain.value=1.4;master.connect(eq).connect(comp);drumSum=ac.createGain();drumCompressor=ac.createDynamicsCompressor();drumCompressor.threshold.value=-16;drumCompressor.knee.value=8;drumCompressor.ratio.value=3;drumCompressor.attack.value=.018;drumCompressor.release.value=.13;drumDry=ac.createGain();drumWet=ac.createGain();drumSum.connect(drumDry).connect(master);drumSum.connect(drumCompressor).connect(drumWet).connect(master);updateDrumComp();roomInput=ac.createGain();roomInput.gain.value=vol.value/100;if(!window.pc98Lite128)setupRoom(roomInput,comp);else{roomGain=ac.createGain();roomGain.gain.value=0;}comp.connect(makeup);setupMaster18(makeup,split);if(split){split.connect(an,0);split.connect(anR,1)}}if(ac.state!=='running'&&!paused)ac.resume().catch(()=>{});if(!buses.length)for(let i=0;i<21;i++){let g=ac.createGain(),route=window.fonicaMobileClean?g:setupMixer18(i,g);let sp=null,l=null,r=null;if(!window.fonicaMobileClean){sp=ac.createChannelSplitter(2);l=ac.createAnalyser();r=ac.createAnalyser();l.fftSize=r.fftSize=256;sp.connect(l,0);sp.connect(r,1);}if(isDrum(i)){let f=ac.createBiquadFilter(),f2=ac.createBiquadFilter();f.type=f2.type="lowpass";f.frequency.value=f2.frequency.value=drumBase[i-10];drumEQ.push([f,f2]);f.Q.value=f2.Q.value=.707;route.connect(f).connect(f2);f2.connect(drumSum);if(sp)connectMeterTap(f2,sp)}else{route.connect(master);route.connect(roomInput);if(sp)connectMeterTap(route,sp)}buses.push(g);meters.push(sp?[l,r]:null);if(!isDrum(i)&&!window.pc98Lite128)setupFx16(i,route)}mix();updateDrumBrightness()}vol.oninput=()=>{if(master){master.gain.value=vol.value/100;roomInput.gain.value=vol.value/100}};const auxAudio84=new Set();let playEpoch84=0,auxSweepTimer1311=0;
+function retireAux84(end,nodes){auxAudio84.add({end,nodes});if(!auxSweepTimer1311)auxSweepTimer1311=setInterval(sweepAux84,250);}
+function sweepAux84(force=false){const now=ac?.currentTime??0;for(const item of auxAudio84){if(force||now>=item.end){for(const node of item.nodes)try{node.disconnect()}catch{}auxAudio84.delete(item);}}if(!auxAudio84.size&&auxSweepTimer1311){clearInterval(auxSweepTimer1311);auxSweepTimer1311=0;}}
+function stopAll(keepSuspended=false){window.fonicaCycle14=0;jellyFinal05?.clear();clearVoyage14319();clearPureTone14324();lockedPCM14315.clear();recordedPlan14315=null;adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=0;fade94Reset();++playEpoch84;cancelRecorded138();++mobileToken282;reserve58=2.1;clearInterval(timer);timer=null;haspBgPump58=null;haspBgSync58();session=null;clearModule27();paused=false;legatoHistory.fill(null);resetStrings1420();rr143.fill(0);if(keepSuspended!==true&&ac&&ac.state==='suspended')ac.resume().catch(()=>{});if($('pauseResume'))$('pauseResume').textContent='Ⅱ PAUSE';lastHat=null;if(audio){audio.onended=null;audio.pause();audio.removeAttribute("src");audio.load();audio=null}if(url){URL.revokeObjectURL(url);url=null}if(source){source.disconnect();source=null}retireVoices138();sweepAux84(true);live.forEach(a=>a.length=0);currentNotes46.forEach(a=>a.length=0);mode='';visualWake1311();updateBass1435(null);guitarStatus1434();scheduleCache70();autoGain184.fill(1);refresh23(null);mix();state.forEach(s=>s.v=0);$('status').textContent='정지됨';if($('driverSub'))$('driverSub').textContent='WEB AUDIO / YM2608 OPNA APPROX.';refreshDiagnostics138();window.fonicaFlushUI138?.();}$('stop').onclick=()=>{stopAll();if(ac&&ac.state==='running')ac.suspend().catch(()=>{});};const drumSamples=new Map();function sampleDrum(n,ch){
  const key=ch+':'+n;if(drumSamples.has(key)){const b=drumSamples.get(key);drumSamples.delete(key);drumSamples.set(key,b);return b;}
  const sr=ac.sampleRate,k=ch-10,len=[.32,.20,.42,n===46?.22:.085,.28,.10][k],buf=ac.createBuffer(1,Math.ceil(sr*len),sr),a=buf.getChannelData(0);
  let seed=(n+31415)>>>0,phase=0,lo=0,slow=0,smooth=0;
@@ -721,7 +720,27 @@ function visualProfile14361(now){
  const requested=Math.max(1,Number($('displayRate').value)||10),low=!!(window.pc98Lite128||['ultra','balanced','render'].includes(window.pc98Mobile282));
  return visualCadence14361(requested,low,document.hidden,visualHeadroom14361(),now<visualSlowUntil14361);
 }
-let visualFrame14341=0;function queueVisual14341(){if(window.fonicaMobileClean)return;if(document.hidden||visualFrame14341)return;const active=!!((mode||voices.length)&&!paused||auditioning),tail=!active&&(visibleMeterTail14361()||visibleSpectrumTail14361()),delay=document.documentElement.classList.contains('fonicaBlackScreenActive')?350:active||tail?visualProfile14361(performance.now()).tick:350,due=performance.now()+delay;const callback=()=>{visualFrame14341=0;const now=performance.now();if(active&&!away58&&!document.documentElement.classList.contains('fonicaBlackScreenActive')&&now-due>120&&now>=(window.pc98VisualResumeAt||0)){nextMeterTime=now;nextSpectrum46=now+50;window.pc98VisualResumeAt=now+500;if(mode==='music'&&!paused)recoverAudio101();}draw()};visualFrame14341=setTimeout(callback,delay);}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(visualFrame14341){clearTimeout(visualFrame14341);}visualFrame14341=0;}else queueVisual14341();});// Independent meter and FFT clocks. Carry fractional FFT time forward
+let visualFrame14341=0,visualQuietSince1311=-1;
+function visualWake1311(){if(window.fonicaMobileClean)return;visualQuietSince1311=-1;queueVisual14341();}
+function queueVisual14341(){
+ if(window.fonicaMobileClean||document.hidden||visualFrame14341||document.documentElement.classList.contains('fonicaBlackScreenActive'))return;
+ const active=!!((mode||voices.length)&&!paused||auditioning),tail=!active&&(visibleMeterTail14361()||visibleSpectrumTail14361()),now=performance.now();
+ // Let meter peaks and channel scopes settle before sleeping; active cadence is unchanged.
+ if(mode||voices.length||auditioning||tail)visualQuietSince1311=-1;
+ else if(visualQuietSince1311<0)visualQuietSince1311=now;
+ else if(now-visualQuietSince1311>=5000)return;
+ const delay=active||tail?visualProfile14361(now).tick:350,due=now+delay;
+ const callback=()=>{visualFrame14341=0;const now=performance.now();if(active&&!away58&&!document.documentElement.classList.contains('fonicaBlackScreenActive')&&now-due>120&&now>=(window.pc98VisualResumeAt||0)){nextMeterTime=now;nextSpectrum46=now+50;window.pc98VisualResumeAt=now+500;if(mode==='music'&&!paused)recoverAudio101();}draw()};
+ visualFrame14341=setTimeout(callback,delay);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(visualFrame14341);visualFrame14341=0;}else visualWake1311();});
+if(!window.fonicaMobileClean){
+ // User actions, layout changes and asynchronous transport status changes wake an idle display.
+ for(const event of ['click','input','change','toggle','scroll'])document.addEventListener(event,visualWake1311,{capture:true,passive:true});
+ window.addEventListener('resize',visualWake1311,{passive:true});
+ const status=$('status');if(status&&typeof MutationObserver==='function')new MutationObserver(visualWake1311).observe(status,{childList:true,characterData:true,subtree:true});
+}
+// Independent meter and FFT clocks. Carry fractional FFT time forward
 // after a late frame; audio scheduling still takes priority.
 let nextMeterTime=0,meterPeriod=0;
 let nextSpectrum46=0,specPeriod46=0,specVisible46=!!spec;
@@ -1372,11 +1391,12 @@ function resumeDisplay58(){
  if(document.hidden||window.fonicaMobileClean)return;
  clearTimeout(visualFrame14341);visualFrame14341=0;
  const now=performance.now();
+ visualQuietSince1311=-1;
  const ready=mode!=='music'||paused||ac?.state==='running'&&visualHeadroom14361()>=.35;
  visualGeometry14341At=-Infinity;resumeSpectrumAt58=now+(ready?0:120);nextSpectrum46=resumeSpectrumAt58;nextMeterTime=now;meterTime71=now-33;specLast29=now-33;spectrumSample1227=-Infinity;
  lastFrameT=now-100;window.fonicaFlushUI138?.();visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},ready?0:25);
 }
-window.addEventListener('fonica-black-screen-change',()=>{if(document.hidden||window.fonicaMobileClean)return;clearTimeout(visualFrame14341);visualFrame14341=0;if(document.documentElement.classList.contains('fonicaBlackScreenActive')){queueVisual14341();return;}const now=performance.now();visualGeometry14341At=-Infinity;nextMeterTime=now;nextSpectrum46=now+80;resumeSpectrumAt58=now+80;lastFrameT=now-110;window.pc98VisualResumeAt=now+500;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);});
+window.addEventListener('fonica-black-screen-change',()=>{if(document.hidden||window.fonicaMobileClean)return;clearTimeout(visualFrame14341);visualFrame14341=0;if(document.documentElement.classList.contains('fonicaBlackScreenActive'))return;visualQuietSince1311=-1;const now=performance.now();visualGeometry14341At=-Infinity;nextMeterTime=now;nextSpectrum46=now+80;resumeSpectrumAt58=now+80;lastFrameT=now-110;window.pc98VisualResumeAt=now+500;visualFrame14341=setTimeout(()=>{visualFrame14341=0;draw()},0);});
 let resume14=0,lastResume14=-Infinity;
 function return14(){
  if(document.hidden)return;
@@ -1404,9 +1424,9 @@ document.addEventListener('pointerdown',()=>{if(!document.hidden&&ac&&ac.state!=
 
 let taikoPlayToken1438=0;function playNotes(notes,label,offset=0,taikoPrepared=false,pcmPrepared=false,spookyPrepared=false,drumsPrepared=false,startPaused=false){const jelly=notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null;if(!jelly)jellyFinal05.release();if(!pcmPrepared&&!taikoPrepared&&offset===0)toneAudit14325.clear();if(!pcmPrepared&&ac&&$('recorded143')?.checked&&!window.pc98Lite128&&$('engine').value!=='fm'&&notes.some(n=>!isDrum(n.ch)&&[26,27,28,33].includes(overrides[n.ch]??n.program))){const epoch=playEpoch84,token=++taikoPlayToken1438;lockedPCM14315.clear();$('status').textContent='PCM · 악기 준비 중';
  const taiko=!taikoPrepared&&taikoPCM59?.ctx!==ac&&notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116);
- Promise.all([prepareRecorded14315(notes,epoch),taiko?loadTaiko59():null]).then(([plan])=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;recordedPlan14315=plan;playNotes(notes,label,offset,taikoPrepared||taiko,true,false,false,startPaused)}).catch(e=>{if(epoch===playEpoch84&&token===taikoPlayToken1438){recordedPlan14315=new Map();playNotes(notes,label,offset,taikoPrepared,true,false,false,startPaused)}});return;}if(!taikoPrepared&&$('engine').value!=='fm'&&taikoPCM59?.ctx!==ac&&notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='PCM · 태고 준비 중';loadTaiko59().then(ok=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,true,pcmPrepared,false,false,startPaused)});return;}if(jelly&&!spookyPrepared&&ac&&jellyFinal05.needs(notes)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='SPOOKY LEAD / PREPARING PCM';const finish=()=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,taikoPrepared,pcmPrepared,true,false,startPaused);};jellyFinal05.prepare(notes,(done,count)=>{if(epoch===playEpoch84&&token===taikoPlayToken1438)$('status').textContent='SPOOKY LEAD / PCM '+done+' / '+count;}).then(ok=>{if(ok)finish();}).catch(e=>{console.warn('Spooky lead PCM preparation:',e);finish();});return;}clearTimeout(idleCache70);const drumProfile=touhouEnabled06(notes);if(!drumProfile){touhouReady06=null;}else if(!drumsPrepared&&ac&&notes.some(n=>isDrum(n.ch))&&!(touhouReady06?.notes===notes&&touhouReady06.ctx===ac&&touhouReady06.profile===drumProfile)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='PCM · 드럼 준비 중';const finish=()=>{if(epoch===playEpoch84&&token===taikoPlayToken1438)playNotes(notes,label,offset,taikoPrepared,pcmPrepared,spookyPrepared,true,startPaused);};prepareTouhou06(notes,drumProfile,epoch).then(ok=>{if(ok)finish();}).catch(e=>{console.warn('Touhou PCM preparation:',e);if(epoch===playEpoch84){touhouReady06=null;finish();}});return;}++taikoPlayToken1438;markChannels79(notes);clearTimeout(idleCache70);if(queue21){showWork21(queue21);if(!window.fonicaMobileClean)field13(queue21,notes)}if(window.pc98Mobile282==='ultra'||window.pc98Mobile282==='balanced')return ultra282(notes,label,offset,startPaused);if(window.pc98Mobile282==='render'){if(notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null&&notes.some(n=>n.ch===3&&n.program===87))return ultra282(notes,label,offset,startPaused);return prerender282(notes,label,offset,startPaused);}if(!notes.length)throw Error('No supported notes found');setBalance184(notes);refresh23(notes);session={notes,label};applyModule27(notes);guitarStatus1434();total=notes.reduce((m,n)=>Math.max(m,n.time+n.d),0);offset=Math.max(0,Math.min(total,offset));let i=notes.findIndex(n=>n.time>=offset);if(i<0)i=notes.length;let warmIndex=i;late20=0;maxLate20=0;reduced21=0;dropped16=0;const warmStart=performance.now();while(warmIndex<notes.length&&notes[warmIndex].time<offset+3&&performance.now()-warmStart<12){warmNote20(notes[warmIndex++]);}const quickJellyStart=notes.originalDrumKey83==='lib_th17_3'&&offset===0;
+ Promise.all([prepareRecorded14315(notes,epoch),taiko?loadTaiko59():null]).then(([plan])=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;recordedPlan14315=plan;playNotes(notes,label,offset,taikoPrepared||taiko,true,false,false,startPaused)}).catch(e=>{if(epoch===playEpoch84&&token===taikoPlayToken1438){recordedPlan14315=new Map();playNotes(notes,label,offset,taikoPrepared,true,false,false,startPaused)}});return;}if(!taikoPrepared&&$('engine').value!=='fm'&&taikoPCM59?.ctx!==ac&&notes.some(n=>!isDrum(n.ch)&&(overrides[n.ch]??n.program)===116)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='PCM · 태고 준비 중';loadTaiko59().then(ok=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,true,pcmPrepared,false,false,startPaused)});return;}if(jelly&&!spookyPrepared&&ac&&jellyFinal05.needs(notes)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='SPOOKY LEAD / PREPARING PCM';const finish=()=>{if(epoch!==playEpoch84||token!==taikoPlayToken1438)return;playNotes(notes,label,offset,taikoPrepared,pcmPrepared,true,false,startPaused);};jellyFinal05.prepare(notes,(done,count)=>{if(epoch===playEpoch84&&token===taikoPlayToken1438)$('status').textContent='SPOOKY LEAD / PCM '+done+' / '+count;}).then(ok=>{if(ok)finish();}).catch(e=>{console.warn('Spooky lead PCM preparation:',e);finish();});return;}clearTimeout(idleCache70);const drumProfile=touhouEnabled06(notes);if(!drumProfile){touhouReady06=null;}else if(!drumsPrepared&&ac&&notes.some(n=>isDrum(n.ch))&&!(touhouReady06?.notes===notes&&touhouReady06.ctx===ac&&touhouReady06.profile===drumProfile)){const epoch=playEpoch84,token=++taikoPlayToken1438;$('status').textContent='PCM · 드럼 준비 중';const finish=()=>{if(epoch===playEpoch84&&token===taikoPlayToken1438)playNotes(notes,label,offset,taikoPrepared,pcmPrepared,spookyPrepared,true,startPaused);};prepareTouhou06(notes,drumProfile,epoch).then(ok=>{if(ok)finish();}).catch(e=>{console.warn('Touhou PCM preparation:',e);if(epoch===playEpoch84){touhouReady06=null;finish();}});return;}++taikoPlayToken1438;markChannels79(notes);clearTimeout(idleCache70);if(queue21)showWork21(queue21);if(window.pc98Mobile282==='ultra'||window.pc98Mobile282==='balanced')return ultra282(notes,label,offset,startPaused);if(window.pc98Mobile282==='render'){if(notes.originalDrumKey83==='lib_th17_3'&&overrides[3]==null&&notes.some(n=>n.ch===3&&n.program===87))return ultra282(notes,label,offset,startPaused);return prerender282(notes,label,offset,startPaused);}if(!notes.length)throw Error('No supported notes found');setBalance184(notes);refresh23(notes);session={notes,label};applyModule27(notes);guitarStatus1434();total=notes.reduce((m,n)=>Math.max(m,n.time+n.d),0);offset=Math.max(0,Math.min(total,offset));let i=notes.findIndex(n=>n.time>=offset);if(i<0)i=notes.length;let warmIndex=i;late20=0;maxLate20=0;reduced21=0;dropped16=0;const warmStart=performance.now();while(warmIndex<notes.length&&notes[warmIndex].time<offset+3&&performance.now()-warmStart<12){warmNote20(notes[warmIndex++]);}const quickJellyStart=notes.originalDrumKey83==='lib_th17_3'&&offset===0;
 const startDelay=window.fonicaMobileClean?.75:window.pc98Lite128?.85:quickJellyStart?.30:.34;
-let start=ac.currentTime+startDelay-offset;started=start;eventIndex=i;mode='music';paused=startPaused;$('status').textContent=label;$('pauseResume').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(offset>0)for(const n of notes){if(n.time>=offset)break;if(!isDrum(n.ch)&&n.time+n.d>offset)tone(n.ch,n.n,Math.max(.03,n.time+n.d-offset),n.v*(n.yokaiMelody286?1.77827941:1),start+offset,n.program,n.pan,n.expressionData?{...n.expressionData,time:offset,originalTime:n.time,rawV:n.rawV*(n.yokaiMelody286?1.77827941:1)}:null);}adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=performance.now();let lastPump83=-1,nextResumeAt=0,catchingUp=false;const pump58=()=>{if(paused||mode!=='music'||haspBgPump58!==pump58)return;if(ac.state!=='running'){
+let start=ac.currentTime+startDelay-offset;started=start;eventIndex=i;mode='music';paused=startPaused;visualWake1311();$('status').textContent=label;$('pauseResume').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(offset>0)for(const n of notes){if(n.time>=offset)break;if(!isDrum(n.ch)&&n.time+n.d>offset)tone(n.ch,n.n,Math.max(.03,n.time+n.d-offset),n.v*(n.yokaiMelody286?1.77827941:1),start+offset,n.program,n.pan,n.expressionData?{...n.expressionData,time:offset,originalTime:n.time,rawV:n.rawV*(n.yokaiMelody286?1.77827941:1)}:null);}adaptive1436=0;adaptiveClean1436=0;adaptiveLast1436=performance.now();let lastPump83=-1,nextResumeAt=0,catchingUp=false;const pump58=()=>{if(paused||mode!=='music'||haspBgPump58!==pump58)return;if(ac.state!=='running'){
  // A suspended context also stops the worklet clock. Let the timer recover it
  // only for active playback, respecting the background preference and pause.
  if(!document.hidden)recoverAudio101();
@@ -2159,7 +2179,7 @@ function sfShow17(){let x=sfList17.get(+$('sfPick17').value),c=$('wave17').getCo
 $('sfPick17').onchange=sfShow17;$('loop17').onclick=()=>{let x=sfList17.get(+$('sfPick17').value);if(!x)return;let len=x.h.b-x.h.a,ls=Math.floor(bound17('ls17',0,len-2,0)),le=Math.floor(bound17('le17',ls+2,len,len));sfEdits17.set(x.id,{ls,le,root:Math.round(bound17('root17',0,127,60))});sfShow17()};$('sfReset17').onclick=()=>{sfEdits17.delete(+$('sfPick17').value);sfShow17()};$('sfTest17').onclick=()=>{let x=sfList17.get(+$('sfPick17').value);if(!x||!sf16)return;init();stopAll();let h=x.h,len=h.b-h.a;if(len>3000000)return;let b=ac.createBuffer(1,len,h.sr),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=sf16.d.getInt16(sf16.offset+2*(h.a+i),true)/32768;let o=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.02,e=sfEdits17.get(x.id);o.buffer=b;if(e){o.loop=true;o.loopStart=e.ls/h.sr;o.loopEnd=e.le/h.sr;}g.gain.value=.14;o.connect(g).connect(master);registerVoices14360(o);o.onended=()=>{forget21(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+1.5)};
 $('cache17').onchange=trimCache181;
 const trackerNote17=n=>['C-','C#','D-','D#','E-','F-','F#','G-','G#','A-','A#','B-'][n%12]+(Math.floor(n/12)-1);
-if(!window.fonicaMobileClean)setInterval(()=>{if(document.hidden||window.fonicaAudioUIBusy?.())return;const rack=$('work17'),visible=rack&&rack.getClientRects().length&&$('lcd17').getClientRects().length;if(visible){sfRefresh17();let ch=+$('part17').value,now=ac?.currentTime||0,p=overrides[ch]??live[ch]?.find(x=>x.start<=now&&x.end>now)?.program;const lcd=$('lcd17'),msg='PART '+String(ch+1).padStart(2,'0')+'  '+(p==null?'AUTO':String(p).padStart(3,'0'))+'\n'+(GM_NAMES[p]||'MIDI AUTO')+'\nLEVEL '+Math.round(channelGain[ch]*100)+'  '+$('clock').textContent;if(lcd.textContent!==msg)lcd.textContent=msg;}if(window.fonicaAudioUIBusy?.())return;if($('perfDialog27').open)$('perf17').textContent='NODES '+voices.length+' / '+$('cap17').value+' | PCM '+(cacheBytes/1048576).toFixed(2)+' MB | SKIP '+dropped16;if(!$('tracker17').open||!$('track17').getClientRects().length)return;let notes=session?.notes||[],idx=Math.min(eventIndex,notes.length),start=Math.max(0,idx-8),lines=[' ROW   CH  NOTE  INS  VOL  TIME'];for(let j=start;j<Math.min(notes.length,start+20);j++){let n=notes[j];lines.push((j===idx?'>':' ')+j.toString(16).padStart(4,'0')+'  '+n.ch.toString(16).padStart(2,'0')+'  '+trackerNote17(n.n)+'  '+(n.program??0).toString(16).padStart(2,'0')+'   '+Math.round(n.v/.16*127).toString(16).padStart(2,'0')+'   '+n.time.toFixed(2))}$('track17').textContent=lines.join('\n');},250);
+if(!window.fonicaMobileClean)setInterval(()=>{if(document.hidden||window.fonicaAudioUIBusy?.())return;const rack=$('work17'),visible=rack&&!rack.closest('details:not([open])')&&rack.getClientRects().length&&$('lcd17').getClientRects().length;if(visible){sfRefresh17();let ch=+$('part17').value,now=ac?.currentTime||0,p=overrides[ch]??live[ch]?.find(x=>x.start<=now&&x.end>now)?.program;const lcd=$('lcd17'),msg='PART '+String(ch+1).padStart(2,'0')+'  '+(p==null?'AUTO':String(p).padStart(3,'0'))+'\n'+(GM_NAMES[p]||'MIDI AUTO')+'\nLEVEL '+Math.round(channelGain[ch]*100)+'  '+$('clock').textContent;if(lcd.textContent!==msg)lcd.textContent=msg;}if(window.fonicaAudioUIBusy?.())return;if($('perfDialog27').open)$('perf17').textContent='NODES '+voices.length+' / '+$('cap17').value+' | PCM '+(cacheBytes/1048576).toFixed(2)+' MB | SKIP '+dropped16;if(!$('tracker17').open||!$('track17').getClientRects().length)return;let notes=session?.notes||[],idx=Math.min(eventIndex,notes.length),start=Math.max(0,idx-8),lines=[' ROW   CH  NOTE  INS  VOL  TIME'];for(let j=start;j<Math.min(notes.length,start+20);j++){let n=notes[j];lines.push((j===idx?'>':' ')+j.toString(16).padStart(4,'0')+'  '+n.ch.toString(16).padStart(2,'0')+'  '+trackerNote17(n.n)+'  '+(n.program??0).toString(16).padStart(2,'0')+'   '+Math.round(n.v/.16*127).toString(16).padStart(2,'0')+'   '+n.time.toFixed(2))}$('track17').textContent=lines.join('\n');},250);
 
 const glyph17=document.createElement('canvas');glyph17.width=8;glyph17.height=10;const gc17=glyph17.getContext('2d',{willReadFrequently:true}),glyphCache17=new Map();function pixelText17(c,text,x,y){for(const ch of String(text)){let bits=glyphCache17.get(ch);if(!bits){gc17.clearRect(0,0,8,10);gc17.fillStyle='#fff';gc17.font='9px monospace';gc17.fillText(ch,0,8);const a=gc17.getImageData(0,0,8,10).data;bits=[];for(let j=0;j<80;j++)if(a[j*4+3]>100)bits.push(j);if(glyphCache17.size<256)glyphCache17.set(ch,bits)}for(const j of bits)c.fillRect(x+j%8,y-8+Math.floor(j/8),1,1);x+=6;}}
 
@@ -2220,7 +2240,7 @@ function showWork21(k){if(window.fonicaMobileClean)return;const list=options21()
 const failedAuto1419=new Set();let navigation14338=null;function playable1419(k){if(!k||!(navigator.onLine||offline12(k))||missingTrack99(k)||failedMidi14384(k)||failedAuto1419.has(k))return false;const options=$('demoChoice').options;for(let i=0;i<options.length;i++){const o=options[i];if(o.value===k&&!o.disabled&&!o.parentElement?.disabled&&!libraryAliases14326[k]&&!/\[미등록\]/.test(o.textContent))return true;}return false;}function skipFailedNavigation14338(k){if(queue21!==k)return false;const direction=navigation14338?.key===k?navigation14338.delta:($('autoNext21').checked?1:0);if(!direction)return false;failedAuto1419.add(k);if(!move21(k,direction)){navigation14338=null;queue21=null;$('status').textContent='재생 가능한 다음 곡 없음';}return true;}function selectNavigation14338(k,delta){if(!playable1419(k))return false;navigation14338={key:k,delta};$('demoChoice').value=k;$('demoChoice').dispatchEvent(new Event('change'));$('play').click();return true;}function nextPlayable1419(list,idx,delta=1){if(idx<0)return null;if(albumOn139())return nextAlbum139(list,list[idx]?.value,delta);for(let i=idx+delta;i>=0&&i<list.length;i+=delta){if(playable1419(list[i].value))return list[i];}return null;}
 function move21(k,delta){const options=$('demoChoice').options;if(albumOn139()){const next=nextAlbum139(options,k,delta);return !!next&&selectNavigation14338(next.value,delta);}let list=Array.from(options),idx=list.findIndex(o=>o.value===k);if(idx<0)idx=delta>0?-1:list.length;for(let i=idx+delta;i>=0&&i<list.length;i+=delta){if(playable1419(list[i].value))return selectNavigation14338(list[i].value,delta);}return false;}
 function advance21(k){if(!k||(!window.fonicaMobileClean&&!$('autoNext21').checked))return;navigation14338=null;fade94AutoDispatch=true;try{if(!move21(k,1)&&!(window.fonicaMobileClean&&!albumOn139()&&move21('',1))){$('status').textContent='PLAYLIST COMPLETE / 재생 목록 종료';queue21=null;}}finally{fade94AutoDispatch=false;}}
-const oldPlay21=$('play').onclick;$('play').onclick=function(){fade94Incoming=fade94AutoDispatch;window.haspLoop70=0;queue21=$('demoChoice').value;showWork21(queue21);if(!window.fonicaMobileClean)field13(queue21);return oldPlay21.call(this);};
+const oldPlay21=$('play').onclick;$('play').onclick=function(){fade94Incoming=fade94AutoDispatch;window.haspLoop70=0;queue21=$('demoChoice').value;showWork21(queue21);return oldPlay21.call(this);};
 $('stop').addEventListener('click',()=>{fade94Incoming=false;navigation14338=null;queue21=null;showWork21(null)},true);$('file').addEventListener('change',()=>{fade94Incoming=false;navigation14338=null;queue21=null;showWork21(null)},true);
 $('prev21').onclick=()=>move21(queue21||$('demoChoice').value,-1);$('next21').onclick=()=>move21(queue21||$('demoChoice').value,1);showWork21(null);
 
@@ -2458,7 +2478,7 @@ $('pauseResume').onclick=async function(ev){try{await pause26.call(this,ev);audi
 let resumePending83=false;function recover26(){if(recoverAudio101Pending)return;if(ac&&mode&&!paused&&ac.state!=='running'&&ac.state!=='closed'&&!resumePending83){resumePending83=true;const ctx=ac;Promise.race([ctx.resume(),new Promise((_,reject)=>setTimeout(()=>reject(Error('resume timeout')),2000))]).then(()=>{if(ac===ctx&&mode&&!paused){haspBgSync58();haspBgPump58?.();}}).catch(()=>{}).finally(()=>{resumePending83=false;showAudio26();});}else if(ac?.state==='running'&&mode&&!paused){haspBgSync58();haspBgPump58?.();}showAudio26();}
 
 document.addEventListener('pointerup',e=>{if(ac&&mode&&!paused&&ac.state!=='running'&&!e.target.closest('#stop,#pauseResume,#play,#unlock26,#test26'))recover26();},true);
-$('vol').addEventListener('input',showAudio26);setInterval(()=>{if(!document.hidden){if(mode&&!paused){if(!window.fonicaMobileClean||ac?.state!=='running')recover26();}else if(!window.fonicaMobileClean)showAudio26();}},1000);if(!window.fonicaMobileClean)showAudio26();
+$('vol').addEventListener('input',showAudio26);setInterval(()=>{if(!document.hidden){if(mode&&!paused){if(ac?.state!=='running'||(!window.fonicaMobileClean&&mode==='music'&&haspBgPump58&&needsBackupTick58()))recover26();else if(!window.fonicaMobileClean)showAudio26();}else if(!window.fonicaMobileClean)showAudio26();}},1000);if(!window.fonicaMobileClean)showAudio26();
 // Touch double-click is unreliable: the existing library PLAY button remains available.
 if(matchMedia('(pointer: coarse)').matches){$('displayRate').value='5';$('cache17').value='32';$('cap17').value='192';}
 
@@ -2584,7 +2604,7 @@ $('demoChoice').addEventListener('change',()=>mataraQuickSync2712());
 $('mataraApply2712').onclick=()=>{if($('demoChoice').value==='lib_th16_15')$('play').click();};
 mataraQuickSync2712();
 
-if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.10";
+if(status)status.textContent="READY / STUDIO QUALITY ENGINE / BETA 1.3.11";
 
 
 // Independent, cached procedural 909-inspired percussion. No extra parallel voices.
@@ -2828,10 +2848,11 @@ function detachProbe1437(){const n=probe1437.node;if(n){try{fade94Node.disconnec
 function snapshot1437(){const p=probe1437.last,age=performance.now()-probe1437.received;return {at:Date.now(),song:nowMeta.title,position:Math.max(0,(ac?.currentTime||0)-started),mode:$('perf128')?.value,playing:mode==='music'&&!paused,state:ac?.state||'idle',level:adaptive1436,nodes:voices.length,pcmMB:+(cacheBytes/1048576).toFixed(2),late:late20,dropped:dropped16,errors:diag181.errors,baseLatency:ac?.baseLatency??null,outputLatency:ac?.outputLatency??null,probeAge:p?Math.round(age):null,rms:p&&age<1800?p.rms:null,peak:p&&age<1800?p.peak:null,frame:p?.frame??null,frameGaps:p?.gaps??null,nonfinite:p?.bad??null,probeError:probe1437.error};}
 function saveProbe1437(){try{localStorage.setItem('fonica.diagnostics1437',JSON.stringify({samples:probe1437.log,marks:probe1437.marks}))}catch(e){probe1437.error='Storage: '+e.message}}
 const perfPanel1437=document.createElement('details');perfPanel1437.style.cssText='margin:8px 0;padding:8px;border:1px solid #465576;color:#e7b87a;background:#101522;font:12px monospace';perfPanel1437.innerHTML='<summary>ENGINE PERFORMANCE / DIAGNOSTICS</summary><p>측정은 선택 사항입니다. 물리적인 출력 끊김은 직접 표시해 주세요.</p><button type="button" id="probeStart1437">START CAPTURE</button> <button type="button" id="probeMark1437">무음 발생 표시</button> <button type="button" id="probeExport1437">EXPORT JSON</button> <a href="diagnostics.html" target="_blank" rel="noopener" style="color:#ffad55">DIAGNOSTICS LAB</a><pre id="probeRead1437" style="white-space:pre-wrap"></pre>'; $('transportControls').after(perfPanel1437);
-$('probeStart1437').onclick=()=>{probe1437.enabled=!probe1437.enabled;if(probe1437.enabled){probe1437.log=[];probe1437.marks=[];probe1437.error='';attachProbe1437()}else{saveProbe1437();detachProbe1437()}$('probeStart1437').textContent=probe1437.enabled?'STOP CAPTURE':'START CAPTURE'};
+let probeTimer1311=0;
+$('probeStart1437').onclick=()=>{probe1437.enabled=!probe1437.enabled;if(probe1437.enabled){probe1437.log=[];probe1437.marks=[];probe1437.error='';attachProbe1437();if(!window.fonicaMobileClean&&!probeTimer1311)probeTimer1311=setInterval(captureProbe1311,500)}else{clearInterval(probeTimer1311);probeTimer1311=0;saveProbe1437();detachProbe1437()}$('probeStart1437').textContent=probe1437.enabled?'STOP CAPTURE':'START CAPTURE'};
 $('probeMark1437').onclick=()=>{if(!probe1437.enabled)return;probe1437.marks.push(snapshot1437());if(probe1437.marks.length>100)probe1437.marks.shift();saveProbe1437()};
 $('probeExport1437').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({samples:probe1437.log,marks:probe1437.marks},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='fonica-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-if(!window.fonicaMobileClean)setInterval(()=>{if(!probe1437.enabled)return;if(!probe1437.node&&ac&&!probe1437.error)attachProbe1437();const x=snapshot1437();probe1437.log.push(x);if(probe1437.log.length>600)probe1437.log.shift();if(perfPanel1437.open)$('probeRead1437').textContent=['AUTO LEVEL '+x.level+' / '+x.state,'SOURCE NODES '+x.nodes+' / PCM '+x.pcmMB+' MB','LATE '+x.late+' / DROPPED '+x.dropped+' / ERRORS '+x.errors,'MASTER RMS '+(x.rms===null?'N/A':x.rms.toFixed(5))+' / PROBE AGE '+(x.probeAge??'N/A')+' ms','OUTPUT LATENCY '+(x.outputLatency==null?'N/A':Math.round(x.outputLatency*1000)+' ms'),x.probeError].join('\n');if(Date.now()-probe1437.lastWrite>=3000){probe1437.lastWrite=Date.now();saveProbe1437()}},500);
+function captureProbe1311(){if(!probe1437.enabled)return;if(!probe1437.node&&ac&&!probe1437.error)attachProbe1437();const x=snapshot1437();probe1437.log.push(x);if(probe1437.log.length>600)probe1437.log.shift();if(perfPanel1437.open)$('probeRead1437').textContent=['AUTO LEVEL '+x.level+' / '+x.state,'SOURCE NODES '+x.nodes+' / PCM '+x.pcmMB+' MB','LATE '+x.late+' / DROPPED '+x.dropped+' / ERRORS '+x.errors,'MASTER RMS '+(x.rms===null?'N/A':x.rms.toFixed(5))+' / PROBE AGE '+(x.probeAge??'N/A')+' ms','OUTPUT LATENCY '+(x.outputLatency==null?'N/A':Math.round(x.outputLatency*1000)+' ms'),x.probeError].join('\n');if(Date.now()-probe1437.lastWrite>=3000){probe1437.lastWrite=Date.now();saveProbe1437()}}
 
 function workSort14326(code){if(/^\d{3}$/.test(code))return Number(code)/10;if(/^\d+$/.test(code))return Number(code);return code==='C'?200:code.startsWith('A')?30+Number(code.slice(1)):999;}
 // OST / Music Room track numbers for legacy IDs; numbered TH IDs use their suffix.
@@ -3132,362 +3153,11 @@ window.fonicaLiveDisplay=()=>{
  }
  return {key,playing,counts,bars,composer:queue21&&nowMeta.trackKey===queue21?nowMeta.composer:''};
 };
-// Render once at selection, then once when the score is ready. No animation loop.
-const places13=window.fonicaMobileClean?{}:{
-"th12_12":["STAGE 06","법계","","gold","void","fire","lights"],
-"th11_12":["STAGE 06","작열지옥터","","red","machine","fire","bridge"],
-"th10_10":["STAGE 05","모리야 신사 참배길","","gold","shrine","stairs","leaves"],
-"th07_15":["EX","봄의 환상향","","violet","garden","tree","seals","petals"],
-"th07_03":["STAGE 01","눈 덮인 산길","레티 화이트록","ice","forest","crystal","snow"],
-"th07_02":["STAGE 01","눈 내리는 산길","","ice","hills","snow","trees"],
-"th06_01":["TITLE","붉은 안개","","red","lake","moon","mist"],"apple":["STAGE 03","환상향 · 곡명 모티프","","violet","hills","apple","stars"],
-"romantic":["STAGE 03","마계","","blue","hills","stars","cross"],
-"infinite":["STAGE 06","마계","신키","red","city","wings","fire"],
-"wonderland":["EX","이상한 나라","앨리스","violet","sky","book","stars"],
-"th06_02":["STAGE 01","밤길","","red","forest","moon","mist"],
-"th06_03":["STAGE 01","밤길","루미아","night","forest","eclipse","mist"],
-"th06_04":["STAGE 02","안개의 호수","","red","lake","mist","moon"],
-"cirno":["STAGE 02","안개의 호수","치르노","ice","lake","crystal","mist"],
-"tea":["STAGE 03","홍마관 정원","","red","mansion","gate","flowers"],
-"meiji":["STAGE 03","홍마관 정문","홍 메이링","red","mansion","rainbow","gate"],
-"voile":["STAGE 04","홍마관 대도서관","","violet","hall","books","candle"],
-"locked":["STAGE 04","홍마관 대도서관","파츄리 널리지","violet","hall","books","book"],
-"th06_10":["STAGE 05","홍마관 복도","","red","hall","clock","candle"],
-"lunar":["STAGE 05","홍마관","이자요이 사쿠야","blue","hall","clock","moon"],
-"th06_12":["STAGE 06","홍마관 최상층","","red","mansion","moon","bats"],
-"septette":["STAGE 06","홍마관","레밀리아 스칼렛","red","sky","moon","bats"],
-"th06_14":["EX","홍마관 대도서관","","red","hall","books","stars"],
-"owen":["EX","홍마관","플랑드르 스칼렛","red","hall","wings","crystal"],
-"th06_16":["ENDING","붉은 안개","","rose","lake","mist","stars"],
-"scarletdream":["STAFF","홍마관의 밤","","night","mansion","moon","mist"],
-"th07_04":["STAGE 02","마요이가","첸","rose","hills","house","petals"],
-"th7_6":["STAGE 03","눈 덮인 숲","","ice","forest","snow","strings"],
-"doll":["STAGE 03","인형사의 숲","앨리스 마가트로이드","violet","forest","strings","book"],
-"phantom":["STAGE 04","명계의 결계","프리즘리버 세 자매","blue","sky","gate","notes"],
-"ancient":["STAGE 05","백옥루로 가는 계단","","rose","hills","stairs","petals"],
-"hiroari":["STAGE 05","백옥루 석단","콘파쿠 요우무","night","hills","stairs","blade"],
-"border":["STAGE 06","백옥루 사이교우아야카시","사이교우지 유유코","rose","garden","tree","petals"],
-"th7_16":["EX","명계의 경계","야쿠모 란","violet","garden","moon","seals"],
-"necro":["PH","명계의 경계","야쿠모 유카리","violet","sky","eyes","moon"],
-"suimusou":["테마","연회","","gold","shrine","moon","lantern"],
-"broken75":["테마","달과 연회","이부키 스이카","night","shrine","mist","moon"],
-"broken75alt":["테마","달과 연회","이부키 스이카","violet","shrine","moon","lantern"],
-"th08_01":["TITLE","영원한 밤","","night","sky","moon","stars"],
-"th08_02":["STAGE 01","반딧불이의 밤길","","night","forest","lights","moon"],
-"th08_03":["STAGE 01","반딧불이의 밤길","리글 나이트버그","green","forest","lights","stars"],
-"th08_04":["STAGE 02","밤의 숲","","blue","forest","mist","birds"],
-"deaf":["STAGE 02","밤의 숲","미스티아 로렐라이","night","forest","birds","notes"],
-"th08_06":["STAGE 03","인간 마을","","night","hills","house","lights"],
-"asia":["STAGE 03","인간 마을","카미시라사와 케이네","blue","hills","house","moon"],
-"th08_08":["STAGE 04","미혹의 죽림으로 가는 길","","violet","forest","moon","bamboo"],
-"dream":["STAGE 4A","밤길","하쿠레이 레이무","red","forest","moon","seals"],
-"spark":["STAGE 4B","밤길","키리사메 마리사","blue","forest","stars","beam"],
-"cage":["STAGE 05","영원정 복도","","night","hall","bamboo","moon"],
-"eyes":["STAGE 05","영원정","레이센 우동게인 이나바","red","hall","eyes","moon"],
-"voyage":["STAGE 06","달로 가는 길","","violet","sky","moon","beam"],
-"history":["STAGE 6A","가짜 달","야고코로 에이린","blue","sky","moon","stars"],
-"princess":["STAGE 6B","진짜 달","호라이산 카구야","gold","sky","moon","bamboo"],
-"th08_16":["LAST","최후의 스펠","","red","sky","stars","beam"],
-"extend":["EX","미혹의 죽림","","night","forest","bamboo","lights"],
-"moon":["EX","미혹의 죽림","후지와라노 모코우","red","forest","bamboo","fire"],
-"th08_19":["ENDING","새벽의 꽃","","rose","garden","flowers","moon"],
-"th08_20":["STAFF","단풍과 달","","gold","forest","leaves","moon"],
-"th08_21":["LAST WORD","스펠 카드","","night","sky","seals","stars"],
-"flower":["테마","꽃과 시계","이자요이 사쿠야","blue","garden","flowers","clock"],
-"windgod":["테마","텐구와 바람","샤메이마루 아야","gold","hills","birds","leaves"],
-"sleepless":["취재","야간 촬영","","night","hills","moon","camera"],
-"th10_2":["STAGE 01","요괴의 산 기슭","","gold","forest","leaves","field"],
-"th10_3":["STAGE 01","가을의 산기슭","아키 미노리코","gold","hills","field","leaves"],
-"th10_4":["STAGE 02","요괴의 수해","","green","forest","river","leaves"],
-"th10_5":["STAGE 02","요괴의 수해","카기야마 히나","green","forest","river","spiral"],
-"gods":["STAGE 03","미답의 계곡","","gold","hills","river","mist"],
-"th10_7":["STAGE 03","미답의 계곡","카와시로 니토리","green","hills","river","splash"],
-"fall":["STAGE 04","구천의 폭포","","gold","hills","falls","leaves"],
-"th10_9":["STAGE 04","구천의 폭포","샤메이마루 아야","red","hills","falls","birds"],
-"th10_11":["STAGE 05","모리야 신사 참배길","코치야 사나에","green","shrine","stairs","leaves"],
-"th10_12":["STAGE 06","신령의 호수","","gold","lake","posts","mist"],
-"th10_13":["STAGE 06","신령의 호수","야사카 카나코","red","lake","posts","sun"],
-"th10_14":["EX","모리야 신사","","gold","shrine","leaves","gate"],
-"native":["EX","모리야 신사","모리야 스와코","green","shrine","rings","leaves"],
-"flawless":["테마","천계","히나나위 텐시","blue","sky","rock","clouds"],
-"broken105":["테마","달과 안개","이부키 스이카","rose","hills","moon","mist"],
-"th11_3":["STAGE 01","환상풍혈","쿠로다니 야마메","gold","cave","web","lights"],
-"th11_5":["STAGE 02","지상의 다리","미즈하시 파르시","green","cave","bridge","river"],
-"th11_7":["STAGE 03","옛 도시","호시구마 유기","gold","city","lantern","house"],
-"th11_8":["STAGE 04","지령전","","violet","hall","glass","lights"],
-"th11_9":["STAGE 04","지령전","코메이지 사토리","rose","hall","glass","eyes"],
-"th11_10":["STAGE 05","작열지옥터","","red","cave","fire","mist"],
-"th11_11":["STAGE 05","작열지옥터","카엔뵤 린","red","cave","fire","wheels"],
-"th11_13":["STAGE 06","핵융합로","레이우지 우츠호","red","machine","sun","fire"],
-"th11_14":["EX","모리야 신사로 가는 길","","blue","hills","stairs","clouds"],
-"th11_15":["EX","모리야 신사","코메이지 코이시","violet","shrine","eyes","flowers"],
-"th12_01":["TITLE","하늘의 그림자","","blue","sky","ship","clouds"],
-"th12_02":["STAGE 01","봄의 들판","","green","hills","flowers","ship"],
-"th12_03":["STAGE 01","봄의 들판","나즈린","gold","hills","field","rings"],
-"th12_04":["STAGE 02","구름길","","blue","sky","clouds","rain"],
-"th12_05":["STAGE 02","구름길","타타라 코가사","violet","sky","rain","umbrella"],
-"th12_06":["STAGE 03","성련선 상공","","blue","sky","clouds","ship"],
-"th12_07":["STAGE 03","성련선","쿠모이 이치린과 운잔","rose","sky","clouds","rings"],
-"th12_09":["STAGE 04","성련선 내부","무라사 미나미츠","blue","hall","anchor","wheels"],
-"th12_10":["STAGE 05","마계 에소테리아","","violet","city","stars","crystal"],
-"th12_13":["STAGE 06","법계","히지리 뱌쿠렌","gold","sky","book","rainbow"],
-"alien":["EX","밤하늘","호쥬 누에","night","sky","ufo","stars"],
-"th12_17":["STAFF","돌아오는 하늘길","","rose","sky","clouds","ship"],
-"th13_2":["STAGE 01","밤의 백옥루","","night","garden","tree","petals"],
-"th13_3":["STAGE 01","백옥루","사이교우지 유유코","rose","garden","lights","petals"],
-"th13_5":["STAGE 02","명련사 참배길","카소다니 쿄코","green","hills","gate","stairs"],
-"th13_7":["STAGE 03","명련사 묘지","미야코 요시카","violet","garden","graves","seals"],
-"th13_8":["STAGE 04","몽전대사묘로 가는 동굴","","blue","cave","lights","crystal"],
-"th13_9":["STAGE 04","대사묘의 동굴","곽청아","green","cave","lights","spiral"],
-"th13_11":["STAGE 05","몽전대사묘","모노노베노 후토","blue","hall","ship","lights"],
-"th13_13":["STAGE 06","신령묘","토요사토미미노 미코","gold","hall","lights","blade"],
-"th13_15":["EX","명련사","후타츠이와 마미조","night","garden","house","leaves"],
-"th14_11":["STAGE 05","휘침성 내부","키진 세이자","violet","hall","inverted","arrows"],
-"th14_13":["STAGE 06","휘침성","스쿠나 신묘마루","red","sky","inverted","mallet"],
-"pristine":["EX","뇌운","호리카와 라이코","violet","sky","thunder","drums"],
-"th15_01":["TITLE","달과 우주","","night","sky","planet","stars"],
-"th15_2":["STAGE 01","요괴의 산기슭","","green","hills","moon","mist"],
-"th15_3":["STAGE 01","요괴의 산기슭","세이란","blue","hills","moon","mallet"],
-"th15_5":["STAGE 02","산의 호수","링고","gold","lake","moon","rings"],
-"th15_06":["STAGE 03","꿈의 세계","","violet","sky","spiral","stars"],
-"th15_7":["STAGE 03","꿈의 세계","도레미 스위트","rose","sky","spiral","clouds"],
-"th15_08":["STAGE 04","달의 도시","","ice","city","moon","mist"],
-"th15_9":["STAGE 04","달의 도시","키신 사가메","ice","city","wings","stars"],
-"th15_10":["STAGE 05","고요의 바다","","night","lunar","planet","stars"],
-"th15_11":["STAGE 05","고요의 바다","클라운피스","red","lunar","stars","torch"],
-"th15_12":["STAGE 06","지구가 비치는 바다","","blue","lake","planet","stars"],
-"th15_13":["STAGE 06","지구가 비치는 바다","순호","violet","lake","planet","rings"],
-"th15_14":["EX","꿈의 세계","","night","sky","spiral","eyes"],
-"th15_15":["EX","꿈의 세계","헤카티아 라피스라줄리","red","sky","planet","trio"],
-"th15_16":["ENDING","신사에서 보는 달","","blue","shrine","moon","stars"],
-"egoist":["결전","태양의 라이브 스테이지","요리가미 조온과 시온","gold","city","notes","beam"],
-"th16_02":["STAGE 01","한여름의 안개의 호수","","blue","lake","sun","clouds"],
-"th16_03":["STAGE 01","한여름의 안개의 호수","이터니티 라바","green","lake","sun","wings"],
-"th16_05":["STAGE 02","가을의 요괴의 산","사카타 네무노","gold","forest","leaves","blade"],
-"th16_06":["STAGE 03","봄의 하쿠레이 신사","","rose","shrine","tree","petals"],
-"th16_07":["STAGE 03","봄의 하쿠레이 신사","코마노 아운","rose","shrine","tree","guards","petals"],
-"th16_08":["STAGE 04","한겨울의 마법의 숲","","ice","forest","snow","mist"],
-"th16_11":["STAGE 05","후호의 나라","테이레이다 마이와 니시다 사토노","green","void","doors","bamboo"],
-"th16_12":["STAGE 06","후호의 나라","","violet","void","doors","stars"],
-"th16_13":["STAGE 06","후호의 나라","마타라 오키나","gold","void","doors","seasons"],
-"th16_14":["EX","후호의 나라","","red","void","doors","spiral"],
-"th16_15":["EX","후호의 나라","마타라 오키나","night","void","doors","throne"],
-"th17_3":["STAGE 01","사이노카와라","에비스 에이카","violet","lake","stones","lights"],
-"th17_10":["STAGE 05","축생계","","blue","city","towers","mist"],
-"th17_11":["STAGE 05","축생계","조토구 마유미","gold","city","towers","clay"],
-"th17_12":["STAGE 06","영장원","","green","city","towers","circuit"],
-"idol":["STAGE 06","영장원","하니야스신 케이키","blue","city","circuit","clay"],
-"th17_15":["EX","축생계 인접 폭풍 지대","쿠로코마 사키","red","sky","wings","thunder"],
-"th18_03":["STAGE 01","비 내리는 산기슭","고토쿠지 미케","green","forest","rain","coins"],
-"th18_05":["STAGE 02","요괴의 산","야마시로 타카네","green","hills","cards","leaves"],
-"th18_07":["STAGE 03","무지갯빛 용의 동굴 입구","코마쿠사 산뇨","violet","hills","mist","pipe"],
-"th18_09":["STAGE 04","무지갯빛 용의 동굴","타마츠쿠리 미스마루","blue","cave","crystal","rings"],
-"th18_11":["STAGE 05","요괴의 산 정상","이즈나마루 메구무","night","hills","stars","birds"],
-"th18_12":["STAGE 06","달무지개가 뜬 하늘","","night","sky","moon","rainbow"],
-"th18_13":["STAGE 06","산 정상의 시장","텐큐 치마타","violet","sky","rainbow","cards"],
-"th18_14":["EX","무지갯빛 용의 동굴","","gold","cave","crystal","rails"],
-"th18_15":["EX","무지갯빛 용의 동굴","히메무시 모모요","red","cave","crystal","pick"],
-"innocent":["앨범","꿈과 축제","","rose","shrine","lantern","petals"],
-"hiroshige":["앨범","히로시게 초특급","","blue","hills","train","clouds"],
-"greenwich":["곡명 모티프","천구와 자오선","","night","sky","rings","stars"],
-"wheelchair":["곡명 모티프","미래의 우주","","violet","sky","planet","wheels"],
-"demystify":["곡명 모티프","연회","","gold","garden","lantern","moon"],
-"satcafe":["곡명 모티프","위성 카페","","night","sky","planet","cup"],
-"farside":["곡명 모티프","달의 뒷면","","ice","lunar","eclipse","stars"],
-"torifune":["앨범","위성 토리후네","","green","forest","planet","circuit"],
-"ancients":["테마","두 빛깔의 나비","하쿠레이 레이무","rose","shrine","wings","flowers"],
-"hifuu_darkness":["앨범","박물지와 어둠","","night","hall","books","eyes"],
-"yokai2":["STAGE","명계 입구","","red","shrine","fire","lantern"],
-"bigblue":["COURSE","빅 블루 해상 코스","","blue","lake","road","towers"],
-"sparkmandrill":["STAGE","발전소","스파크 맨드릴","gold","machine","thunder","circuit"],
-"chronotrigger":["TITLE","시간의 추","","gold","void","clock","pendulum"],
-"fusion_92_dean_town":["곡명 모티프","베이스와 도시","","gold","city","bass","lights"],
-"fusion_93_big_blue":["COURSE","빅 블루 수로","","blue","lake","falls","road"],
-"fusion_93_mute_city":["COURSE","뮤트 시티","","violet","city","road","arrows"],
-"fusion_93_super_bell_subway":["COURSE","슈퍼 벨 지하철","","gold","hall","train","rails"],
-"fusion_93_sunshine_airport":["COURSE","선샤인 공항","","blue","lake","plane","towers"],
-"fusion_93_cloudtop_cruise":["COURSE","구름 위 덩굴길","","blue","sky","clouds","vine"],
-"fusion_93_mario_circuit":["COURSE","마리오 서킷","","green","hills","castle","road"],
-"fusion_93_electrodrome":["COURSE","일렉트로드롬","","violet","city","notes","road"],
-"fusion_93_snes_rainbow_road":["COURSE","무지개 로드","","night","void","stars","spectrum"],
-"fusion_95_asayake":["곡명 모티프","아침놀","","red","lake","sun","cityline"],
-"fusion_95_looking_up":["곡명 모티프","올려다본 하늘","","blue","city","sun","clouds"],
-"fusion_95_misty_lady":["곡명 모티프","안개 속 거리","","violet","city","mist","lantern"],
-"fusion_95_down_up_beat":["곡명 모티프","리듬의 오르내림","","red","void","arrows","notes"],
-"fusion_95_eyes_of_the_mind":["곡명 모티프","마음의 눈","","violet","void","eyes","rings"],
-"fusion_95_the_sky":["곡명 모티프","하늘","","blue","sky","sun","birds"],
-"deathglamour":["CORE","스포트라이트 무대","메타톤 EX","rose","machine","beam","heart"],
-"megalovania":["NEW HOME","마지막 복도","샌즈","gold","hall","glass","bones"],
-"bonetrousle":["SNOWDIN","마을 밖 눈길","파피루스","ice","forest","snow","bones"],
-"hopesdreams":["BARRIER","결계","아스리엘 드리무어","violet","void","rainbow","heart"],
-"truehero":["WATERFALL","다리 위의 결투","불사의 언다인","blue","cave","bridge","spears"],
-"corefox":["CORE","코어 내부","","blue","machine","circuit","bridge"],
-"ut34":["INTRO","에봇산","","gold","hills","sun","hole"],
-"ut18":["RUINS","폐허의 꽃밭","토리엘","gold","cave","flowers","beam"],
-"ut38":["RUINS","보랏빛 폐허","","violet","hall","leaves","flowers"],
-"ut21":["RUINS","폐허의 출구","토리엘","violet","hall","gate","fire"],
-"ut58":["테마","눈길의 초소","샌즈","ice","forest","house","snow"],
-"ut3":["HOTLAND","용암과 증기","","red","machine","fire","pipe"],
-"ut44":["HOTLAND","거미줄 통로","머펫","violet","hall","web","cup"],
-"ut28":["HOTLAND","퀴즈 쇼","메타톤","gold","machine","quiz","lights"],
-"ut1":["BARRIER","결계 앞","아스고어","red","void","trident","fire"],
-"ut56":["결전","여섯 영혼","포토샵 플라위","green","void","screen","souls"],
-"rudebuster":["전투","다크 월드","","violet","void","grid","blade"],
-"fieldhopes":["CHAPTER 1","희망과 꿈의 들판","","violet","hills","stars","trees"],
-"worldrevolving":["CHAPTER 1","지하 감옥","제빌","violet","hall","bars","spiral"],
-"bigshot":["CHAPTER 2","여왕의 저택 지하실","스팸톤 NEO","rose","machine","strings","rails"],
-"checkerdance":["CHAPTER 1","대체커판","","red","garden","checker","crown"],
-"vssusie":["CHAPTER 1","카드 성 감옥","수지와 랜서","blue","hall","bars","axe"]};
-const fieldIcons={"anchor":"...xxx.../...x.x.../...xxx.../....x..../..xxxxx../....x..../x...x...x/ox..x..xo/.oxxxxo../...ooo...","apple":"....oo../...oo.../.rr.rr../rrrrrrr/rrrrrrr/rrrrrrr/.rrrrr../..r.r...","arrows":"x...x.../.x...x../..x...x./...x...x/..x...x./.x...x../x...x...","axe":"..x..rr/.oxxrrr/..oxxrr/...ox.r/..o..../.o...../o......","bass":"......xx/.....x../....x.../..ox..../.oxo..../ooox.../oxo..../oo.....","blade":".......x/......xx/.....xx./....xx../.o.xx.../..ox..../..ro..../.r..o...","bones":"xx.....xx/xxxxxxxxx/xx.....xx/........./.xx...xx./.xxxxxxx./.xx...xx.","book":"xxxx.xxxx/xoooxooox/xxxxxooox/xoooxooox/xxxxxooox/xoooxooox/xxxx.xxxx","camera":"..xxx..../xxxxxxxxx/xoooxooox/xoox.xoox/xoooxooox/xxxxxxxxx","candle":"..x../.xrx./..o../.xxx./.xxo./.xxo./.xxo./ooooo","cards":"xxxx..../xoox.xx./xrrx.oxo/xrrx.oxo/xoox.oxo/xxxx.xxx","castle":"....r..../....rr.../....x..../x.x.x.x.x/xxxoxoxxx/xoxxxxxox/xxxx.xxxx/xxx...xxx","clay":"..ooo../.ooooo./.o.o.o./.ooooo./o.ooo.o/ooooo.o/..ooooo/..ooo../.ooooo.","cross":"...x.../...x.../xxxxxxx/...x.../...x.../...x.../...x...","crown":"x...x...x/xx.xxx.xx/.xxxxxxx./.orrooro./.xxxxxxx.","crystal":"....x..../...xox../..xooxx./.xoooxxx/xooooxxx/.xoooxx./..xoox../...xx...","cup":"..x.x.../.x.x..../......../xxxxxx../xooooxxx/xoooox.x/.xxxxxx./oooooooo","eyes":"...xxxx.../.xxorroxx./xoorrrooox/.xxorroxx./...xxxx...","guards":"xx...xx/xxxxxxx/xoxxxox/.xxoxx./..xxx../.xxxxx./.x.x.x./xx.x.xx","heart":".rr..rr./rrrrrrrr/rrrrrrrr/.rrrrrr./..rrrr../...rr...","hole":"..oooooo../.o......o./o........o/.o......o./..oooooo..","lantern":".oooo./rrrrrr/rxxxxr/rxxxxr/rrrrrr/.oooo./..rr..","mallet":".xxxxxx./xxooooxx/xxooooxx/.xxxxxx./...oo.../...oo.../...oo...","notes":"..xxxxxx/..x....x/..x....x/..x..xxx/xxx..xxx/xxx.....","pendulum":"....x.../....x.../...x..../...x..../..x...../.ooo..../oxxxo.../.ooo....","pick":"..xxx.../.....xx./.....oxx/....o..x/...o...x/..o...../.o......","pipe":".....oo./.....oo./....o.../.......x/xxxxxxxx/......oo","plane":"....xx......./.....xx....../xx....xx...../.xxxxxxxxxxxx/..oooooooooo./.....xx....../....xx.......","quiz":".xxxxx./xx...xx/.....xx/...xxx./...x.../......./...x...","rock":"..xxx../.xooox./xxxxxxx/.ooooo./..ooo..","screen":"xxxxxxxxx/xooooooox/xoxxxoxox/xooooxoox/xxxxxxxxx/....x..../..xxxxx..","seals":"xxxxx/xxrxx/xrrrx/xxrxx/xrrrx/xxrxx/xxxxx/xx.xx","spears":"..x...x...x./.xxx.xxx.xxx/xxxxxoxxxxxxx/..x...x...x./..x...x...x./..x...x...x./..x...x...x.","splash":"...x...x./x......../.x..x..x./..x.x.x../...xxx.../xxxxxxxxx","throne":"x...o...x/xx.ooo.xx/xoxxxxxox/xorrrrrox/xorrrrrox/xxxrrrxxx/xooooooox/x.......x","thunder":"....xxx/...xxx./..xxx../.xxxxx./...xx../..xx.../.xx..../.x.....","torch":"...r../..rr.r/.rrrxr/rrxxxr/.rxxr./..oo../..oo../..oo..","trident":"x..x..x/x..x..x/x..x..x/.xxxxx./...x.../...x.../...x.../...x...","ufo":"...xxx.../..xooox../.xxxxxxx./xrorororx/.ooooooo.","umbrella":"....x..../..xxxxx../.xxxxxxx./xxxxxxxxx/....o..../....o..../..o.o..../...o.....","vine":"....oo../.oo.o.../..ooo.../....ooo./...o..oo/ooo...../.oo...../...o....","wings":"x.............x/xx...........xx/xxxx.......xxxx/.xxxx.....xxxx./..xxxx...xxxx../...+.+x.x+.+.../....+.....+...."};
-// One static, seeded pixel landscape per selection, with no asset requests.
-const portraits16={"레티 화이트록": 0, "신키": 1, "앨리스": 2, "루미아": 3, "치르노": 4, "홍 메이링": 5, "파츄리 널리지": 6, "이자요이 사쿠야": 7, "레밀리아 스칼렛": 8, "플랑드르 스칼렛": 9, "첸": 10, "앨리스 마가트로이드": 11, "프리즘리버 세 자매": 12, "콘파쿠 요우무": 13, "사이교우지 유유코": 14, "야쿠모 란": 15, "야쿠모 유카리": 16, "이부키 스이카": 17, "리글 나이트버그": 18, "미스티아 로렐라이": 19, "카미시라사와 케이네": 20, "하쿠레이 레이무": 21, "키리사메 마리사": 22, "레이센 우동게인 이나바": 23, "야고코로 에이린": 24, "호라이산 카구야": 25, "후지와라노 모코우": 26, "샤메이마루 아야": 27, "아키 미노리코": 28, "카기야마 히나": 29, "카와시로 니토리": 30, "코치야 사나에": 31, "야사카 카나코": 32, "모리야 스와코": 33, "히나나위 텐시": 34, "쿠로다니 야마메": 35, "미즈하시 파르시": 36, "호시구마 유기": 37, "코메이지 사토리": 38, "카엔뵤 린": 39, "레이우지 우츠호": 40, "코메이지 코이시": 41, "나즈린": 42, "타타라 코가사": 43, "쿠모이 이치린과 운잔": 44, "무라사 미나미츠": 45, "히지리 뱌쿠렌": 46, "호쥬 누에": 47, "카소다니 쿄코": 48, "미야코 요시카": 49, "곽청아": 50, "모노노베노 후토": 51, "토요사토미미노 미코": 52, "후타츠이와 마미조": 53, "키진 세이자": 54, "스쿠나 신묘마루": 55, "호리카와 라이코": 56, "세이란": 57, "링고": 58, "도레미 스위트": 59, "키신 사가메": 60, "클라운피스": 61, "순호": 62, "헤카티아 라피스라줄리": 63, "요리가미 조온과 시온": 64, "이터니티 라바": 65, "사카타 네무노": 66, "코마노 아운": 67, "테이레이다 마이와 니시다 사토노": 68, "마타라 오키나": 69, "에비스 에이카": 70, "조토구 마유미": 71, "하니야스신 케이키": 72, "쿠로코마 사키": 73, "고토쿠지 미케": 74, "야마시로 타카네": 75, "코마쿠사 산뇨": 76, "타마츠쿠리 미스마루": 77, "이즈나마루 메구무": 78, "텐큐 치마타": 79, "히메무시 모모요": 80, "스파크 맨드릴": 81, "메타톤 EX": 82, "샌즈": 83, "파피루스": 84, "아스리엘 드리무어": 85, "불사의 언다인": 86, "토리엘": 87, "머펫": 88, "메타톤": 89, "아스고어": 90, "포토샵 플라위": 91, "제빌": 92, "스팸톤 NEO": 93, "수지와 랜서": 94};
-function showPortrait16(box,id){
- const slot=portraits16[places13[id]?.[2]];
- let art=box.querySelector('.portrait16');
- if(slot===undefined||window.fonicaMobileClean){art?.remove();return}
- const sheet=Math.floor(slot/16);
- if(!art||art.dataset.sheet!==String(sheet)){
-  art?.remove();
-  art=document.createElement('div');
-  art.className='portrait16';
-  art.dataset.sheet=String(sheet);
-  art.setAttribute('aria-hidden','true');
-  art.style.cssText='position:absolute;right:2%;bottom:-1.5%;height:100%;aspect-ratio:1;max-width:38%;pointer-events:none;clip-path:inset(1.6% 1.7% 0);background-size:400% 400%;background-repeat:no-repeat;';
-  art.style.backgroundImage='url("portraits/cast-'+sheet+'.webp")';
-  box.append(art);
- }
- art.style.backgroundPosition=(slot%4*100/3)+'% '+(Math.floor(slot/4)%4*100/3)+'%';
-}
-let lastField13='',visible15=false,painted15='',frame15=0;
-function scheduleArt15(){
- if(frame15||!visible15||document.hidden||!lastField13||painted15===lastField13)return;
- frame15=requestAnimationFrame(()=>{
-  frame15=0;if(!visible15||document.hidden||painted15===lastField13)return;
-  const key=lastField13,song=libAll255.find(x=>x.value===key);
-  if(!song)return;
-  paintField15($('field13'),key,key.replace(/^lib_/,''),song);showPortrait16($('field13'),key.replace(/^lib_/,''));painted15=key;
- });
-}
-function field13(key){
- return; // Artwork panel removed; keep audio and channel visualization untouched.
- if(window.fonicaMobileClean||!key||lastField13===key||!$('mixBlock'))return;
- const song=libAll255.find(s=>s.value===key);if(!song)return;
- const id=key.replace(/^lib_/,''),info=places13[id],who=info?info[2]:trackWork14336(id)?.[1];
- let box=$('field13');
- if(!box){
-  box=document.createElement('figure');box.id='field13';
-  box.innerHTML='<canvas width="384" height="96" aria-hidden="true"></canvas><figcaption><span></span><b></b><small></small></figcaption><div id="pcmInfo13" hidden><progress></progress><small></small></div>';
-  $('mixBlock').after(box);
-  if(typeof IntersectionObserver==='function'){
-   const watch=new IntersectionObserver(([e])=>{visible15=e.isIntersecting;scheduleArt15()},{rootMargin:'64px'});
-   watch.observe(box);
-  }else visible15=true;
-  document.addEventListener('visibilitychange',scheduleArt15);
-  const status=$('status'),progress=$('pcmInfo13');
-  new MutationObserver(()=>{const v=status.textContent;progress.hidden=!/^(PCM ·|SPOOKY LEAD \/)/.test(v);if(!progress.hidden)progress.lastChild.textContent=v}).observe(status,{childList:true});
- }
- lastField13=key;
- const label=[song.work,info?.[0]].filter(Boolean).join('   /   '),desc=[who,info?.[1]?.split(' · ')[0]].filter(Boolean).join('  ·  ');
- const cap=box.querySelector('figcaption');cap.firstChild.textContent=label;cap.children[1].textContent=song.ko;cap.lastChild.textContent=desc||song.jp||'';
- box.title=[song.ko,info?.[1],who].filter(Boolean).join(' / ');
- scheduleArt15();
-}
-function paintField15(box,key,id,song){
- const g=box.firstChild.getContext('2d',{alpha:false});
- const [,,,tone,land,...motifs]=places13[id]||['','','','night','sky','stars'];
- let seed=31;for(const ch of key)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
- const n=k=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%k;
- const [a,b,c,d]=({
- night:'080e2b 26376c 657cb2 fff2ca',blue:'172b68 2478ac 73cde1 f3ffed',green:'0b2440 24706a 8bc78d fff6ad',rose:'46275e b35a91 f9abc0 fff1dc',red:'270e35 973054 f96a48 ffe296',violet:'180f42 503589 a979de ffc9f2',ice:'29376d 647fba accfea f4ffff',gold:'381839 a74846 f99849 fff1ab'
- }[tone]).split(' ').map(x=>'#'+x),k='#080e20',hot='#ff5368',colors=[hot,'#ff9651','#ffdf65','#67e6b7','#55afff','#a384ff'];
- function r(x,y,w,h,f=k){g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
- function line(x,y,X,Y,f=k,w=1){let m=Math.max(1,Math.ceil(Math.max(Math.abs(X-x),Math.abs(Y-y))));for(let j=0;j<=m;j++)r(x+(X-x)*j/m,y+(Y-y)*j/m,w,w,f)}
- function oval(x,y,u,v,f=k){for(let j=-v;j<=v;j++){let t=Math.round(u*Math.sqrt(1-(j/v)**2));r(x-t,y+j,2*t+1,1,f)}}
- const dot=(x,y,u,f)=>oval(x,y,u,u,f),ring=(x,y,u,f=d,h=a)=>{dot(x,y,u,f);dot(x,y,u-2,h)};
- function roof(x,y,w,f=k){for(let i=0;i<11;i++){let t=w-17+i*1.65;r(x-t,y+i,2*t,1,f)}r(x-w-3,y+9,2*w+7,2,f)}
- function home(x,y,w){r(x-w,y,2*w,21);for(let i=-w+3;i<w-3;i+=6)r(x+i,y+4,3,8,c);roof(x,y-10,w+5);r(x-w-6,y,2*w+12,1,d)}
- function gate(x,y){for(let i of [-17,17]){r(x+i-3,y,6,44);r(x+i-2,y,2,40,hot)}r(x-27,y,54,5,hot);r(x-31,y-3,62,4);r(x-23,y+9,46,3,hot);r(x-3,y+3,6,8)}
- function pine(x,y,h,f){r(x-1,y-h,3,h,f);for(let j=0;j<3;j++)for(let i=0;i<h*.33;i++)r(x-i*.54,y-h+h*j*.22+i,1+i*1.08,1,f)}
- const grad=g.createLinearGradient(0,0,0,96);grad.addColorStop(0,a);grad.addColorStop(.6,b);grad.addColorStop(1,c);r(0,0,384,96,grad);
- if(!['void','sky','hall','machine'].includes(land)){
- for(let j=0;j<2;j++)for(let x=0;x<384;x++){let y=52+j*13+7*Math.sin(x*.057+j)+6*Math.cos(x*.1)+n(3);r(x,y,1,96-y,j?a:b)}
- }
- r(0,80,384,16,k);
- switch(land){
- case 'forest':case 'garden':case 'hills':
- for(let x=130;x<395;x+=6+n(9))pine(x,83,10+n(land==='forest'?56:land==='garden'?24:12),n(3)?a:k);break;
- case 'shrine':home(225,61,32);if(!motifs.includes('gate'))gate(349,39);break;
- case 'mansion':home(272,54,67);for(let x of [209,243,329]){r(x-10,33,21,49);roof(x,23,16);for(let j=0;j<3;j++)r(x-3,38+j*12,6,6,c)}break;
- case 'lake':r(0,63,384,33,b);for(let j=0;j<190;j++)r(130+n(256),64+n(32),2+n(21),1,[a,c,d][n(3)]);break;
- case 'city':for(let x=130;x<384;x+=14){let y=19+n(50);r(x,y,13,80-y,a);for(let i=y+3;i<77;i+=5)for(let j=2;j<12;j+=4)if(n(3))r(x+j,i,2,2,n(4)?b:d)}break;
- case 'hall':for(let x=144;x<392;x+=42){oval(x,38,14,29,a);r(x-14,36,29,37,a);r(x+17,0,9,80);r(x+18,0,2,80,b);r(x+13,72,17,7)}r(0,79,384,2,c);break;
- case 'cave':for(let x=128;x<390;x+=6){let h=n(24);r(x,0,7,h+4);r(x+2,h,3,9);r(x,78-n(11),7,25,a)}break;
- case 'machine':for(let x=150;x<395;x+=30){r(x,0,23,80,a);r(x+2,0,2,80,c);for(let j=9;j<80;j+=21){r(x-3,j,29,6);r(x+5,j+2,7,1,d)}}break;
- case 'lunar':for(let i=0;i<24;i++)oval(160+n(225),81+n(16),4+n(19),2,b);break;
- case 'sky':case 'void':r(0,80,384,16,grad);break;
- }
- for(let index=0;index<motifs.length;index++){
- const type=motifs[index],x=index?321:242,y=48;
- switch(type){
- case 'moon':case 'sun':case 'eclipse':case 'planet':
- dot(x,31,21,d);if(type==='eclipse')dot(x,31,19,k);
- if(type==='planet'){dot(x,31,20,'#3987d4');for(let i=0;i<13;i++)oval(x+n(23)-11,20+n(23),3+n(5),2,i%3?'#6bd7b2':d)}break;
- case 'stars':case 'snow':case 'rain':case 'lights':case 'petals':case 'leaves':case 'mist':
- for(let j=0;j<75;j++){let u=148+n(236),v=n(91);if(type==='mist'){g.globalAlpha=.2;r(u,45+n(33),n(66)+7,3,d);g.globalAlpha=1}
- else if(type==='rain')line(u,v,u-3,v+7,c);
- else if(type==='lights'){dot(u,v,2,b);dot(u,v,1,d)}
- else if(type==='leaves'||type==='petals')line(u,v,u+2,v-1,type==='petals'?j%2?d:'#ff95c2':j%2?hot:c,2);
- else {r(u,v,1,1,d);if(j%9===0){r(u-2,v,5,1,d);r(u,v-2,1,5,d)}}}break;
- case 'clouds':for(let i=0;i<14;i++)oval(166+n(220),12+n(63),10+n(23),2+n(4),i%3?c:d);break;
- case 'gate':gate(x,36);break;
- case 'house':home(x,58,34);break;
- case 'posts':for(let u of [188,221,350,371]){let h=u===221||u===350?28:14;r(u,h,10,76-h);r(u,h,3,73-h,c);r(u-1,h+7,12,3,d);r(u-2,h,14,2,d)}break;
- case 'stones':for(let u=180;u<390;u+=26){let h=2+n(6);for(let j=0;j<h;j++){oval(u,86-7*j,12-j,4,a);oval(u-1,84-7*j,10-j,2,j%2?c:b)}}break;
- case 'bamboo':for(let u=x-44;u<x+48;u+=11+n(8)){line(u,0,u+6,90,k,4);for(let j=0;j<5;j++){r(u+j,16*j,6,2,b);line(u+j,16*j,u+j+(j%2?13:-9),16*j-8,a,2)}}break;
- case 'tree':case 'trees':for(let u of type==='tree'?[x]:[x-28,x+20]){r(u,33,7,53);for(let j=-2;j<=2;j++){line(u,57,u+j*16,32,k,4);for(let i=0;i<9;i++)dot(u+j*16+n(15)-7,17+n(22),7+n(6),[c,b,d][n(3)])}}break;
- case 'stairs':case 'road':case 'rails':case 'spectrum':case 'river':
- for(let j=0;j<48;j++){let t=5+j*.95,u=x+(type==='river'||type==='road'?Math.sin(j*.14)*19:0);r(u-t,48+j,2*t,1,type==='river'?j%4?b:c:type==='stairs'?j%5?a:c:k);for(let i of [-1,1])r(u+i*t,48+j,3,1,d);if(type==='rails'&&j%6===0)r(u-t,48+j,t*2,2,b);if(type==='spectrum')colors.forEach((f,i)=>r(u-t+i*t/3,48+j,t/3,1,f))}break;
- case 'falls':for(let j=-29;j<30;j++)r(x+j,34+n(8),1,61,[b,c,d][n(3)]);for(let j=0;j<30;j++)oval(x+n(80)-40,86+n(10),6,3,c);break;
- case 'bridge':r(161,61,224,7);r(161,50,224,2,d);for(let j=162;j<384;j+=17)r(j,49,3,13);break;
- case 'fire':for(let j=150;j<384;j+=3){let h=n(26);r(j,85-h,4,20+h,hot);r(j,92-h*.6,4,h+7,c);r(j,94-h*.3,4,h+3,d)}break;
- case 'rainbow':for(let j=0;j<6;j++)for(let i=-65;i<=65;i++)r(x+i,72-Math.sqrt(65**2-i*i)+j*3,3,3,colors[j]);break;
- case 'books':for(let i=-46;i<46;i+=6)for(let j=0;j<4;j++){r(x+i,7+j*18,5,16,[b,c,a][n(3)]);r(x+i,10+j*18,4,1,d);r(x+i,23+j*18,6,2)}break;
- case 'doors':for(let i=0;i<5;i++){let u=172+i*45,v=10+Math.abs(i-2)*11;r(u,v,32,56);r(u+3,v+3,26,50,c);r(u+5,v+5,21,48,a);r(u+21,v+27,3,3,d)}break;
- case 'clock':case 'wheels':case 'rings':case 'coins':case 'drums':
- for(let j of type==='clock'?[0]:[-1,0,1]){let u=x+j*27,v=41+Math.abs(j)*17;ring(u,v,j?12:19,d,type==='coins'?c:type==='drums'?hot:a);if(type==='clock'){line(u,v,u+9,v-8,d,2);line(u,v,u-7,v-12,d,2)}if(type==='wheels')for(let i=0;i<8;i++)line(u,v,u+11*Math.cos(i*.785),v+11*Math.sin(i*.785),c)}break;
- case 'circuit':case 'grid':case 'bars':case 'glass':case 'checker':case 'field':
- for(let j=0;j<8;j++)for(let i=0;i<8;i++){let u=x-40+i*10,v=8+j*9;if(type==='field')line(u,v+45,u+4,v+37,d,2);else if(type==='bars')r(u,v,5,9);else if(type==='circuit'){r(u,v,11,1,c);if(n(3)){r(u,v,1,10,d);dot(u,v,2,c)}}else r(u,v,9,8,type==='glass'?colors[n(6)]:type==='grid'?a:(i+j)%2?k:c)}break;
- case 'tower':case 'towers':case 'cityline':for(let i=-3;i<=3;i++){let h=16+n(42);r(x+i*13,80-h,11,h);r(x+i*13+1,80-h,2,h,c);r(x+i*13+5,70-h,1,11,d)}break;
- case 'train':r(x-63,51,119,23,d);r(x-63,66,119,4,hot);for(let j=0;j<12;j++)r(x-60+j*10,54,7,9,a);for(let i=0;i<20;i++)r(x+55+i,51+i,1,23-i,d);break;
- case 'spiral':case 'web':for(let j=0;j<380;j++){let t=j*.09,u=x+Math.cos(t)*j*.1,v=y+Math.sin(t)*j*.1;r(u,v,2,2,d);if(type==='web'&&j%43===0)line(x,y,u*2-x,v*2-y,c)}break;
- case 'beam':for(let j=0;j<90;j++){g.globalAlpha=.32;r(x-j*.46,j,j*.92+1,1,d)}g.globalAlpha=1;break;
- case 'inverted':for(let i=0;i<4;i++){let w=42-i*9;r(x-w,5+i*16,2*w,12);r(x-w-5,4+i*16,2*w+10,2,c);r(x-4,8+i*16,8,5,d)}break;
- case 'ship':for(let i=0;i<14;i++)r(x-36+i,52+i,72-2*i,1);r(x,18,3,36);for(let i=0;i<27;i++)r(x+3,21+i,i,1,d);r(x-31,53,63,2,c);break;
- case 'seasons':case 'souls':case 'trio':colors.slice(0,type==='trio'?3:type==='seasons'?4:6).forEach((f,i)=>dot(x+29*Math.cos(i*1.25),48+27*Math.sin(i*1.25),type==='trio'?10:5,f));break;
- case 'birds':case 'bats':for(let i=0;i<10;i++){let u=x-42+n(86),v=10+n(48);line(u-5,v-3,u,v,k,2);line(u,v,u+5,v-3,k,2);if(type==='bats')r(u-3,v,7,3)}break;
- case 'flowers':case 'graves':for(let i=0;i<25;i++){let u=160+n(219),v=67+n(29);if(type==='flowers'){dot(u,v,3,i%3?c:d);dot(u,v,1,hot)}else{r(u,v-12,8,16,a);r(u,v-12,8,2,c)}}break;
- case 'strings':for(let i=-2;i<=2;i++){let u=x+i*19,v=33+n(23);line(u,0,u,v,d);dot(u,v,4,d);line(u-6,v+7,u+6,v+7,c,2);r(u-3,v+4,7,13,hot)}break;
- default:{
- const pattern=fieldIcons[type];if(!pattern)throw Error(type);
- const rows=pattern.split('/'),scale=type==='wings'||type==='plane'?4:3;
- for(let offset of type==='guards'?[-21,21]:[0])rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v!=='.'){let u=x+offset+(i-rows[0].length/2)*scale,z=(type==='guards'?64:y)+(j-rows.length/2)*scale;r(u+1,z+1,scale,scale);r(u,z,scale,scale,v==='x'?d:v==='o'?c:v==='r'?hot:colors[i%6])}}))
- }
- }
- }
- const shade=g.createLinearGradient(0,0,218,0);shade.addColorStop(0,'#090e22');shade.addColorStop(.6,'#090e22ef');shade.addColorStop(1,'#090e2200');r(0,0,219,96,shade);
-}
-if(!window.fonicaMobileClean){
- window.addEventListener('load',()=>setTimeout(()=>{
-  field13($('demoChoice').value);
-  const art=$('field13'),meter=$('mixBlock');if(art&&meter&&meter.nextElementSibling!==art)meter.after(art);
- }),{once:true});
- $('demoChoice').addEventListener('change',()=>field13($('demoChoice').value));
-}
 function mountMidiPlayer(){
  $('autoNext21').checked=true;looping=false;
  const host=document.body,root=host.attachShadow({mode:'open'});
  document.documentElement.classList.remove('haspBooting64','loadingMidi');
- document.title='Fonica BETA 1.3.10 · MIDI Player';
+ document.title='Fonica BETA 1.3.11 · MIDI Player';
  for(const node of [document.documentElement,host])node.style.cssText='margin:0!important;padding:0!important;display:block!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#0d0e18!important;height:100%!important';
  root.innerHTML=`<style>
  *{box-sizing:border-box}main{height:100vh;height:100dvh;color:#e5e7ff;background:#0d0e18;display:flex;flex-direction:column;font:15px/1.4 var(--ui13,system-ui);max-width:760px;margin:auto;padding-top:env(safe-area-inset-top);color-scheme:dark}
